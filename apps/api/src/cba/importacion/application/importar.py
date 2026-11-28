@@ -98,7 +98,8 @@ def importar_plan(session: Session, plan: Plan, informe: Informe) -> Resultado:
 def importar_oficial(session: Session, carpeta: Path) -> Resultado:
     """Valida el paquete y lo importa. Si hay errores lanza ImportacionInvalida sin escribir."""
     tablas = inspect(session.get_bind()).get_table_names()
-    if "producto" not in tablas or "movimiento_inventario" not in tablas:
+    # Solo verifica que las migraciones corrieron (no escribe stock): usa tablas de catálogo.
+    if "producto" not in tablas or "insumo" not in tablas:
         raise EsquemaSinMigrar("Faltan tablas. Ejecuta primero: make migrate")
     plan, informe = validar_carpeta(carpeta)
     if plan is None:

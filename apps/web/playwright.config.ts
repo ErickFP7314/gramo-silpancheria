@@ -10,7 +10,8 @@ export default defineConfig({
     { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } } },
   ],
   webServer: {
-    command: 'npm run build && npm run preview',
+    // Las pruebas e2e corren contra el simulador del contrato (VITE_API_MOCK=1); E2E_API_MOCK=0 usa la API real.
+    command: `VITE_API_MOCK=${process.env.E2E_API_MOCK ?? '1'} npm run build && npm run preview`,
     url: 'http://localhost:4173',
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
