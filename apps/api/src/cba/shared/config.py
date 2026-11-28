@@ -5,6 +5,7 @@ Las credenciales por defecto son las del contenedor de infra/docker-compose.yml
 """
 from functools import lru_cache
 
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -21,6 +22,14 @@ class Settings(BaseSettings):
     sse_heartbeat_s: float = 15
     sse_poll_s: float = 0.5
     sse_retry_ms: int = 2000
+
+    # LLM (F09): workers_ai -> ollama -> plantilla | ollama -> plantilla | plantilla
+    llm_provider: str = "workers_ai"
+    llm_timeout_s: float = 12.0
+    cf_account_id: str = ""
+    cf_api_token: SecretStr = SecretStr("")
+    ollama_model: str = "qwen3.5:4b"
+    ollama_url: str = "http://localhost:11434"
 
     def origenes_cors(self) -> list[str]:
         return [o.strip() for o in self.cors_origins.split(",") if o.strip()]

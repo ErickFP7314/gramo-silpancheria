@@ -6,11 +6,15 @@ requires-python = ">=3.12"
 dependencies = [
     "alembic>=1.20.1",
     "fastapi>=0.165.0",
+    "holidays>=0.109",
     "httpx>=0.29.0",
+    "numpy>=2.5.5",
+    "pandas>=3.1.1",
     "psycopg[binary]>=3.3.9",
     "pydantic-settings>=2.16.3",
     "sqlalchemy>=2",
     "sse-starlette>=3.7.1",
+    "statsforecast>=2.0.1",
     "structlog>=26.1.0",
     "uvicorn[standard]>=0.54.0",
 ]
@@ -40,3 +44,6 @@ extend-exclude = ["migrations/versions"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/cba/ia/**" = ["E501"]  # textos del informe en español

@@ -1,7 +1,7 @@
 """f04_comandas_alertas_outbox (F03 pedidos en vivo, F04 alertas, F05 comandas y outbox)
 
 Revision ID: f04
-Revises: f02
+Revises: f09
 """
 from collections.abc import Sequence
 
@@ -10,7 +10,7 @@ from alembic import op
 from sqlalchemy.dialects import postgresql
 
 revision: str = "f04"
-down_revision: str | Sequence[str] | None = "f02"
+down_revision: str | Sequence[str] | None = "f09"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 

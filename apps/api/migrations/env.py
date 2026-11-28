@@ -24,6 +24,7 @@ import cba.catalogo.infra.models  # noqa: E402,F401
 import cba.comandas.infra.models  # noqa: E402,F401
 import cba.compras.infra.models  # noqa: E402,F401
 import cba.costeo.infra.models  # noqa: E402,F401
+import cba.ia.infra.models  # noqa: E402,F401
 import cba.inventario.infra.models  # noqa: E402,F401
 import cba.pedidos.infra.models  # noqa: E402,F401
 import cba.shared.eventos  # noqa: E402,F401

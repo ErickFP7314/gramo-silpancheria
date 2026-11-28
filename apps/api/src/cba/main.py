@@ -12,6 +12,8 @@ from cba.alertas import router as alertas_router
 from cba.catalogo import router as catalogo_router
 from cba.comandas import router as comandas_router
 from cba.costeo import router as costeo_router
+from cba.ia import recomendaciones_router
+from cba.ia import router as ia_router
 from cba.inventario import router as inventario_router
 from cba.pedidos import router as pedidos_router
 from cba.shared.config import get_settings
@@ -66,6 +68,8 @@ for _router in (
     inventario_router,
     alertas_router,
     comandas_router,
+    ia_router,
+    recomendaciones_router,
 ):
     app.include_router(_router)
     app.include_router(_router, prefix="/api", include_in_schema=False)

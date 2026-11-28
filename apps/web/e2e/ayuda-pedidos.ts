@@ -25,7 +25,36 @@ export async function pedido102(page: Page): Promise<void> {
   await agregar(page, 'PROD-05', 2)
 }
 
+/** Pedido #103: Mesa 1, 2 Trancapecho + 2 Jugo + 2 Soda = 80,00 Bs. */
+export async function pedido103(page: Page): Promise<void> {
+  await page.goto('/mesero')
+  await expect(page.getByTestId('mesa-numero')).toHaveText('1')
+  await agregar(page, 'PROD-03', 2)
+  await agregar(page, 'PROD-04', 2)
+  await agregar(page, 'PROD-05', 2)
+}
+
+/** Los tres pedidos del escenario oficial, uno tras otro, desde la pantalla del mesero. */
+export async function pedidosOficiales(page: Page): Promise<void> {
+  await pedido101(page)
+  await enviar(page)
+  await pedido102(page)
+  await enviar(page)
+  await pedido103(page)
+  await enviar(page)
+}
+
 export async function enviar(page: Page): Promise<void> {
   await page.getByTestId('enviar-pedido').click()
   await expect(page.getByTestId('pedido-exito')).toBeVisible()
+}
+
+/** Paso 1 del escenario oficial: el Frigorífico del Valle sube la carne de 48 a 56 Bs/kg (desde el formulario del admin). */
+export async function subirCarne(page: Page): Promise<void> {
+  await page.goto('/admin?pestana=costos')
+  await expect(page.getByTestId('margen-valor-PROD-01')).toHaveText(/59,3/)
+  await page.getByTestId('precio-insumo').selectOption('INS-01')
+  await page.getByTestId('precio-valor').fill('56.00')
+  await page.getByTestId('precio-enviar').click()
+  await expect(page.getByTestId('precio-ok')).toBeVisible()
 }

@@ -113,7 +113,9 @@ def test_envases_descontados_y_enrutamiento(cliente, escenario):
     # 8 envases: solo los 8 platos para llevar de PED-102 (las 2 sodas no llevan)
     kardex = cliente.get("/api/inventario/kardex?insumo=INS-13").json()
     consumo_envases = sum(Decimal(m["cantidad"]) for m in kardex if m["tipo"] == "envase")
-    assert [m["referencia"] for m in kardex if m["tipo"] == "envase"] == ["PED-102"]
+    # el número real depende del orden de llegada; la referencia es el código asignado
+    llevar = escenario["PED-102"].json()["codigo"]
+    assert [m["referencia"] for m in kardex if m["tipo"] == "envase"] == [llevar]
     assert -consumo_envases == ESPERADO["envases_descontados"] == 8
     envases = {pid: r.json()["envases"] for pid, r in escenario.items()}
     assert envases == {"PED-101": 0, "PED-102": 8, "PED-103": 0}
@@ -179,6 +181,26 @@ def test_el_escenario_repetido_desde_cero_da_siempre_lo_mismo(db):
     assert fotos[0]["alertas"] == [("INS-01", "440"), ("INS-11", "500")]
 
 
-def test_recomendacion_propuesta_para_ins_01_o_ins_11():
-    pytest.skip("Pendiente F08/F09 (motor de recomendaciones): debe existir al menos una "
-                "recomendación 'propuesta' para INS-01 y/o INS-11; aún no existe el módulo ia")
+def test_recomendacion_propuesta_para_ins_01_o_ins_11(cliente, escenario):
+    """Tras el alza y los tres pedidos, el admin ve una recomendación 'propuesta' (no
+    aplicada) con su comparación contra la regla tradicional. Se usa la plantilla
+    determinista (sin red); proponer no toca inventario ni precios."""
+    from cba.ia.http.recomendaciones import get_cadena
+    from cba.ia.infra.llm import PlantillaLlm
+
+    saldos_antes = _saldos(cliente)
+    costos_antes = _costos(cliente)
+    app.dependency_overrides[get_cadena] = lambda: [PlantillaLlm()]
+    try:
+        r = cliente.post("/api/ia/recomendar", json={"motivo": "alerta", "insumo_id": "INS-01"})
+    finally:
+        app.dependency_overrides.pop(get_cadena, None)
+    assert r.status_code == 201, r.text
+    rec = r.json()
+    assert rec["estado"] == "propuesta" and rec["insumo_id"] in ESPERADO["alertas_stock_minimo"]
+    assert Decimal(rec["stock"]) == Decimal("440")  # el stock que dejó el escenario
+    assert rec["regla"]["cantidad"] and rec["ia"]["cantidad"]  # comparación con la regla
+    assert rec["explicacion"]
+    propuestas = cliente.get("/api/recomendaciones", params={"estado": "propuesta"}).json()
+    assert {x["insumo_id"] for x in propuestas} & {"INS-01", "INS-11"}
+    assert _saldos(cliente) == saldos_antes and _costos(cliente) == costos_antes
