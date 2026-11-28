@@ -15,12 +15,17 @@ Mesero/caja, cocina, barra y administrador de restaurantes de comida tradicional
 FastAPI · PostgreSQL 17 · React + Vite (PWA) · SSE · statsforecast · GLM-4.7-Flash (Cloudflare Workers AI) / Ollama (Qwen3.5 4B) · Docker Compose · Caddy · Cloudflare Tunnel · i18n ES/EN · tema claro/oscuro.
 
 ## Instalación y ejecución
+Requisitos: Docker, `uv` (Python 3.12) y Node 20+.
 ```bash
-cp .env.example .env            # completar claves si se usa LLM en la nube
-make up                         # Postgres y Mosquitto
-make seed                       # datos oficiales del paquete
-make dev                        # API :8000 y web :5173
+make up                         # Postgres (y Mosquitto)
+make migrate                    # migraciones Alembic
+make dev                        # API :8000 (y web :5173 cuando exista apps/web)
+curl -fsS localhost:8000/health # {"status":"ok","db":"ok"}
+make check                      # ruff + pytest + reglas de arquitectura (+ lint/tipos del web)
 ```
+La API lee `DATABASE_URL` del entorno (por defecto, el Postgres de `infra/docker-compose.yml`).
+Si el puerto 5432 está ocupado: `CBA_DB_PORT=5434 make up` y
+`export DATABASE_URL=postgresql+psycopg://cba:cba_local@127.0.0.1:5434/cba`. Para otro puerto de la API: `make dev API_PORT=8001`.
 
 ## Cómo correr la demo (escenario oficial)
 ```bash
