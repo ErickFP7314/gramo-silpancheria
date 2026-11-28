@@ -1,9 +1,10 @@
-"""Pedidos. En F01 solo la importación de historia; F04/F03 agregan crear/cancelar."""
+"""Pedidos: importación de la historia previa a la apertura (crear/cancelar en ventas.py)."""
+import re
 from collections.abc import Mapping
 from datetime import datetime
 from decimal import Decimal
 
-from sqlalchemy import select
+from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
 from cba.pedidos.infra.models import Pedido, PedidoItem
@@ -27,7 +28,14 @@ def importar_pedido_historico(
     if session.scalar(select(Pedido.id).where(Pedido.codigo == codigo)) is not None:
         return False
     total = sum((cant * precio for cant, precio in items.values()), Decimal("0"))
+    # El id es el número visible: PED-098 se guarda con id 98, así el primer pedido en vivo
+    # sale de la secuencia como 101 (PED-101), igual que en el caso oficial.
+    m = re.fullmatch(r"PED-(\d+)", codigo)
+    numero = int(m.group(1)) if m else None
+    if numero is not None and session.get(Pedido, numero) is not None:
+        numero = None
     pedido = Pedido(
+        id=numero,
         codigo=codigo,
         creado_en=creado_en,
         modalidad=modalidad,
@@ -48,7 +56,19 @@ def importar_pedido_historico(
             )
         )
     session.flush()
+    _ajustar_secuencia(session)
     return True
+
+
+def _ajustar_secuencia(session: Session) -> None:
+    """Deja la secuencia de pedido.id en el mayor id existente (el próximo será +1)."""
+    session.execute(
+        text(
+            "SELECT setval(pg_get_serial_sequence('pedido', 'id'), "
+            "GREATEST((SELECT COALESCE(MAX(id), 0) FROM pedido), 1), "
+            "(SELECT COUNT(*) > 0 FROM pedido))"
+        )
+    )
 
 
 def contar_pedidos(session: Session, origen: str | None = None) -> int:
