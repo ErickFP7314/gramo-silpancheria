@@ -12,8 +12,8 @@ Base `/api`. JSON. Montos como **string decimal** ("12.52"), nunca número JS (e
 | `GET /comandas?area=cocina` | cocina/barra | comandas abiertas |
 | `GET /comandas/stream?area=cocina` | cocina/barra | **SSE**: eventos `comanda.creada`, `comanda.estado` |
 | `PATCH /comandas/{id}` `{estado}` | cocina/barra | Pendiente → En preparación → Listo (→ Entregado por mesero) |
-| `POST /compras/precios` | admin | `{proveedor_id, insumo_id, precio, unidad_precio: "Bs/kg"|"Bs/g"|"Bs/u"}` → recalcula costos |
-| `GET /costeo/margenes` | admin | por producto: costo antes/después, margen antes/después, (F14) margen tributario |
+| `POST /precios` (implementado en F02; también en `/api/precios`) | admin | `{proveedor_id, insumo_id, precio, unidad_precio: "Bs/kg"|"Bs/g"|"Bs/u"}` → recalcula costos y devuelve los productos afectados |
+| `GET /costos` (implementado en F02; también en `/api/costos`) | admin | por producto: precio, costo, margen (strings decimales); costo y margen antes/después del último cambio de precio; (F14) margen tributario |
 | `GET /inventario/saldos` · `GET /inventario/kardex?insumo=` | admin | saldos, mínimos, movimientos |
 | `GET /alertas?abiertas=true` · `GET /alertas/stream` | admin | alertas (SSE) |
 | `GET /recomendaciones` · `POST /recomendaciones/{id}/decision` `{accion: aprobar|editar|rechazar, cambios?}` | admin | human-in-the-loop |
