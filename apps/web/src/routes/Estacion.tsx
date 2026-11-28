@@ -8,6 +8,7 @@ import { Controles } from '../components/Shells'
 import { EmptyState } from '../components/EmptyState'
 import { EstadoChip } from '../components/EstadoChip'
 import { minutosDesde, useAhora, useComandas, type ModoConexion } from '../lib/useComandas'
+import { Foto } from '../components/Foto'
 
 const COLUMNAS = ['pendiente', 'en_preparacion', 'listo'] as const
 type Columna = (typeof COLUMNAS)[number]
@@ -76,6 +77,7 @@ function Tarjeta({ c, ahora, onAvanzar, ocupada }: { c: Comanda; ahora: number; 
             <b className="letrero grid size-14 shrink-0 place-items-center rounded-full bg-esmalte text-[26px] shadow-[inset_0_0_0_4px_var(--cobalto)]">
               {it.cantidad}
             </b>
+            <Foto id={it.producto_id} size={44} />
             {it.nombre}
           </li>
         ))}

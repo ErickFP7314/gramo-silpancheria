@@ -5,6 +5,7 @@ import type { CostoProducto, Saldo } from '../api/client'
 import { esNegativo, restar, comparar } from '../lib/decimal'
 import { useFormato } from '../lib/useFormato'
 import { Platito } from './Platito'
+import { Foto } from './Foto'
 
 export function Tarjeta({ titulo, sub, children, id }: { titulo: string; sub?: string; children: ReactNode; id?: string }) {
   return (
@@ -75,7 +76,9 @@ export function FilaMargen({ p, detalle = false }: { p: CostoProducto; detalle?:
     <li data-testid={`margen-${p.producto_id}`} className="border-t border-linea first:border-t-0">
       <div className="grid grid-cols-[54px_1fr_auto] items-center gap-x-3 gap-y-1 py-3 sm:grid-cols-[54px_1fr_auto_auto]">
         <Platito margen={p.margen} insumos={p.insumos} />
-        <div className="min-w-0">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <Foto id={p.producto_id} size={32} />
+          <div className="min-w-0">
           <b className="block leading-tight">{p.nombre}</b>
           <span className="text-[13px] text-tinta-2">
             {f.num(p.precio)} · {t('costos.costo')}{' '}
@@ -87,6 +90,7 @@ export function FilaMargen({ p, detalle = false }: { p: CostoProducto; detalle?:
               <span data-testid={`costo-${p.producto_id}`}>{f.num(p.costo)}</span>
             )}
           </span>
+          </div>
         </div>
         <b data-testid={`margen-valor-${p.producto_id}`} className="letrero text-[17px]">
           {f.pct(p.margen)}
@@ -137,6 +141,7 @@ export function RielStock({ s }: { s: Saldo }) {
     <div data-testid={`riel-${s.insumo_id}`} data-bajo={s.bajo_minimo ? 'si' : 'no'}>
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <b className="flex flex-wrap items-center gap-2 leading-tight">
+          <Foto id={s.insumo_id} size={30} anillo={s.bajo_minimo ? 'var(--locoto)' : 'var(--linea)'} />
           {s.nombre}
           {s.bajo_minimo && <ChipBajoMinimo />}
         </b>

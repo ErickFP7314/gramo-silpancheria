@@ -12,6 +12,7 @@ import { EstadoChip } from '../components/EstadoChip'
 import { conUnidad, formatearNumero } from '../lib/format'
 import { multiplicar, sumar } from '../lib/decimal'
 import { minutosDesde, useAhora } from '../lib/useComandas'
+import { Foto } from '../components/Foto'
 
 // Color del «platito» por producto: siempre un token de comida, nunca un hex.
 const COLOR_PLATITO: Record<string, string> = {
@@ -203,11 +204,7 @@ export default function Mesero() {
                   n > 0 ? 'shadow-[inset_0_0_0_2px_var(--cobalto)]' : ''
                 }`}
               >
-                <span
-                  aria-hidden="true"
-                  className="relative size-11 overflow-hidden rounded-full bg-blanco shadow-[inset_0_0_0_4px_var(--cobalto)] after:absolute after:inset-[9px] after:rounded-full after:bg-[var(--c)] after:content-['']"
-                  style={{ '--c': COLOR_PLATITO[p.id] ?? COLORES_RESPALDO[i % COLORES_RESPALDO.length] } as React.CSSProperties}
-                />
+                <Foto id={p.id} size={48} anillo={COLOR_PLATITO[p.id] ?? COLORES_RESPALDO[i % COLORES_RESPALDO.length]} />
                 <div className="min-w-0">
                   <b className="block text-[14px] leading-tight font-bold">{p.nombre}</b>
                   <small className="text-[12.5px] text-tinta-2">{money(p.precio)}</small>
