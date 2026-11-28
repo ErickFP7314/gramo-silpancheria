@@ -1,0 +1,11 @@
+id_registro,id_insumo,id_proveedor,fecha,precio_unitario_bs,unidad,observacion
+PH-01,INS-01,PROV-01,2026-11-06,0.0460,g,46.00 Bs/kg - Carne de res (inicio de mes)
+PH-02,INS-01,PROV-01,2026-11-13,0.0480,g,48.00 Bs/kg - Carne de res (ajuste quincenal)
+PH-03,INS-01,PROV-01,2026-11-20,0.0480,g,48.00 Bs/kg - Carne de res (estable)
+PH-04,INS-01,PROV-01,2026-11-27,0.0560,g,56.00 Bs/kg - Alza (+16.67%) Caso Práctico
+PH-05,INS-03,PROV-03,2026-11-10,0.0055,g,5.50 Bs/kg - Papa blanca
+PH-06,INS-03,PROV-03,2026-11-20,0.0060,g,6.00 Bs/kg - Papa blanca
+PH-07,INS-04,PROV-04,2026-11-12,0.8500,unid,0.85 Bs/unid - Huevo fresco de granja
+PH-08,INS-04,PROV-04,2026-11-22,0.9000,unid,0.90 Bs/unid - Huevo fresco de granja
+PH-09,INS-10,PROV-02,2026-11-15,0.0160,ml,16.00 Bs/L - Aceite vegetal de fritura
+PH-10,INS-11,PROV-06,2026-11-15,0.0072,g,7.20 Bs/kg - Naranja fresca para jugo

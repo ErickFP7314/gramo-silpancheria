@@ -1,0 +1,7 @@
+id_merma,fecha,id_insumo,cantidad_perdida,unidad,motivo
+MER-01,2026-11-22,INS-07,250,g,Tomate sobre-maduro descartado en limpieza
+MER-02,2026-11-23,INS-08,180,g,Descarte de capas externas dañadas
+MER-03,2026-11-24,INS-10,350,ml,Recambio de aceite quemado en freidora
+MER-04,2026-11-25,INS-04,2,unid,Huevos quebrados durante recepción
+MER-05,2026-11-26,INS-11,400,g,Naranjas con daño en cáscara
+MER-06,2026-11-27,INS-01,180,g,Recorte de nervios y grasa no aprovechable

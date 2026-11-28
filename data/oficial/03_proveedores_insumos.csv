@@ -1,0 +1,14 @@
+id_insumo,nombre,unidad,id_proveedor,proveedor,costo_unitario_inicial_bs,referencia
+INS-01,Carne de res (filete para apanar),g,PROV-01,Frigorífico del Valle,0.0480,48.00 Bs/kg
+INS-02,Arroz blanco,g,PROV-02,Abarrotes Central,0.0080,8.00 Bs/kg
+INS-03,Papa blanca,g,PROV-03,Agrícola Quillacollo,0.0060,6.00 Bs/kg
+INS-04,Huevo fresco de granja,unid,PROV-04,Avícola Tunari,0.9000,0.90 Bs/u
+INS-05,Pan molido (para apanar),g,PROV-05,Panadería La Espiga,0.0140,14.00 Bs/kg
+INS-06,Pan marraqueta / redondo grande,unid,PROV-05,Panadería La Espiga,1.2000,1.20 Bs/u
+INS-07,Tomate fresco (para sarza),g,PROV-03,Agrícola Quillacollo,0.0080,8.00 Bs/kg
+INS-08,Cebolla roja (para sarza),g,PROV-03,Agrícola Quillacollo,0.0070,7.00 Bs/kg
+INS-09,Locoto fresco (para sarza),g,PROV-03,Agrícola Quillacollo,0.0150,15.00 Bs/kg
+INS-10,Aceite vegetal de fritura,ml,PROV-02,Abarrotes Central,0.0160,16.00 Bs/L
+INS-11,Naranja fresca para jugo,g,PROV-06,Frutas del Trópico,0.0072,7.20 Bs/kg
+INS-12,Soda / Gaseosa botella 500 ml,unid,PROV-07,Embotelladora Boliviana,4.5000,4.50 Bs/u
+INS-13,Envase desechable (solo para llevar),unid,PROV-08,EcoEmpaques SRL,0.8000,0.80 Bs/u

@@ -1,0 +1,13 @@
+id_pedido,fecha_hora,modalidad,mesa,id_producto,cantidad,precio_unitario_bs,subtotal_bs,estado
+PED-098,2026-11-27 13:10,Mesa,2,PROD-01,2,28.00,56.00,Entregado
+PED-098,2026-11-27 13:10,Mesa,2,PROD-04,2,10.00,20.00,Entregado
+PED-099,2026-11-27 13:25,Para llevar,,PROD-02,2,35.00,70.00,Entregado
+PED-100,2026-11-27 13:40,Mesa,4,PROD-03,3,22.00,66.00,Entregado
+PED-101,2026-11-28 12:15,Mesa,3,PROD-01,6,28.00,168.00,Pendiente
+PED-101,2026-11-28 12:15,Mesa,3,PROD-04,4,10.00,40.00,Pendiente
+PED-102,2026-11-28 12:20,Para llevar,,PROD-01,4,28.00,112.00,En preparación
+PED-102,2026-11-28 12:20,Para llevar,,PROD-03,4,22.00,88.00,En preparación
+PED-102,2026-11-28 12:20,Para llevar,,PROD-05,2,8.00,16.00,En preparación
+PED-103,2026-11-28 12:25,Mesa,1,PROD-03,2,22.00,44.00,Listo
+PED-103,2026-11-28 12:25,Mesa,1,PROD-04,2,10.00,20.00,Listo
+PED-103,2026-11-28 12:25,Mesa,1,PROD-05,2,8.00,16.00,Listo

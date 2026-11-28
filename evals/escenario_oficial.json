@@ -1,0 +1,47 @@
+{
+  "_que_es": "Caso práctico oficial del jurado (Paquete de Datos, sección 7) convertido en prueba ejecutable. Si esta prueba no pasa, la demo no está lista. Valores verificados con aritmética Decimal y redondeo HALF_UP.",
+  "_fuente": "data/oficial/*.csv (transcripción del Paquete de Datos de Referencia de la Hackathon Cochabamba 2026)",
+  "precondiciones": {
+    "saldo_inicial": "data/oficial/05_inventario.csv es el saldo de apertura. Los pedidos históricos (PED-098..100) y las mermas (MER-01..06) son ANTERIORES al corte: se importan como historia, NO se descuentan del saldo inicial.",
+    "precio_vigente_carne_antes": "0.0480",
+    "nota_PH04": "PH-04 (56 Bs/kg) NO se precarga como vigente: el escenario lo registra en vivo (paso 1)."
+  },
+  "pasos": [
+    {"paso": 1, "accion": "actualizar_precio", "id_proveedor": "PROV-01", "id_insumo": "INS-01", "precio_anterior_bs_kg": "48.00", "precio_nuevo_bs_kg": "56.00", "precio_nuevo_bs_g": "0.0560"},
+    {"paso": 2, "accion": "pedidos_simultaneos", "pedidos": [
+      {"id": "PED-101", "modalidad": "Mesa", "mesa": 3, "items": {"PROD-01": 6, "PROD-04": 4}},
+      {"id": "PED-102", "modalidad": "Para llevar", "items": {"PROD-01": 4, "PROD-03": 4, "PROD-05": 2}},
+      {"id": "PED-103", "modalidad": "Mesa", "mesa": 1, "items": {"PROD-03": 2, "PROD-04": 2, "PROD-05": 2}}
+    ]}
+  ],
+  "esperado": {
+    "totales_pedido_bs": {"PED-101": "208.00", "PED-102": "216.00", "PED-103": "80.00"},
+    "enrutamiento": {
+      "Cocina": {"PED-101": {"PROD-01": 6}, "PED-102": {"PROD-01": 4, "PROD-03": 4}, "PED-103": {"PROD-03": 2}},
+      "Barra": {"PED-101": {"PROD-04": 4}, "PED-102": {"PROD-05": 2}, "PED-103": {"PROD-04": 2, "PROD-05": 2}}
+    },
+    "envases_descontados": 8,
+    "stock_final": {
+      "INS-01": "440", "INS-02": "3440", "INS-03": "3720", "INS-04": "44", "INS-05": "1550",
+      "INS-06": "24", "INS-07": "1820", "INS-08": "1580", "INS-09": "470", "INS-10": "3500",
+      "INS-11": "500", "INS-12": "44", "INS-13": "92"
+    },
+    "alertas_stock_minimo": ["INS-01", "INS-11"],
+    "alertas_que_NO_deben_aparecer": ["INS-02", "INS-03", "INS-04", "INS-05", "INS-06", "INS-07", "INS-08", "INS-09", "INS-10", "INS-12", "INS-13"],
+    "costos_bs": {
+      "PROD-01": {"antes": "11.40", "despues": "12.52", "margen_antes_pct": "59.3", "margen_despues_pct": "55.3"},
+      "PROD-02": {"antes": "15.40", "despues": "17.00", "margen_antes_pct": "56.0", "margen_despues_pct": "51.4"},
+      "PROD-03": {"antes": "9.55", "despues": "10.43", "margen_antes_pct": "56.6", "margen_despues_pct": "52.6"},
+      "PROD-04": {"antes": "3.60", "despues": "3.60", "margen_antes_pct": "64.0", "margen_despues_pct": "64.0"},
+      "PROD-05": {"antes": "4.50", "despues": "4.50", "margen_antes_pct": "43.8", "margen_despues_pct": "43.8"}
+    },
+    "recomendacion": "Debe existir al menos una recomendación en estado 'propuesta' (no aplicada) para INS-01 y/o INS-11, con su comparación contra la regla tradicional, visible para el rol Administrador."
+  },
+  "trampas_conocidas": [
+    "Python round(9.545, 2) devuelve 9.54 (el jurado espera 9.55). Usar Decimal y ROUND_HALF_UP; prohibido float en dinero.",
+    "El costo exacto de PROD-03 es 9.545 y luego 10.425: se redondea solo al presentar, nunca en pasos intermedios.",
+    "El envase (INS-13) se descuenta 1 por PLATO para llevar; las bebidas para llevar no consumen envase.",
+    "Los tres pedidos llegan en paralelo: el descuento debe ser transaccional (bloqueo de filas ordenado) y el resultado idéntico al secuencial.",
+    "El paquete dice '12 insumos' en la introducción pero lista 13 (INS-01..INS-13). Se usan los 13."
+  ]
+}

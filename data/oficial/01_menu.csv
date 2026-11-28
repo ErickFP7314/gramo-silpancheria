@@ -1,0 +1,6 @@
+id_producto,nombre,categoria,area_destino,precio_venta_bs,costo_base_bs,margen_bruto_pct
+PROD-01,Silpancho Clásico Cochabambino,Platos,Cocina,28.00,11.40,59.3
+PROD-02,Silpancho Especial (Doble Huevo y Extra Carne),Platos,Cocina,35.00,15.40,56.0
+PROD-03,Trancapecho (Silpancho en Pan),Platos,Cocina,22.00,9.55,56.6
+PROD-04,Jugo de Naranja Natural (400 ml),Bebidas,Barra,10.00,3.60,64.0
+PROD-05,Soda / Gaseosa Personal (500 ml),Bebidas,Barra,8.00,4.50,43.8
