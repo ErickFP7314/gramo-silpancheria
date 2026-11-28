@@ -1,0 +1,53 @@
+{
+  "app": { "nombre": "Gramo", "lema": "Silpanchería El Valle" },
+  "nav": {
+    "inicio": "Inicio",
+    "mesero": "Mesero",
+    "cocina": "Cocina",
+    "barra": "Barra",
+    "admin": "Administrador",
+    "principal": "Navegación principal",
+    "saltar": "Saltar al contenido"
+  },
+  "home": {
+    "titulo": "Elige tu pantalla",
+    "descripcion": "Cada rol ve solo lo suyo: pedido, comandas por área y costos.",
+    "mesero": "Tomar pedidos desde el celular",
+    "cocina": "Comandas de platos en tiempo real",
+    "barra": "Comandas de bebidas en tiempo real",
+    "admin": "Costos, márgenes y recomendaciones"
+  },
+  "vacio": {
+    "mesero": "Aún no hay pedidos. Cuando empieces uno, aparecerá aquí.",
+    "cocina": "No hay comandas de cocina. Las nuevas llegarán solas.",
+    "barra": "No hay comandas de barra. Las nuevas llegarán solas.",
+    "admin": "Todavía no hay datos del día. Las ventas y los márgenes se mostrarán aquí.",
+    "proximamente": "Pantalla en construcción"
+  },
+  "mesero": {
+    "titulo": "Pedido",
+    "mesa": "Mesa",
+    "llevar": "Para llevar",
+    "modalidad": "Modalidad",
+    "total": "Total",
+    "enviar": "Enviar pedido"
+  },
+  "estacion": {
+    "activos": "Activos",
+    "tituloCocina": "Cocina",
+    "tituloBarra": "Barra"
+  },
+  "tema": {
+    "etiqueta": "Tema",
+    "sistema": "Sistema",
+    "claro": "Claro",
+    "oscuro": "Oscuro",
+    "cambiar": "Tema: {{actual}}. Cambiar a {{siguiente}}"
+  },
+  "idioma": {
+    "codigoDestino": "EN",
+    "cambiar": "Switch to English"
+  },
+  "pwa": { "instalable": "Instalable" },
+  "error": { "noEncontrada": "Esta pantalla no existe", "volver": "Volver al inicio" }
+}

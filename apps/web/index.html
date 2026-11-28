@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1c4fa3" />
+    <title>Gramo</title>
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&family=Unbounded:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Aplica tema e idioma antes del primer pintado (sin parpadeo).
+      try {
+        var t = localStorage.getItem('gramo-tema')
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t)
+        var l = localStorage.getItem('gramo-idioma')
+        if (l === 'es' || l === 'en') document.documentElement.setAttribute('lang', l)
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

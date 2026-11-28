@@ -1,0 +1,95 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@theme inline {
+  --color-esmalte: var(--esmalte);
+  --color-esmalte-2: var(--esmalte-2);
+  --color-blanco: var(--blanco);
+  --color-linea: var(--linea);
+  --color-tinta: var(--tinta);
+  --color-tinta-2: var(--tinta-2);
+  --color-cobalto: var(--cobalto);
+  --color-cobalto-osc: var(--cobalto-osc);
+  --color-cobalto-cl: var(--cobalto-cl);
+  --color-cobalto-hover: var(--cobalto-hover);
+  --color-cobalto-texto: var(--cobalto-texto);
+  --color-acento-texto: var(--acento-texto);
+  --color-sobre-relleno: var(--sobre-relleno);
+  --color-sobre-cobalto-2: var(--sobre-cobalto-2);
+  --color-yema: var(--yema);
+  --color-yema-cl: var(--yema-cl);
+  --color-yema-texto: var(--yema-texto);
+  --color-sobre-yema: var(--sobre-yema);
+  --color-locoto: var(--locoto);
+  --color-locoto-cl: var(--locoto-cl);
+  --color-locoto-texto: var(--locoto-texto);
+  --color-locoto-borde: var(--locoto-borde);
+  --color-verde: var(--verde);
+  --color-verde-cl: var(--verde-cl);
+  --color-verde-texto: var(--verde-texto);
+  --color-pan: var(--pan);
+  --color-papa: var(--papa);
+  --color-arroz: var(--arroz);
+  --color-tomate: var(--tomate);
+  --color-cebolla: var(--cebolla);
+  --color-trazo-sintetico: var(--trazo-sintetico);
+  --font-letrero: Unbounded, 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --font-texto: Figtree, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+html {
+  background: var(--esmalte);
+}
+
+body {
+  margin: 0;
+  background: var(--esmalte);
+  color: var(--tinta);
+  font-family: var(--font-texto);
+  font-size: 14.5px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.2s, color 0.2s;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--yema);
+  color: var(--sobre-yema);
+}
+
+/* Foco visible con el token de texto seguro (pasa contraste en claro y oscuro). */
+:focus-visible {
+  outline: 3px solid var(--acento-texto);
+  outline-offset: 3px;
+}
+
+.letrero {
+  font-family: var(--font-letrero);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.pastilla {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 15px;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

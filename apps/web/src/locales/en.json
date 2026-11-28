@@ -1,0 +1,53 @@
+{
+  "app": { "nombre": "Gramo", "lema": "Silpanchería El Valle" },
+  "nav": {
+    "inicio": "Home",
+    "mesero": "Waiter",
+    "cocina": "Kitchen",
+    "barra": "Bar",
+    "admin": "Admin",
+    "principal": "Main navigation",
+    "saltar": "Skip to content"
+  },
+  "home": {
+    "titulo": "Choose your screen",
+    "descripcion": "Each role sees only its own: orders, tickets per station and costs.",
+    "mesero": "Take orders from the phone",
+    "cocina": "Live dish tickets",
+    "barra": "Live drink tickets",
+    "admin": "Costs, margins and recommendations"
+  },
+  "vacio": {
+    "mesero": "No orders yet. When you start one, it will show up here.",
+    "cocina": "No kitchen tickets. New ones will arrive on their own.",
+    "barra": "No bar tickets. New ones will arrive on their own.",
+    "admin": "No data for today yet. Sales and margins will be shown here.",
+    "proximamente": "Screen under construction"
+  },
+  "mesero": {
+    "titulo": "Order",
+    "mesa": "Table",
+    "llevar": "Takeaway",
+    "modalidad": "Order type",
+    "total": "Total",
+    "enviar": "Send order"
+  },
+  "estacion": {
+    "activos": "Active",
+    "tituloCocina": "Kitchen",
+    "tituloBarra": "Bar"
+  },
+  "tema": {
+    "etiqueta": "Theme",
+    "sistema": "System",
+    "claro": "Light",
+    "oscuro": "Dark",
+    "cambiar": "Theme: {{actual}}. Switch to {{siguiente}}"
+  },
+  "idioma": {
+    "codigoDestino": "ES",
+    "cambiar": "Cambiar a español"
+  },
+  "pwa": { "instalable": "Installable" },
+  "error": { "noEncontrada": "This screen does not exist", "volver": "Back to home" }
+}
