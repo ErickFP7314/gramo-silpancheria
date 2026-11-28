@@ -1,6 +1,9 @@
 import { expect, test } from '@playwright/test'
-import es from '../src/locales/es.json'
-import en from '../src/locales/en.json'
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+const leer = (n: string): unknown => JSON.parse(readFileSync(fileURLToPath(new URL('../src/locales/' + n, import.meta.url)), 'utf8'))
+const es = leer('es.json')
+const en = leer('en.json')
 
 // Textos de interfaz en español que no deben aparecer en inglés (se excluyen los que son
 // iguales en ambos idiomas, p. ej. el nombre de la marca, y la etiqueta del propio selector,

@@ -14,8 +14,8 @@ test('F20: el selector pasa sistema -> claro -> oscuro y cambia el fondo', async
   const claro = await fondo(page)
   await toggle.click() // oscuro
   await expect(html).toHaveAttribute('data-theme', 'dark')
-  await expect.poll(() => fondo(page)).not.toBe(claro)
-  expect(await fondo(page)).toBe('rgb(13, 22, 40)') // --esmalte oscuro #0d1628
+  expect(claro).not.toBe('rgb(13, 22, 40)')
+  await expect.poll(() => fondo(page)).toBe('rgb(13, 22, 40)') // --esmalte oscuro #0d1628 (tras la transición de 0,2 s)
 })
 
 test('F20: la elección se recuerda al recargar, sin parpadeo', async ({ page }) => {
