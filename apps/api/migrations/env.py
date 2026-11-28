@@ -22,6 +22,7 @@ if config.config_file_name is not None:
 import cba.catalogo.infra.models  # noqa: E402,F401
 import cba.compras.infra.models  # noqa: E402,F401
 import cba.costeo.infra.models  # noqa: E402,F401
+import cba.ia.infra.models  # noqa: E402,F401
 import cba.inventario.infra.models  # noqa: E402,F401
 import cba.pedidos.infra.models  # noqa: E402,F401
 from cba.shared.db import Base  # noqa: E402

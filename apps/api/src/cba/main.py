@@ -6,6 +6,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import text
 
 from cba.costeo import router as costeo_router
+from cba.ia import recomendaciones_router
 from cba.ia import router as ia_router
 from cba.shared.db import get_engine
 from cba.shared.errores import ErrorDeDominio
@@ -28,6 +29,8 @@ app.include_router(costeo_router)
 app.include_router(costeo_router, prefix="/api", include_in_schema=False)
 app.include_router(ia_router)
 app.include_router(ia_router, prefix="/api", include_in_schema=False)
+app.include_router(recomendaciones_router)
+app.include_router(recomendaciones_router, prefix="/api", include_in_schema=False)
 
 
 @app.get("/health")
