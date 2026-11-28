@@ -5,7 +5,7 @@ gana en una métrica, el informe lo dice.
 """
 import json
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
 
@@ -327,3 +327,76 @@ def _markdown(datos, m1, m7, agregado, por_insumo) -> str:
     L.append("- Precio de la carne sintético 46 -> 48 Bs/kg (13/11); otros insumos con el precio "
              "inicial del paquete.")
     return "\n".join(L) + "\n"
+
+
+_BOLIVIA = timezone(timedelta(hours=-4))
+
+
+def _entero_str(valor: str) -> str:
+    return str(int(Decimal(valor)))
+
+
+def cargar_evaluacion_tabla(ruta_json: Path | None = None) -> dict:
+    """Devuelve la última evaluación en el formato tabular que consume la pestaña Evaluación.
+
+    Lee `evals/resultados.json` (si no existe, corre `ejecutar_evaluacion()`). Nunca inventa cifras.
+    """
+    ruta = ruta_json or (carpeta_sintetico().parents[1] / "evals" / "resultados.json")
+    if ruta.exists():
+        datos = json.loads(ruta.read_text(encoding="utf-8"))
+        mtime = datetime.fromtimestamp(ruta.stat().st_mtime, tz=_BOLIVIA)
+        fecha_str = str(datos.get("fecha", ""))
+        if "T" in fecha_str:
+            generado_en = fecha_str
+        elif fecha_str == mtime.date().isoformat():
+            generado_en = mtime.isoformat(timespec="seconds")
+        else:
+            generado_en = f"{fecha_str}T08:00:00-04:00"
+    else:
+        res = ejecutar_evaluacion(carpeta_salida=ruta.parent)
+        datos = res.datos
+        generado_en = datetime.now(tz=_BOLIVIA).isoformat(timespec="seconds")
+
+    h7 = datos["pronostico"]["h1_7"]
+    comp = datos["compras"]["agregado"]
+    return {
+        "generado_en": generado_en,
+        "origen": datos.get("origen_datos", S.ORIGEN),
+        "columnas": [
+            {"clave": "metodo", "etiqueta": "Método"},
+            {"clave": "wape", "etiqueta": "WAPE %"},
+            {"clave": "mase", "etiqueta": "MASE"},
+            {"clave": "quiebres", "etiqueta": "Quiebres"},
+            {"clave": "merma_bs", "etiqueta": "Merma (Bs)"},
+        ],
+        "filas": [
+            {
+                "metodo": ETIQUETAS["tradicional"],
+                "wape": "—",
+                "mase": "—",
+                "quiebres": _entero_str(comp["tradicional"]["quiebres"]),
+                "merma_bs": comp["tradicional"]["merma_bs"],
+            },
+            {
+                "metodo": ETIQUETAS["promedio_movil"],
+                "wape": h7["PromedioMovil"]["wape"],
+                "mase": h7["PromedioMovil"]["mase"],
+                "quiebres": _entero_str(comp["promedio_movil"]["quiebres"]),
+                "merma_bs": comp["promedio_movil"]["merma_bs"],
+            },
+            {
+                "metodo": "SeasonalNaive (s=7)",
+                "wape": h7["SeasonalNaive"]["wape"],
+                "mase": h7["SeasonalNaive"]["mase"],
+                "quiebres": "—",
+                "merma_bs": "—",
+            },
+            {
+                "metodo": ETIQUETAS["ia"],
+                "wape": h7["AutoETS"]["wape"],
+                "mase": h7["AutoETS"]["mase"],
+                "quiebres": _entero_str(comp["ia"]["quiebres"]),
+                "merma_bs": comp["ia"]["merma_bs"],
+            },
+        ],
+    }

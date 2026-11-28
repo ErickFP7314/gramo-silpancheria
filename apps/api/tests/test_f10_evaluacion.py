@@ -2,6 +2,8 @@
 import json
 from decimal import Decimal
 
+import pytest
+
 from cba.ia.application.evaluacion import ejecutar_evaluacion
 from cba.ia.domain.simulacion import simular
 from cba.ia.infra.metricas import wape
@@ -50,3 +52,24 @@ def test_eval_es_determinista(tmp_path):
     a = ejecutar_evaluacion(carpeta_salida=tmp_path / "a", fecha=date(2026, 11, 28))
     b = ejecutar_evaluacion(carpeta_salida=tmp_path / "b", fecha=date(2026, 11, 28))
     assert a.datos == b.datos
+
+
+@pytest.mark.parametrize("ruta", ["/ia/evaluacion", "/api/ia/evaluacion"])
+def test_endpoint_evaluacion_devuelve_tabla_sintetica(ruta):
+    from fastapi.testclient import TestClient
+
+    from cba.main import app
+
+    r = TestClient(app).get(ruta)
+    assert r.status_code == 200
+    j = r.json()
+    assert j["origen"] == "sintetico"
+    assert j["generado_en"].startswith("2026-11-28")
+    claves = [c["clave"] for c in j["columnas"]]
+    assert claves == ["metodo", "wape", "mase", "quiebres", "merma_bs"]
+    assert len(j["filas"]) == 4
+    por_metodo = {f["metodo"]: f for f in j["filas"]}
+    assert any(f["quiebres"] == "92" for f in j["filas"])
+    assert any(f["wape"] == "36.3" and f["quiebres"] == "1" for f in j["filas"])
+    assert any(f["wape"] == "34.5" for f in j["filas"])
+    assert len(por_metodo) == 4

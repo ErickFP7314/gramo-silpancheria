@@ -10,6 +10,7 @@ from fastapi import APIRouter, Depends, Query
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
+from cba.ia.application.evaluacion import cargar_evaluacion_tabla
 from cba.ia.application.servicio import AVISO, Sugerencia, compra_sugerida
 from cba.shared.db import get_session
 from cba.shared.dinero import q1, q2
@@ -157,3 +158,20 @@ def get_compra_sugerida(
         unidad_precio=unidad_precio,
     )
     return _salida(s)
+
+
+class ColumnaEvalOut(BaseModel):
+    clave: str
+    etiqueta: str
+
+
+class EvaluacionOut(BaseModel):
+    generado_en: str
+    origen: str
+    columnas: list[ColumnaEvalOut]
+    filas: list[dict[str, str]]
+
+
+@router.get("/ia/evaluacion", response_model=EvaluacionOut)
+def get_evaluacion() -> EvaluacionOut:
+    return EvaluacionOut(**cargar_evaluacion_tabla())

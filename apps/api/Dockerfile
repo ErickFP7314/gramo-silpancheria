@@ -19,6 +19,7 @@ ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 \
 RUN useradd --system --uid 10001 --home-dir /app gramo
 COPY --from=build --chown=gramo /app/apps/api /app/apps/api
 COPY --chown=gramo data /app/data
+COPY --chown=gramo evals /app/evals
 COPY --chmod=0755 apps/api/docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 WORKDIR /app/apps/api
 USER gramo
