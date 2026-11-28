@@ -16,7 +16,7 @@ from cba.comandas.domain.estados import AREAS
 from cba.shared.db import get_session
 from cba.shared.sse import respuesta_sse
 
-# scope="function": la transacción se confirma ANTES de enviar la respuesta (sin carrera con la lectura siguiente).
+# scope="function": la transacción se confirma ANTES de responder (evita leer estado viejo).
 SesionDep = Annotated[Session, Depends(get_session, scope="function")]
 AreaQuery = Annotated[str | None, Query(description="cocina | barra (sin él, ambas)")]
 

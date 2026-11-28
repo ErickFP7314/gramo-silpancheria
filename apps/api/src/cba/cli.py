@@ -68,9 +68,16 @@ def main(argv: list[str] | None = None) -> int:
     sint = sub.add_parser("sintetico", help="genera data/sintetico (semilla fija, etiquetada)")
     sint.add_argument("--semilla", type=int, default=20261128)
     sub.add_parser("eval", help="backtest IA vs método tradicional -> evals/resultados.md")
-    sub.add_parser("demo-reset", help="vacía la base y reimporta el estado oficial de apertura (F11)")
+    sub.add_parser(
+        "demo-reset",
+        help="vacía la base y reimporta el estado oficial de apertura (F11)",
+    )
     dr = sub.add_parser("demo-run", help="ejecuta el escenario oficial por la API (F11)")
-    dr.add_argument("--url", default=None, help="URL de la API en marcha (sin esto usa la app en proceso)")
+    dr.add_argument(
+        "--url",
+        default=None,
+        help="URL de la API en marcha (sin esto usa la app en proceso)",
+    )
     for nombre in COMANDOS:
         sub.add_parser(nombre)
     args = parser.parse_args(argv)
