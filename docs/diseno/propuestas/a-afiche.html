@@ -16,6 +16,7 @@
   --tinta:#16133f; --tinta-2:#4a4680;
   --rosa:#ff2d87; --rosa-osc:#c80a5c; --rosa-tinta:#d4095f; --naranja:#ff7a1a; --lima:#b6ee2e; --verde:#18c964; --verde-osc:#0a7a3b;
   --amarillo:#ffe512;
+  --sup:#ffffff; --vacio:#ebe9f6; --rosa-hover:#a8064a; --indigo-texto:#1d1958; --accion:#1d1958; --sobre-fluo:#16133f; --naranja-texto:#b04f00;
   --f-cartel:"Bungee","Arial Black",system-ui,sans-serif;
   --f-texto:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
   --gutter:max(16px,env(safe-area-inset-left,0px));
@@ -23,11 +24,23 @@
   --head:64px;
   color-scheme:light;
 }
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --indigo:#17134a; --indigo-2:#231e63; --indigo-3:#3d3696;
+  --papel:#0d0b26; --papel-2:#16133d; --sup:#201c52; --linea:#2f2a6b; --vacio:#2c2766;
+  --tinta:#f1efff; --tinta-2:#b8b3ee; --indigo-texto:#c9c4ff; --accion:#4c43c2;
+  --rosa-osc:#ff6aae; --verde-osc:#3ddc84; --naranja-texto:#ffa45c;
+  color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --indigo:#17134a; --indigo-2:#231e63; --indigo-3:#3d3696;
+  --papel:#0d0b26; --papel-2:#16133d; --sup:#201c52; --linea:#2f2a6b; --vacio:#2c2766;
+  --tinta:#f1efff; --tinta-2:#b8b3ee; --indigo-texto:#c9c4ff; --accion:#4c43c2;
+  --rosa-osc:#ff6aae; --verde-osc:#3ddc84; --naranja-texto:#ffa45c;
+  color-scheme:dark;}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--papel);color:var(--tinta);font:400 17px/1.55 var(--f-texto);font-variation-settings:"wdth" 100;padding-top:env(safe-area-inset-top,0px)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--indigo);z-index:60}
-::selection{background:var(--amarillo);color:var(--tinta)}
+::selection{background:var(--amarillo);color:var(--sobre-fluo)}
 :focus-visible{outline:3px solid var(--rosa);outline-offset:3px;border-radius:6px}
 a{color:inherit}
 html{scrollbar-color:var(--indigo-3) var(--papel-2)}
@@ -44,15 +57,20 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .top nav{margin-left:auto;display:flex;gap:4px}
 .top nav a{font:600 14px/1 var(--f-texto);text-decoration:none;padding:10px 12px;border-radius:999px;color:#e4e2ff;transition:background-color .2s,color .2s}
 .top nav a:hover{background:var(--indigo-3);color:#fff}
+.ctl{display:flex;gap:6px}
+.tg{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 12px;border-radius:999px;border:1.5px solid #6d67c9;background:transparent;color:#fff;font:700 13px/1 var(--f-texto);cursor:pointer;transition:border-color .2s,background-color .2s}
+.tg:hover{border-color:#fff;background:var(--indigo-3)}
+.tg svg{width:16px;height:16px}
 .volver{font:600 13px/1 var(--f-texto);color:#fff;text-decoration:none;padding:9px 14px;border:1.5px solid #6d67c9;border-radius:999px;white-space:nowrap}
 .volver:hover{border-color:#fff}
-@media (max-width:900px){.top nav{display:none}.volver{margin-left:auto}}
+@media (max-width:900px){.top nav{display:none}.ctl{margin-left:auto}}
+@media (max-width:560px){.tg span,.marca span{display:none}.tg{padding:0 10px}.volver{padding:9px 10px}.top-in{gap:8px}}
 
 /* Hero con precio que se arrastra */
 .hero{height:210vh;position:relative}
 .hero-in{position:sticky;top:calc(var(--head) + env(safe-area-inset-top,0px));min-height:calc(100vh - var(--head));display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(28px,5vh,64px) var(--gutter-r) 40px var(--gutter);max-width:1320px;margin:0 auto}
 .hero h1{font:400 clamp(44px,7.4vw,104px)/.92 var(--f-cartel);margin:0;letter-spacing:-.01em;text-wrap:balance}
-.hero h1 .r{color:var(--rosa-tinta)}
+.hero h1 .r{color:var(--rosa-osc)}
 .hero p.lead{font-size:clamp(18px,1.6vw,21px);max-width:34ch;color:var(--tinta-2);margin:22px 0 0}
 .leyenda{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;font:600 13px/1.2 var(--f-texto);color:var(--tinta-2)}
 .leyenda i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
@@ -70,7 +88,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .cartel .precio span{font:800 22px/1 var(--f-texto);padding-bottom:10px}
 .cartel .antes{font:700 18px/1 var(--f-texto);margin-top:14px;display:flex;align-items:center;gap:8px}
 .cartel .antes s{text-decoration-thickness:3px;text-decoration-color:var(--indigo)}
-.sello{position:absolute;right:-18px;bottom:22%;width:118px;height:118px;border-radius:50%;border:4px solid var(--indigo);color:var(--indigo);background:var(--amarillo);display:grid;place-items:center;text-align:center;font:400 17px/1.05 var(--f-cartel);
+.sello{position:absolute;right:-18px;bottom:22%;width:118px;height:118px;border-radius:50%;border:4px solid var(--sobre-fluo);color:var(--sobre-fluo);background:var(--amarillo);display:grid;place-items:center;text-align:center;font:400 17px/1.05 var(--f-cartel);
   --t:clamp(0,calc((var(--p,1) - .55)*4),1);transform:rotate(calc(40deg - var(--t)*52deg)) scale(calc(1.5 - var(--t)*.5));opacity:calc(.18 + var(--t)*.82)}
 .sello small{display:block;font:800 12px/1 var(--f-texto);letter-spacing:.04em;margin-top:4px}
 .margenes{width:min(420px,88vw);display:grid;gap:10px}
@@ -122,10 +140,10 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .ph{background:var(--indigo);color:#fff;padding:12px 16px 14px}
 .ph-row{display:flex;align-items:center;gap:10px}
 .ph h3{font:400 20px/1 var(--f-cartel);margin:0}
-.ph .mesa{margin-left:auto;font:700 13px/1 var(--f-texto);background:var(--amarillo);color:var(--tinta);padding:7px 10px;border-radius:999px}
+.ph .mesa{margin-left:auto;font:700 13px/1 var(--f-texto);background:var(--amarillo);color:var(--sobre-fluo);padding:7px 10px;border-radius:999px}
 .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--indigo-2);border-radius:12px;padding:4px;margin-top:12px}
 .seg span{text-align:center;padding:9px 0;border-radius:9px;font-weight:700;font-size:13px;color:#cfccf6}
-.seg .on{background:#fff;color:var(--tinta)}
+.seg .on{background:var(--papel);color:var(--tinta)}
 .lista{flex:1;overflow:hidden;padding:4px 16px}
 .lista h4{font:800 11px/1 var(--f-texto);letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-2);margin:14px 0 6px}
 .it{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--linea)}
@@ -133,10 +151,10 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .it small{color:var(--tinta-2);font-size:12.5px}
 .step{display:flex;align-items:center;gap:6px}
 .step i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--papel-2);color:var(--tinta);font-style:normal}
-.step i.mas{background:var(--indigo);color:#fff}
+.step i.mas{background:var(--accion);color:#fff}
 .step em{font:400 18px/1 var(--f-cartel);font-style:normal;min-width:22px;text-align:center}
 .it.sel{background:linear-gradient(90deg,rgba(255,229,18,.28),rgba(255,229,18,0));margin-inline:-16px;padding-inline:16px}
-.pie{border-top:1.5px solid var(--linea);padding:12px 16px 18px;background:#fff}
+.pie{border-top:1.5px solid var(--linea);padding:12px 16px 18px;background:var(--sup)}
 .ruta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .ruta span{font:700 11.5px/1 var(--f-texto);padding:6px 8px;border-radius:7px;background:var(--papel-2);display:inline-flex;gap:5px;align-items:center}
 .ruta svg{width:14px;height:14px}
@@ -145,7 +163,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .total b{font:400 30px/1 var(--f-cartel)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:14px;border:0;font:800 15px/1 var(--f-texto);cursor:pointer;transition:background-color .2s,transform .15s}
 .btn.pri{background:var(--rosa-tinta);color:#fff;width:100%}
-.btn.pri:hover{background:var(--rosa-osc)}
+.btn.pri:hover{background:var(--rosa-hover)}
 
 /* Tablet de cocina */
 .tab{width:900px;height:600px;border-radius:30px;background:#0f0d33;padding:14px;box-shadow:0 60px 90px -50px rgba(10,9,24,.65);
@@ -155,23 +173,23 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .kh h3{margin:0;font:400 24px/1 var(--f-cartel)}
 .kh .tabs{display:flex;gap:6px;margin-left:16px}
 .kh .tabs span{padding:9px 14px;border-radius:999px;font:700 14px/1 var(--f-texto);color:#cfccf6}
-.kh .tabs .on{background:#fff;color:var(--tinta)}
+.kh .tabs .on{background:var(--papel);color:var(--tinta)}
 .vivo{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font:800 13px/1 var(--f-texto);letter-spacing:.04em}
 .vivo i{width:10px;height:10px;border-radius:50%;background:var(--amarillo)}
 .cols{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:16px}
 .col h4{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:800 13px/1 var(--f-texto);letter-spacing:.06em;text-transform:uppercase}
 .col h4 i{width:10px;height:10px;border-radius:50%}
-.tk{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 2px 0 var(--linea),0 10px 20px -16px rgba(10,9,24,.4);display:grid;gap:10px}
+.tk{background:var(--sup);border-radius:16px;padding:14px 16px;box-shadow:0 2px 0 var(--linea),0 10px 20px -16px rgba(10,9,24,.4);display:grid;gap:10px}
 .tk.ahora{outline:3px solid var(--amarillo);outline-offset:0}
 .tk-h{display:flex;justify-content:space-between;align-items:baseline}
 .tk-h b{font:400 22px/1 var(--f-cartel)}
 .tk-h span{font:700 13px/1 var(--f-texto);color:var(--tinta-2)}
 .tk .modo{font:800 12px/1 var(--f-texto);display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border-radius:8px;background:var(--papel-2);width:max-content}
-.tk .modo.llevar{background:var(--indigo);color:#fff}
+.tk .modo.llevar{background:var(--accion);color:#fff}
 .pl{display:flex;align-items:baseline;gap:10px;font-weight:700;font-size:17px}
 .pl b{font:400 30px/1 var(--f-cartel);min-width:42px}
 .tk .acc{min-height:46px;border-radius:12px;font:800 15px/1 var(--f-texto);display:flex;align-items:center;justify-content:center;gap:8px}
-.acc.empezar{background:var(--indigo);color:#fff}
+.acc.empezar{background:var(--accion);color:#fff}
 .acc.listo{background:var(--verde);color:#062a15}
 .acc.entregar{background:var(--papel-2);color:var(--tinta)}
 .env{font:700 13px/1.2 var(--f-texto);color:var(--tinta-2);display:flex;gap:6px;align-items:center}
@@ -180,18 +198,18 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .barra-mini .kds{border-radius:14px}
 .barra-mini .kh{padding:10px 14px}.barra-mini .kh h3{font-size:18px}
 .bm{padding:10px 12px;display:grid;gap:8px}
-.bm div{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:12px;padding:10px 12px;font-weight:700;font-size:14px}
+.bm div{display:flex;justify-content:space-between;align-items:center;background:var(--sup);border-radius:12px;padding:10px 12px;font-weight:700;font-size:14px}
 .bm div b{font:400 16px/1 var(--f-cartel)}
 
 /* Admin */
-.win{width:1120px;height:720px;border-radius:18px;background:#fff;overflow:hidden;box-shadow:0 70px 100px -60px rgba(10,9,24,.7),0 0 0 1px var(--linea);display:grid;grid-template-columns:212px 1fr;
+.win{width:1120px;height:720px;border-radius:18px;background:var(--sup);overflow:hidden;box-shadow:0 70px 100px -60px rgba(10,9,24,.7),0 0 0 1px var(--linea);display:grid;grid-template-columns:212px 1fr;
   transform:rotateY(calc((1 - var(--q))*24deg)) rotateX(calc((1 - var(--q))*8deg)) translateX(calc((1 - var(--q))*40px))}
 .inv .win{transform:rotateY(calc((1 - var(--q))*-24deg)) rotateX(calc((1 - var(--q))*8deg)) translateX(calc((1 - var(--q))*-40px))}
 .rail{background:var(--indigo);color:#d8d6fa;padding:20px 14px;display:flex;flex-direction:column;gap:4px}
 .rail .marca{padding:4px 8px 18px}
 .rail .marca b{font-size:22px}
 .rail a{display:flex;align-items:center;gap:10px;padding:10px 10px;border-radius:10px;text-decoration:none;font:600 14px/1 var(--f-texto)}
-.rail a.on{background:#fff;color:var(--tinta)}
+.rail a.on{background:var(--papel);color:var(--tinta)}
 .rail a .bd{margin-left:auto;background:var(--rosa-tinta);color:#fff;font:800 11px/1 var(--f-texto);padding:4px 7px;border-radius:999px}
 .rail .loc{margin-top:auto;font-size:12px;line-height:1.4;color:#a9a5e6;padding:8px 10px}
 .main{background:var(--papel-2);padding:18px 22px;display:flex;flex-direction:column;gap:14px;min-width:0}
@@ -199,11 +217,11 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .mh h3{margin:0;font:400 26px/1 var(--f-cartel)}
 .mh .fecha{font:600 14px/1 var(--f-texto);color:var(--tinta-2)}
 .mh .vivo{color:var(--tinta)}
-.evento{display:flex;align-items:center;gap:14px;background:var(--amarillo);border-radius:14px;padding:12px 16px;font-weight:600;font-size:14.5px}
+.evento{display:flex;align-items:center;gap:14px;background:var(--amarillo);color:var(--sobre-fluo);border-radius:14px;padding:12px 16px;font-weight:600;font-size:14.5px}
 .evento b.h{font:400 18px/1 var(--f-cartel)}
-.evento .ver{margin-left:auto;background:var(--tinta);color:#fff;border-radius:10px;padding:10px 14px;font:800 13px/1 var(--f-texto);white-space:nowrap}
+.evento .ver{margin-left:auto;background:var(--sobre-fluo);color:#fff;border-radius:10px;padding:10px 14px;font:800 13px/1 var(--f-texto);white-space:nowrap}
 .grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;min-height:0;flex:1}
-.panel{background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 1px 0 var(--linea);min-width:0}
+.panel{background:var(--sup);border-radius:16px;padding:16px 18px;box-shadow:0 1px 0 var(--linea);min-width:0}
 .panel h4{margin:0 0 10px;font:800 13px/1 var(--f-texto);letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
 .panel h4 small{font-weight:600;letter-spacing:0;text-transform:none;color:var(--tinta-2);font-size:12.5px}
 table{border-collapse:collapse;width:100%;font-size:14px}
@@ -222,7 +240,7 @@ td b{font-weight:800}
 .al-top span{font:400 16px/1 var(--f-cartel)}
 .al-top .u{font:700 12px/1 var(--f-texto);margin-left:3px}
 .al-top span small{font:600 12px/1 var(--f-texto);color:var(--tinta-2)}
-.fuente{position:relative;height:14px;border-radius:999px;background:#ebe9f6;overflow:hidden}
+.fuente{position:relative;height:14px;border-radius:999px;background:var(--vacio);overflow:hidden}
 .fuente i{position:absolute;inset:0 auto 0 0;width:var(--v);border-radius:999px;background:linear-gradient(90deg,var(--verde-osc),var(--verde) 55%,var(--lima))}
 .fuente.bajo i{background:linear-gradient(90deg,var(--rosa-tinta),var(--rosa) 65%,#ff7ab4)}
 .fuente::after{content:"";position:absolute;top:-3px;bottom:-3px;left:var(--m);width:2px;background:var(--tinta)}
@@ -238,31 +256,31 @@ td b{font-weight:800}
 .estado{position:relative;display:flex;align-items:center;gap:12px}
 .chip{font:800 12px/1 var(--f-texto);padding:6px 9px;border-radius:7px;letter-spacing:.03em;display:inline-flex;align-items:center;gap:6px}
 .chip.sint{background:var(--papel-2);color:var(--tinta-2);border:1.5px dashed #a9a5e6}
-.chip.prop{border:2px solid var(--indigo);color:var(--indigo)}
+.chip.prop{border:2px solid var(--indigo-texto);color:var(--indigo-texto)}
 .cmp{border-radius:14px;padding:14px 16px;display:grid;gap:6px}
 .cmp.trad{background:var(--papel-2)}
-.cmp.ia{background:#fff;box-shadow:0 0 0 2px var(--indigo) inset}
+.cmp.ia{background:var(--sup);box-shadow:0 0 0 2px var(--indigo-texto) inset}
 .cmp .h5{margin:0;font:800 12.5px/1.2 var(--f-texto);letter-spacing:.05em;text-transform:uppercase;color:var(--tinta-2)}
 .cmp .cant{font:400 40px/1 var(--f-cartel)}
 .cmp .cant small{font:700 16px/1 var(--f-texto)}
 .cmp p{margin:0;font-size:13.5px;line-height:1.45;color:var(--tinta-2)}
 .cmp .rk{font:800 13px/1.3 var(--f-texto);color:var(--rosa-osc)}
 .cmp .ok{font:800 13px/1.3 var(--f-texto);color:var(--verde-osc)}
-.expl{background:#fff;border-radius:14px;padding:14px 16px;font-size:14.5px;line-height:1.55}
+.expl{background:var(--sup);border-radius:14px;padding:14px 16px;font-size:14.5px;line-height:1.55}
 .expl small{display:block;margin-top:8px;color:var(--tinta-2);font-size:12.5px}
 .sub{margin:2px 0 8px;font:800 13px/1 var(--f-texto);letter-spacing:.06em;text-transform:uppercase;display:flex;gap:10px;align-items:baseline}
 .sub small{font-weight:600;letter-spacing:0;text-transform:none;color:var(--tinta-2);font-size:12.5px}
 .precios{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.op{border-radius:12px;padding:10px 12px;background:#fff;box-shadow:0 0 0 1.5px var(--linea) inset;display:grid;gap:3px}
+.op{border-radius:12px;padding:10px 12px;background:var(--sup);box-shadow:0 0 0 1.5px var(--linea) inset;display:grid;gap:3px}
 .op.sug{box-shadow:0 0 0 2.5px var(--verde) inset}
 .op b{font:400 22px/1 var(--f-cartel)}
 .op span{font-size:12.5px;color:var(--tinta-2);font-weight:600}
 .acciones{display:flex;gap:10px}
 .acciones .btn{flex:1}
 .btn.ok{background:var(--verde);color:#062a15}
-.btn.sec{background:#fff;color:var(--tinta);box-shadow:0 0 0 1.5px var(--linea) inset}
-.btn.no{background:#fff;color:var(--rosa-osc);box-shadow:0 0 0 1.5px #ffc0da inset}
-.aprob{position:absolute;right:26px;top:96px;border:5px solid var(--verde-osc);color:var(--verde-osc);font:400 34px/1 var(--f-cartel);padding:10px 16px;border-radius:12px;background:rgba(255,255,255,.7);
+.btn.sec{background:var(--sup);color:var(--tinta);box-shadow:0 0 0 1.5px var(--linea) inset}
+.btn.no{background:var(--sup);color:var(--rosa-osc);box-shadow:0 0 0 1.5px #ffc0da inset}
+.aprob{position:absolute;right:26px;top:96px;border:5px solid var(--verde-osc);color:var(--verde-osc);font:400 34px/1 var(--f-cartel);padding:10px 16px;border-radius:12px;background:color-mix(in srgb,var(--sup) 78%,transparent);
   --t:clamp(0,calc((var(--p,1) - .62)*4),1);transform:rotate(calc(28deg - var(--t)*38deg)) scale(calc(1.7 - var(--t)*.7));opacity:calc(var(--t)*1);pointer-events:none}
 .aprob small{display:block;font:800 12px/1.2 var(--f-texto);letter-spacing:.04em;margin-top:4px}
 @media (prefers-reduced-motion:reduce){.aprob{opacity:0}}
@@ -282,9 +300,9 @@ td b{font-weight:800}
 .comp{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
 .estados{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
 .st-s{font:400 15px/1 var(--f-cartel);padding:9px 12px;border-radius:9px}
-.st-s.p{border:2.5px solid var(--indigo);color:var(--indigo)}
+.st-s.p{border:2.5px solid var(--indigo-texto);color:var(--indigo-texto)}
 .st-s.a{border:2.5px solid var(--verde-osc);color:var(--verde-osc);transform:rotate(-4deg)}
-.st-s.e{border:2.5px solid var(--naranja);color:#b04f00}
+.st-s.e{border:2.5px solid var(--naranja);color:var(--naranja-texto)}
 .st-s.e s{text-decoration-thickness:2px}
 .st-s.r{border:2.5px solid var(--rosa);color:var(--rosa-osc);transform:rotate(3deg)}
 @media (max-width:860px){.sis{grid-template-columns:1fr}.tintas{grid-template-columns:repeat(2,1fr)}}
@@ -301,6 +319,7 @@ td b{font-weight:800}
 .escenario.pan .scaler{left:0;transform-origin:0 0;transform:scale(var(--s,1))}
 .desliza{margin:10px 0 0;font-size:13.5px;line-height:1.4;color:var(--tinta-2)}
 </style>
+<script>try{var t=localStorage.getItem("gramo-tema");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -319,6 +338,10 @@ td b{font-weight:800}
   <symbol id="i-spark" viewBox="0 0 24 24"><path d="M9.9 15.5a2 2 0 0 0-1.4-1.4l-6.1-1.6a.5.5 0 0 1 0-1l6.1-1.6a2 2 0 0 0 1.4-1.4l1.6-6.1a.5.5 0 0 1 1 0l1.6 6.1a2 2 0 0 0 1.4 1.4l6.1 1.6a.5.5 0 0 1 0 1l-6.1 1.6a2 2 0 0 0-1.4 1.4l-1.6 6.1a.5.5 0 0 1-1 0z"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-sys" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-lang" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></symbol>
 </svg>
 
@@ -328,6 +351,10 @@ td b{font-weight:800}
     <nav aria-label="Escenas">
       <a href="#mesero">Mesero</a><a href="#cocina">Cocina y barra</a><a href="#admin">Admin</a><a href="#ia">Recomendación</a><a href="#sistema">Sistema</a>
     </nav>
+    <div class="ctl">
+      <button class="tg" type="button" data-idioma aria-label="Switch to English"><svg class="i"><use href="#i-lang"/></svg><span data-idioma-txt>EN</span></button>
+      <button class="tg" type="button" data-tema aria-label="Tema: sistema"><svg class="i"><use href="#i-sys" data-tema-ico/></svg><span data-tema-txt>Sistema</span></button>
+    </div>
     <a class="volver" href="index.html">Las 4 propuestas</a>
   </div>
 </header>
@@ -572,8 +599,8 @@ td b{font-weight:800}
   <div class="sis">
     <div class="tintas">
       <div class="tinta" style="background:var(--indigo);color:#fff"><b>Índigo</b>Marco de la app, navegación</div>
-      <div class="tinta" style="background:var(--rosa);color:var(--tinta)"><b>Rosa fluo</b>Bajo mínimo, pérdida de margen</div>
-      <div class="tinta" style="background:var(--amarillo);color:var(--tinta)"><b>Amarillo</b>Solo lo que pasa ahora</div>
+      <div class="tinta" style="background:var(--rosa);color:var(--sobre-fluo)"><b>Rosa fluo</b>Bajo mínimo, pérdida de margen</div>
+      <div class="tinta" style="background:var(--amarillo);color:var(--sobre-fluo)"><b>Amarillo</b>Solo lo que pasa ahora</div>
       <div class="tinta" style="background:var(--verde);color:#062a15"><b>Verde</b>Listo, aprobado</div>
       <div class="tinta" style="background:var(--papel-2);color:var(--tinta)"><i class="franja"></i><b>Fuente de tinta</b>Stock: rosa bajo mínimo, verde en orden</div>
       <div class="tinta" style="background:var(--papel-2);color:var(--tinta)"><b>Papel</b>Zonas de trabajo</div>
@@ -617,12 +644,14 @@ td b{font-weight:800}
     }
   });
   // Precio de la carne arrastrado por el scroll: una sola variable mueve cada cifra.
-  const fmt = (n, d) => n.toFixed(d).replace('.', ',');
+  let idioma = 'es', ultimoP = 0;
+  const fmt = (n, d) => idioma === 'en' ? n.toFixed(d) : n.toFixed(d).replace('.', ',');
   const halfUp = (x, d) => { const f = 10 ** d; return Math.floor(x * f + 0.5 + 1e-9) / f; };
   const recetas = [ { p: 2800, g: 140, otro: 4680 }, { p: 3500, g: 200, otro: 5800 }, { p: 2200, g: 110, otro: 4265 } ]; // centavos y milésimas de Bs
   const base = recetas.map(r => halfUp((r.p - halfUp((r.otro + r.g * 48) / 1000, 2) * 100) / r.p * 100, 1));
   const out = {}; document.querySelectorAll('[data-v]').forEach(el => out[el.dataset.v] = el);
   const precio = p => {
+    ultimoP = p;
     const kg = 48 + Math.round(p * 8 * 100) / 100;
     out.precio.textContent = Math.round(kg);
     recetas.forEach((r, i) => {
@@ -650,6 +679,57 @@ td b{font-weight:800}
   addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(() => { q = false; tick(); }); } }, { passive: true });
   addEventListener('resize', () => { fit(); tick(); });
   fit(); tick();
+
+  // Idioma ES/EN y tema claro/oscuro/sistema
+  const EN = {"Mesero": "Waiter", "Cocina y barra": "Kitchen & bar", "Recomendación": "Recommendation", "Sistema": "System", "Las 4 propuestas": "All 4 proposals", "Al gramo": "To the gram,", "y al": "to the", "centavo.": "cent.", "Cuando la carne sube, Gramo recalcula cada plato antes de que entre el siguiente pedido. Baja la página y mira cómo cambia el margen.": "When beef goes up, Gramo recalculates every plate before the next order comes in. Scroll down and watch the margin change.", "Bajo mínimo": "Below minimum", "Pasa ahora": "Happening now", "Listo": "Ready", "CARNE DE RES": "BEEF", "Antes": "Was", "· filete para apanar": "· cutlet for breading", "SUBIÓ": "UP", "28,00 Bs · costo": "28.00 Bs · cost", "35,00 Bs · costo": "35.00 Bs · cost", "22,00 Bs · costo": "22.00 Bs · cost", "El mesero toca, Gramo suma.": "The waiter taps, Gramo adds up.", "Mesa o para llevar, productos grandes para el pulgar y el total siempre a la vista. Al enviar, los platos van a cocina y las bebidas a barra.": "Dine-in or takeaway, big buttons for the thumb and the total always in sight. On send, plates go to the kitchen and drinks to the bar.", "Para llevar suma un envase por plato, sin que nadie se acuerde.": "Takeaway adds one container per plate, without anyone having to remember.", "El pedido descuenta el inventario al confirmarse, no antes.": "The order deducts inventory when it is confirmed, not before.", "Pedido #101": "Order #101", "Mesa 3": "Table 3", "Mesa 1": "Table 1", "Mesa": "Dine-in", "Para llevar": "Takeaway", "Platos": "Plates", "Bebidas": "Drinks", "28,00 Bs": "28.00 Bs", "35,00 Bs · doble huevo": "35.00 Bs · double egg", "22,00 Bs · en pan": "22.00 Bs · in bread", "10,00 Bs · 400 ml": "10.00 Bs · 400 ml", "8,00 Bs · 500 ml": "8.00 Bs · 500 ml", "6 platos a cocina": "6 plates to kitchen", "4 bebidas a barra": "4 drinks to bar", "Total a cobrar": "Amount due", "Enviar pedido": "Send order", "Cada estación ve solo lo suyo.": "Each station sees only its own.", "Tres pedidos casi a la vez. Cocina recibe los platos, barra las bebidas, al instante y en letra que se lee a dos metros con las manos ocupadas.": "Three orders almost at once. The kitchen gets the plates and the bar the drinks, instantly, in type you can read from two meters away with your hands full.", "Pendiente, En preparación, Listo: un toque por estado.": "Pending, Preparing, Ready: one tap per state.", "El pedido para llevar avisa sus 8 envases.": "The takeaway order flags its 8 containers.", "Cocina": "Kitchen", "Activos 3": "Active 3", "Entregados 4": "Served 4", "EN VIVO": "LIVE", "Pendiente": "Pending", "hace 1 min": "1 min ago", "Empezar": "Start", "En preparación": "Preparing", "hace 6 min": "6 min ago", "8 envases descontados": "8 containers deducted", "Marcar listo": "Mark ready", "hace 11 min": "11 min ago", "Entregado": "Served", "Barra": "Bar", "#101 · Jugo de naranja": "#101 · Orange juice", "#102 · Soda personal": "#102 · Personal soda", "#103 · Jugo + Soda": "#103 · Juice + Soda", "Lo que bajó, en rosa.": "What dropped, in pink.", "Después de los tres pedidos quedan 440 g de carne y 500 g de naranja, ambos bajo su mínimo. Los demás 11 insumos están en orden.": "After the three orders there are 440 g of beef and 500 g of oranges left, both below their minimum. The other 11 ingredients are fine.", "Cada gramo sale de un movimiento de kardex que se puede revisar.": "Every gram comes from a stock-ledger entry you can review.", "El margen usa el costo de reposición: el precio de hoy, no el de la compra vieja.": "The margin uses replacement cost: today's price, not the old purchase price.", "Resumen": "Overview", "Pedidos": "Orders", "Inventario": "Inventory", "Costos y precios": "Costs & prices", "Compras e IA": "Purchasing & AI", "Kardex": "Stock ledger", "Evaluación IA": "AI evaluation", "Cochabamba · Caja 1": "Cochabamba · Register 1", "sábado 28 nov · 12:26": "Saturday, Nov 28 · 12:26", "PROV-01 subió la carne de": "PROV-01 raised beef from", "a": "to", "56,00 Bs/kg": "56.00 Bs/kg", "(+16,7 %). Se recalcularon 3 platos.": "(+16.7%). 3 plates were recalculated.", "Ver impacto": "See impact", "Márgenes": "Margins", "costo de reposición": "replacement cost", "Producto": "Product", "Precio": "Price", "Costo antes": "Cost before", "Costo ahora": "Cost now", "Margen": "Margin", "Cambio": "Change", "Kardex · carne de res": "Stock ledger · beef", "INS-01, gramos": "INS-01, grams", "Saldo de apertura": "Opening balance", "12:15 · #101 · 6 Clásicos": "12:15 · #101 · 6 × Clásico", "12:20 · #102 · 4 Clásicos + 4 Trancapechos": "12:20 · #102 · 4 × Clásico + 4 × Trancapecho", "12:25 · #103 · 2 Trancapechos": "12:25 · #103 · 2 × Trancapecho", "2 bajo mínimo": "2 below minimum", "Carne de res": "Beef", "BAJO MÍNIMO": "BELOW MIN", "/ mín 1 500 g": "/ min 1,500 g", "/ mín 2 000 g": "/ min 2,000 g", "Naranja": "Oranges", "Arroz": "Rice", "Papa": "Potatoes", "Huevo": "Eggs", "Pan molido": "Breadcrumbs", "Aceite": "Oil", "Envases": "Containers", "Ventas de hoy": "Sales today", "504,00 Bs": "504.00 Bs", "· 3 pedidos": "· 3 orders", "La IA propone. Usted sella.": "AI proposes. You stamp it.", "La regla de siempre compra hasta el doble del mínimo. La IA mira el pronóstico, la vida útil de la carne y el precio nuevo, y explica su propuesta en palabras simples.": "The usual rule buys up to twice the minimum. The AI looks at the forecast, the beef's shelf life and the new price, and explains its proposal in plain words.", "Nada se compra ni cambia de precio sin su aprobación.": "Nothing is bought and no price changes without your approval.", "Cada estado lleva su sello: propuesta, aprobada, editada o rechazada.": "Each state has its own stamp: proposed, approved, edited or rejected.", "Compra sugerida · Carne de res": "Suggested purchase · Beef", "PROPUESTA": "PROPOSED", "Ejemplo sintético": "Synthetic example", "Regla tradicional · hasta 2× el mínimo": "Traditional rule · up to 2× the minimum", "143,36 Bs · llega a 3 000 g en total": "143.36 Bs · reaches 3,000 g in total", "Con el pronóstico de mañana faltarían 160 g antes del cierre.": "With tomorrow's forecast it would run 160 g short before closing.", "IA · pronóstico + vida útil": "AI · forecast + shelf life", "236,32 Bs · pronóstico 3,16 kg + mínimo 1,50 kg": "236.32 Bs · forecast 3.16 kg + minimum 1.50 kg", "Alcanza hasta el lunes y no pasa los 3 días de vida útil.": "Lasts until Monday and stays within the 3-day shelf life.", "La carne quedó en": "Beef is down to", ", bajo el mínimo de 1 500 g. Para mañana el pronóstico es de 12 Clásicos, 3 Especiales y 8 Trancapechos, que usan": ", below the 1,500 g minimum. Tomorrow's forecast is 12 Clásico, 3 Especial and 8 Trancapecho, which use", "3,16 kg": "3.16 kg", ". La regla de siempre compraría 2,56 kg y se quedaría corta a media tarde. Sugiero": ". The usual rule would buy 2.56 kg and run short by mid-afternoon. I suggest", "4,22 kg": "4.22 kg", "a 56 Bs/kg.": "at 56 Bs/kg.", "Gramo calculó cada cifra; el texto solo la explica. Cifras de pronóstico: ejemplo sintético.": "Gramo calculated every figure; the text only explains them. Forecast figures: synthetic example.", "Precio del Silpancho Clásico": "Silpancho Clásico price", "costo nuevo 12,52 Bs": "new cost 12.52 Bs", "Mantener · margen 55,3 %": "Keep · margin 55.3%", "Margen 58,3 %": "Margin 58.3%", "Margen 59,6 % · recupera el anterior": "Margin 59.6% · restores the previous one", "Aprobar compra": "Approve purchase", "Editar cantidad": "Edit quantity", "Rechazar": "Reject", "APROBADA": "APPROVED", "Dueño · 12:31": "Owner · 12:31", "El sistema detrás": "The system behind it", "Cada tinta tiene un trabajo y solo uno. El cartel aparece en títulos y cifras grandes; todo lo demás va en Archivo, que se lee bien en pantallas chicas.": "Each ink has one job and only one. Poster lettering appears in titles and big figures; everything else is set in Archivo, which reads well on small screens.", "Índigo": "Indigo", "Marco de la app, navegación": "App frame, navigation", "Rosa fluo": "Fluo pink", "Bajo mínimo, pérdida de margen": "Below minimum, margin loss", "Amarillo": "Yellow", "Solo lo que pasa ahora": "Only what is happening now", "Verde": "Green", "Listo, aprobado": "Ready, approved", "Fuente de tinta": "Ink fountain", "Stock: rosa bajo mínimo, verde en orden": "Stock: pink below minimum, green when fine", "Papel": "Paper", "Zonas de trabajo": "Work areas", "Archivo para leer: precios, recetas y kardex con números tabulares que no bailan.": "Archivo for reading: prices, recipes and the stock ledger, with tabular numbers that stay aligned.", "Aprobar": "Approve", "Editar": "Edit", "3,00 EDITADA": "3.00 EDITED", "RECHAZADA": "REJECTED", "Propuesta A de 4 · Afiche. Datos del paquete oficial; pronóstico y recomendación son ejemplo sintético.": "Proposal A of 4 · Poster. Official data package; the forecast and recommendation are a synthetic example.", "B · Peltre": "B · Enamel", "C · Cuadrícula": "C · Grid", "D · Monocromo": "D · Monochrome", "Escenas": "Scenes", "Pantalla de laptop a tamaño legible: deslice de lado para recorrerla.": "Laptop screen at readable size: swipe sideways to explore it.", "Pantalla de tablet a tamaño legible: deslice de lado para recorrerla.": "Tablet screen at readable size: swipe sideways to explore it.", "Tintas con significado": "Inks with meaning", "Precio de la carne de res: de 48 a 56 bolivianos por kilo": "Beef price: from 48 to 56 bolivianos per kilo", "Panel del administrador con alertas de stock y márgenes": "Admin panel with stock alerts and margins", "Recomendación de compra de carne comparada con la regla tradicional": "Beef purchase recommendation compared with the traditional rule"};
+  const orig = new WeakMap(), origAttr = new WeakMap();
+  const numEN = t => t.replace(/(\d),(\d)/g, '$1.$2').replace(/(\d) (\d{3})(?!\d)/g, '$1,$2').replace(/ %/g, '%');
+  const recorrer = fn => {
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => {
+      const el = n.parentElement;
+      if (!el || el.closest('script,style,svg,[data-v],[data-idioma],[data-tema]')) return NodeFilter.FILTER_REJECT;
+      return n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; } });
+    let n; while ((n = w.nextNode())) fn(n);
+  };
+  const TXT = { es: { sys: 'Sistema', light: 'Claro', dark: 'Oscuro', tema: 'Tema', otro: 'EN', aria: 'Switch to English' },
+                en: { sys: 'System', light: 'Light', dark: 'Dark', tema: 'Theme', otro: 'ES', aria: 'Cambiar a español' } };
+  let tema = 'system';
+  try { const t = localStorage.getItem('gramo-tema'); if (t === 'light' || t === 'dark') tema = t; } catch (e) {}
+  const btnTema = document.querySelector('[data-tema]'), btnIdioma = document.querySelector('[data-idioma]');
+  const pintarTema = () => {
+    const tx = TXT[idioma], nombre = { system: tx.sys, light: tx.light, dark: tx.dark }[tema];
+    btnTema.querySelector('[data-tema-txt]').textContent = nombre;
+    btnTema.querySelector('[data-tema-ico]').setAttribute('href', { system: '#i-sys', light: '#i-sun', dark: '#i-moon' }[tema]);
+    btnTema.setAttribute('aria-label', tx.tema + ': ' + nombre.toLowerCase());
+  };
+  const aplicarTema = t => {
+    tema = t;
+    if (t === 'system') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('gramo-tema', t); } catch (e) {}
+    pintarTema();
+  };
+  const aplicarIdioma = l => {
+    idioma = l; document.documentElement.lang = l;
+    recorrer(n => {
+      if (!orig.has(n)) orig.set(n, n.nodeValue);
+      const o = orig.get(n), k = o.trim();
+      n.nodeValue = l === 'es' ? o : o.replace(k, EN[k] ?? (/\d/.test(k) ? numEN(k) : k));
+    });
+    document.querySelectorAll('[aria-label]:not([data-tema]):not([data-idioma])').forEach(el => {
+      if (!origAttr.has(el)) origAttr.set(el, el.getAttribute('aria-label'));
+      const o = origAttr.get(el); el.setAttribute('aria-label', l === 'es' ? o : (EN[o] ?? o));
+    });
+    btnIdioma.querySelector('[data-idioma-txt]').textContent = TXT[l].otro;
+    btnIdioma.setAttribute('aria-label', TXT[l].aria);
+    pintarTema(); precio(ultimoP);
+    try { localStorage.setItem('gramo-idioma', l); } catch (e) {}
+  };
+  btnTema.addEventListener('click', () => aplicarTema({ system: 'light', light: 'dark', dark: 'system' }[tema]));
+  btnIdioma.addEventListener('click', () => aplicarIdioma(idioma === 'es' ? 'en' : 'es'));
+  let inicial = 'es';
+  try { if (localStorage.getItem('gramo-idioma') === 'en') inicial = 'en'; } catch (e) {}
+  if (location.hash === '#en') inicial = 'en';
+  pintarTema(); if (inicial === 'en') aplicarIdioma('en');
 })();
 </script>
 </body>
