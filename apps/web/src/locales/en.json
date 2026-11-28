@@ -1,5 +1,8 @@
 {
-  "app": { "nombre": "Gramo", "lema": "Silpanchería El Valle" },
+  "app": {
+    "nombre": "Gramo",
+    "lema": "Silpanchería El Valle"
+  },
   "nav": {
     "inicio": "Home",
     "mesero": "Waiter",
@@ -30,12 +33,51 @@
     "llevar": "Takeaway",
     "modalidad": "Order type",
     "total": "Total",
-    "enviar": "Send order"
+    "enviar": "Send order",
+    "mesaN": "Table {{n}}",
+    "numeroMesa": "Table number",
+    "mesaMas": "Next table",
+    "mesaMenos": "Previous table",
+    "menu": "Menu",
+    "cargandoMenu": "Loading the menu…",
+    "errorMenu": "The menu could not be loaded.",
+    "reintentar": "Retry",
+    "agregar": "Add {{nombre}}",
+    "quitar": "Remove {{nombre}}",
+    "cantidad": "Quantity of {{nombre}}",
+    "aCocina": "{{count}} to kitchen",
+    "aBarra": "{{count}} to bar",
+    "envases_one": "{{count}} container",
+    "envases_other": "{{count}} containers",
+    "enviando": "Sending…",
+    "errorEnvio": "The order could not be sent. Check the connection and tap again: it will not be duplicated.",
+    "errorValidacion": "The order is not valid. Review it and try again.",
+    "enviado": "Order #{{id}} sent",
+    "enviadoDetalle": "Total {{total}} · {{destino}}",
+    "nuevo": "Dismiss notice",
+    "recientes": "Recent orders",
+    "errorRecientes": "Recent orders could not be loaded."
   },
   "estacion": {
     "activos": "Active",
     "tituloCocina": "Kitchen",
-    "tituloBarra": "Bar"
+    "tituloBarra": "Bar",
+    "pedido": "Order {{id}}",
+    "llevar": "Takeaway",
+    "vivo": "Live",
+    "sondeo": "Checking every 2 s",
+    "conectando": "Connecting…",
+    "sinConexion": "Offline",
+    "conexion": "Connection",
+    "cargando": "Loading tickets…",
+    "errorCarga": "Tickets could not be loaded.",
+    "errorEstado": "The status could not be changed. Try again.",
+    "reintentar": "Retry",
+    "columnaVacia": "Nothing here",
+    "empezar": "Start",
+    "marcarListo": "Mark ready",
+    "entregado": "Served",
+    "accion": "{{accion}}: order {{id}}"
   },
   "tema": {
     "etiqueta": "Theme",
@@ -48,6 +90,21 @@
     "codigoDestino": "ES",
     "cambiar": "Cambiar a español"
   },
-  "pwa": { "instalable": "Installable" },
-  "error": { "noEncontrada": "This screen does not exist", "volver": "Back to home" }
+  "pwa": {
+    "instalable": "Installable"
+  },
+  "error": {
+    "noEncontrada": "This screen does not exist",
+    "volver": "Back to home"
+  },
+  "tiempo": {
+    "ahora": "now",
+    "hace": "{{n}} min ago"
+  },
+  "estado": {
+    "pendiente": "Pending",
+    "en_preparacion": "Preparing",
+    "listo": "Ready",
+    "entregado": "Served"
+  }
 }

@@ -1,5 +1,8 @@
 {
-  "app": { "nombre": "Gramo", "lema": "Silpanchería El Valle" },
+  "app": {
+    "nombre": "Gramo",
+    "lema": "Silpanchería El Valle"
+  },
   "nav": {
     "inicio": "Inicio",
     "mesero": "Mesero",
@@ -30,12 +33,51 @@
     "llevar": "Para llevar",
     "modalidad": "Modalidad",
     "total": "Total",
-    "enviar": "Enviar pedido"
+    "enviar": "Enviar pedido",
+    "mesaN": "Mesa {{n}}",
+    "numeroMesa": "Número de mesa",
+    "mesaMas": "Mesa siguiente",
+    "mesaMenos": "Mesa anterior",
+    "menu": "Menú",
+    "cargandoMenu": "Cargando el menú…",
+    "errorMenu": "No se pudo cargar el menú.",
+    "reintentar": "Reintentar",
+    "agregar": "Agregar {{nombre}}",
+    "quitar": "Quitar {{nombre}}",
+    "cantidad": "Cantidad de {{nombre}}",
+    "aCocina": "{{count}} a cocina",
+    "aBarra": "{{count}} a barra",
+    "envases_one": "{{count}} envase",
+    "envases_other": "{{count}} envases",
+    "enviando": "Enviando…",
+    "errorEnvio": "No se pudo enviar el pedido. Revisa la conexión y toca de nuevo: no se duplicará.",
+    "errorValidacion": "El pedido no es válido. Revísalo e inténtalo otra vez.",
+    "enviado": "Pedido #{{id}} enviado",
+    "enviadoDetalle": "Total {{total}} · {{destino}}",
+    "nuevo": "Cerrar aviso",
+    "recientes": "Pedidos recientes",
+    "errorRecientes": "No se pudieron cargar los pedidos recientes."
   },
   "estacion": {
     "activos": "Activos",
     "tituloCocina": "Cocina",
-    "tituloBarra": "Barra"
+    "tituloBarra": "Barra",
+    "pedido": "Pedido {{id}}",
+    "llevar": "Para llevar",
+    "vivo": "En vivo",
+    "sondeo": "Consultando cada 2 s",
+    "conectando": "Conectando…",
+    "sinConexion": "Sin conexión",
+    "conexion": "Conexión",
+    "cargando": "Cargando comandas…",
+    "errorCarga": "No se pudieron cargar las comandas.",
+    "errorEstado": "No se pudo cambiar el estado. Inténtalo de nuevo.",
+    "reintentar": "Reintentar",
+    "columnaVacia": "Nada aquí",
+    "empezar": "Empezar",
+    "marcarListo": "Marcar listo",
+    "entregado": "Entregado",
+    "accion": "{{accion}}: pedido {{id}}"
   },
   "tema": {
     "etiqueta": "Tema",
@@ -48,6 +90,21 @@
     "codigoDestino": "EN",
     "cambiar": "Switch to English"
   },
-  "pwa": { "instalable": "Instalable" },
-  "error": { "noEncontrada": "Esta pantalla no existe", "volver": "Volver al inicio" }
+  "pwa": {
+    "instalable": "Instalable"
+  },
+  "error": {
+    "noEncontrada": "Esta pantalla no existe",
+    "volver": "Volver al inicio"
+  },
+  "tiempo": {
+    "ahora": "ahora",
+    "hace": "hace {{n}} min"
+  },
+  "estado": {
+    "pendiente": "Pendiente",
+    "en_preparacion": "En preparación",
+    "listo": "Listo",
+    "entregado": "Entregado"
+  }
 }
