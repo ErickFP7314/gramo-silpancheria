@@ -11,7 +11,7 @@
       "owner": "A",
       "title": "Esqueleto y entorno",
       "behavior": "Monorepo con apps/api (FastAPI) y apps/web (React+Vite). 'make up' levanta Postgres; 'make dev' levanta API y web; GET /health responde 200 con estado de la base; 'make check' corre lint, tipos, pruebas y harness/check_arch.py.",
-      "verification": "make check && curl -fsS http://localhost:8000/health",
+      "verification": "make check && curl -fsS http://localhost:${API_PORT:-8000}/health",
       "exclusions": "Sin lógica de negocio. Sin autenticación.",
       "depends_on": []
     },
