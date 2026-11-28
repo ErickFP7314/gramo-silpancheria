@@ -31,3 +31,20 @@ export function formatearPorcentaje(valor: string, idioma: Idioma, decimales = 1
   const n = formatearNumero(valor, idioma, decimales)
   return idioma === 'es' ? `${n}${NBSP}%` : `${n}%`
 }
+
+const zona = 'America/La_Paz'
+const local = (idioma: Idioma) => (idioma === 'es' ? 'es-BO' : 'en-US')
+
+/** Fecha y hora cortas en la zona de Bolivia ("28 nov, 12:15"). */
+export function formatearFechaHora(iso: string, idioma: Idioma): string {
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return iso
+  return new Intl.DateTimeFormat(local(idioma), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: zona }).format(d)
+}
+
+/** Hora corta ("12:05"). */
+export function formatearHora(iso: string, idioma: Idioma): string {
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return iso
+  return new Intl.DateTimeFormat(local(idioma), { hour: '2-digit', minute: '2-digit', timeZone: zona }).format(d)
+}

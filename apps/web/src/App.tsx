@@ -4,7 +4,7 @@ import { AdminShell, HomeShell } from './components/Shells'
 import Home from './routes/Home'
 import Mesero from './routes/Mesero'
 import Estacion from './routes/Estacion'
-import Admin from './routes/Admin'
+import Admin from './routes/admin/Pestana'
 import NoEncontrada from './routes/NoEncontrada'
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: false } } })
