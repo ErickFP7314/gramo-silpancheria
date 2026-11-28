@@ -106,5 +106,152 @@
     "en_preparacion": "En preparación",
     "listo": "Listo",
     "entregado": "Entregado"
+  },
+  "admin": {
+    "pestanas": {
+      "resumen": "Resumen",
+      "costos": "Costos",
+      "inventario": "Inventario",
+      "compras": "Compras e IA",
+      "evaluacion": "Evaluación"
+    },
+    "resumen": {
+      "titulo": "Resumen del día",
+      "avisoPrecio_one": "{{insumo}} se registró a {{precio}} Bs/kg. Cambió el margen de {{count}} plato.",
+      "avisoPrecio_other": "{{insumo}} se registró a {{precio}} Bs/kg. Cambió el margen de {{count}} platos.",
+      "avisoGenerico_one": "Un precio de proveedor cambió el costo de {{count}} plato.",
+      "avisoGenerico_other": "Un precio de proveedor cambió el costo de {{count}} platos.",
+      "verCostos": "Ver costos",
+      "ventasHoy": "Ventas de hoy",
+      "pedidosHoy": "Pedidos de hoy",
+      "alertasAbiertas": "Alertas abiertas",
+      "margenes": "Margen por plato",
+      "margenesSub": "antes → después del último cambio de precio",
+      "alertas": "Alertas de stock",
+      "sinAlertas": "Sin alertas: todos los insumos están sobre su mínimo.",
+      "stock": "Stock",
+      "stockSub_one": "{{count}} bajo mínimo",
+      "stockSub_other": "{{count}} bajo mínimo",
+      "leyendaRiel": "La marca negra de cada riel es el mínimo."
+    },
+    "errorCarga": "No se pudieron cargar los datos. Reintenta en unos segundos.",
+    "cargando": "Cargando…",
+    "sondeo3": "Consultando cada 3 s"
+  },
+  "inventario": {
+    "bajoMinimo": "Bajo mínimo",
+    "min": "mín. {{valor}}",
+    "saldos": "Saldos por insumo",
+    "kardex": "Kardex por insumo",
+    "fecha": "Fecha",
+    "tipo": "Movimiento",
+    "cantidad": "Cantidad",
+    "saldo": "Saldo",
+    "referencia": "Referencia",
+    "tipos": {
+      "saldo_inicial": "Saldo inicial",
+      "venta": "Venta",
+      "envase": "Envase",
+      "compra": "Compra",
+      "merma": "Merma",
+      "ajuste": "Ajuste"
+    }
+  },
+  "costos": {
+    "pts": "pts",
+    "costo": "costo",
+    "verReceta": "Ver receta",
+    "registrar": "Registrar precio de proveedor",
+    "registrarSub": "recalcula costos y márgenes al instante",
+    "insumo": "Insumo",
+    "proveedor": "Proveedor (código)",
+    "precioKg": "Precio nuevo (Bs/kg)",
+    "guardar": "Registrar precio",
+    "guardando": "Registrando…",
+    "precioInvalido": "Escribe un precio mayor que cero, por ejemplo 56.00.",
+    "ayudaPrecio": "El precio se guarda por kilo y se convierte a gramos al calcular.",
+    "registrado": "Precio registrado. Los márgenes ya están al día.",
+    "errorValidacion": "El precio no es válido. Revísalo e inténtalo otra vez.",
+    "errorEnvio": "No se pudo registrar el precio. Revisa la conexión e inténtalo de nuevo.",
+    "leyendaPlatito": "Cada platito muestra de qué se compone el costo; el borde azul es el margen que queda."
+  },
+  "platito": {
+    "titulo": "Margen {{margen}}"
+  },
+  "sintetico": {
+    "ejemplo": "Ejemplo sintético",
+    "datos": "Datos sintéticos"
+  },
+  "evaluacion": {
+    "titulo": "Última evaluación de la IA",
+    "errorCarga": "No se pudo cargar la evaluación.",
+    "generado": "Generada el {{fecha}}",
+    "nota": "Pronóstico y políticas de compra se comparan sobre la misma demanda sintética: no son resultados reales del local.",
+    "col": {
+      "metodo": "Método",
+      "wape": "WAPE %",
+      "mase": "MASE",
+      "quiebres": "Quiebres",
+      "merma_bs": "Merma (Bs)"
+    }
+  },
+  "recomendacion": {
+    "estado": {
+      "propuesta": "Propuesta",
+      "aprobada": "Aprobada",
+      "editada": "Editada",
+      "rechazada": "Rechazada"
+    },
+    "desconocido": "una persona",
+    "comprar": "Comprar {{nombre}}",
+    "regla": "Regla de siempre",
+    "gramo": "Gramo · pronóstico y vida útil",
+    "pronostico": "Demanda esperada {{cantidad}} · vida útil {{dias}} días",
+    "explicacion": "Explicación",
+    "sinExplicacion": "Sin explicación disponible: revisa las cifras de arriba.",
+    "fuente": {
+      "llm": "Redactado por un modelo de lenguaje",
+      "local": "Modelo local",
+      "plantilla": "Plantilla determinista"
+    },
+    "leyenda": "Gramo calculó las cifras; el texto solo las explica.",
+    "leyendaSintetica": "El pronóstico es un ejemplo sintético.",
+    "precioDe": "Precio de {{nombre}}",
+    "opcionesPrecio": "Opciones de precio",
+    "margen": "Margen {{valor}}",
+    "etiqueta": {
+      "actual": "Mantener",
+      "intermedio": "Intermedio",
+      "recupera_margen": "Recupera el margen"
+    },
+    "notaPrecio": "Gramo no adivina cuántos clientes se perderían al subir el precio: muestra el margen de cada opción y tú decides.",
+    "aprobar": "Aprobar",
+    "editar": "Editar",
+    "rechazar": "Rechazar",
+    "confirmar": "Confirmar decisión",
+    "confirmaAprobar": "¿Aprobar la compra de {{cantidad}} de {{nombre}}?",
+    "confirmaRechazar": "¿Rechazar la propuesta de {{nombre}}?",
+    "confirmaEditar": "Cambia la cantidad y confirma. Quedará registrada como edición.",
+    "cantidadAprobada": "Cantidad a comprar ({{unidad}})",
+    "cantidadInvalida": "Escribe una cantidad mayor que cero.",
+    "notaHumano": "Gramo propone y tú decides: esta decisión solo queda registrada, nada se compra solo.",
+    "guardando": "Guardando…",
+    "confirmar_aprobar": "Sí, aprobar",
+    "confirmar_editar": "Confirmar edición",
+    "confirmar_rechazar": "Sí, rechazar",
+    "cancelar": "Cancelar",
+    "yaDecidida": "Otra persona ya decidió esta propuesta. Actualiza la lista.",
+    "errorDecision": "No se pudo registrar la decisión. Inténtalo de nuevo.",
+    "resultado": "Compra decidida: {{cantidad}} · {{costo}}",
+    "auditoriaPropuesta": "Propuesta por Gramo · {{cuando}}",
+    "auditoria_aprobada": "Aprobada por {{quien}} · {{cuando}}",
+    "auditoria_editada": "Editada por {{quien}} · {{cuando}}",
+    "auditoria_rechazada": "Rechazada por {{quien}} · {{cuando}}",
+    "bandeja": "Bandeja de recomendaciones",
+    "generar": "Generar recomendación",
+    "generando": "Generando…",
+    "errorGenerar": "No se pudo generar la recomendación.",
+    "vacia": "No hay recomendaciones todavía.",
+    "detalle": "Detalle de la recomendación"
   }
 }

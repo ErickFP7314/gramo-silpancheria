@@ -1,9 +1,16 @@
 import { NavLink, Link, Outlet } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { useAlertasEnVivo, useAlertas, useRecomendaciones, type ModoAlertas } from '../lib/useAdmin'
 import { Logo } from './Logo'
 import { LanguageToggle, ThemeToggle } from './Toggles'
 
-const RUTAS = ['mesero', 'cocina', 'barra', 'admin'] as const
+const PESTANAS = [
+  { ruta: '/admin', clave: 'resumen', fin: true },
+  { ruta: '/admin/costos', clave: 'costos', fin: false },
+  { ruta: '/admin/inventario', clave: 'inventario', fin: false },
+  { ruta: '/admin/compras', clave: 'compras', fin: false },
+  { ruta: '/admin/evaluacion', clave: 'evaluacion', fin: false },
+] as const
 
 export function Controles() {
   return (
@@ -34,27 +41,38 @@ export function HomeShell() {
 /** Admin: barra cobalto de 60 px con pestañas (DESIGN.md, Navigation). */
 export function AdminShell() {
   const { t } = useTranslation()
+  const modoAlertas = useAlertasEnVivo()
+  const alertas = useAlertas().data?.length ?? 0
+  const propuestas = useRecomendaciones().data?.filter((r) => r.estado === 'propuesta').length ?? 0
+  const insignias: Record<string, number> = { inventario: alertas, compras: propuestas }
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="flex min-h-[60px] flex-wrap items-center gap-x-4 gap-y-1 bg-cobalto px-4 text-sobre-cobalto-2 lg:px-[22px]">
-        <Link to="/" className="flex items-center gap-2.5 rounded-full text-sobre-relleno">
+        <Link to="/" className="flex min-h-11 items-center gap-2.5 rounded-full text-sobre-relleno">
           <Logo />
           <span className="letrero text-lg">{t('app.nombre')}</span>
         </Link>
-        <nav aria-label={t('nav.principal')} className="flex flex-1 self-stretch">
-          {RUTAS.map((r) => (
+        <nav aria-label={t('nav.principal')} className="order-last flex w-full self-stretch overflow-x-auto lg:order-none lg:w-auto lg:flex-1">
+          {PESTANAS.map((p) => (
             <NavLink
-              key={r}
-              to={`/${r}`}
+              key={p.clave}
+              to={p.ruta}
+              end={p.fin}
+              data-testid={`pestana-${p.clave}`}
               className={({ isActive }) =>
-                `relative flex min-h-11 items-center px-3.5 text-sm font-semibold ${
+                `relative flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap px-3.5 text-sm font-semibold ${
                   isActive
                     ? "text-sobre-relleno after:absolute after:inset-x-3 after:bottom-0 after:h-1 after:rounded-t-sm after:bg-yema after:content-['']"
                     : 'text-sobre-cobalto-2'
                 }`
               }
             >
-              {t(`nav.${r}`)}
+              {t(`admin.pestanas.${p.clave}`)}
+              {(insignias[p.clave] ?? 0) > 0 && (
+                <span data-testid={`insignia-${p.clave}`} className="rounded-full bg-yema px-[7px] py-1 text-[11px] leading-none font-extrabold text-sobre-yema">
+                  {insignias[p.clave]}
+                </span>
+              )}
             </NavLink>
           ))}
         </nav>
@@ -62,8 +80,12 @@ export function AdminShell() {
         <Controles />
       </header>
       <main className="flex-1 p-4 lg:p-[22px]">
-        <Outlet />
+        <Outlet context={{ modoAlertas } satisfies ContextoAdmin} />
       </main>
     </div>
   )
+}
+
+export interface ContextoAdmin {
+  modoAlertas: ModoAlertas
 }

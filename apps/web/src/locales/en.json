@@ -106,5 +106,152 @@
     "en_preparacion": "Preparing",
     "listo": "Ready",
     "entregado": "Served"
+  },
+  "admin": {
+    "pestanas": {
+      "resumen": "Overview",
+      "costos": "Costs",
+      "inventario": "Inventory",
+      "compras": "Purchasing & AI",
+      "evaluacion": "Evaluation"
+    },
+    "resumen": {
+      "titulo": "Today at a glance",
+      "avisoPrecio_one": "{{insumo}} was registered at {{precio}} Bs/kg. The margin of {{count}} dish changed.",
+      "avisoPrecio_other": "{{insumo}} was registered at {{precio}} Bs/kg. The margin of {{count}} dishes changed.",
+      "avisoGenerico_one": "A supplier price changed the cost of {{count}} dish.",
+      "avisoGenerico_other": "A supplier price changed the cost of {{count}} dishes.",
+      "verCostos": "See costs",
+      "ventasHoy": "Sales today",
+      "pedidosHoy": "Orders today",
+      "alertasAbiertas": "Open alerts",
+      "margenes": "Margin per dish",
+      "margenesSub": "before → after the last price change",
+      "alertas": "Stock alerts",
+      "sinAlertas": "No alerts: every ingredient is above its minimum.",
+      "stock": "Stock",
+      "stockSub_one": "{{count}} below minimum",
+      "stockSub_other": "{{count}} below minimum",
+      "leyendaRiel": "The black mark on each rail is the minimum."
+    },
+    "errorCarga": "Could not load the data. Try again in a few seconds.",
+    "cargando": "Loading…",
+    "sondeo3": "Polling every 3 s"
+  },
+  "inventario": {
+    "bajoMinimo": "Below minimum",
+    "min": "min. {{valor}}",
+    "saldos": "Balance per ingredient",
+    "kardex": "Stock ledger per ingredient",
+    "fecha": "Date",
+    "tipo": "Movement",
+    "cantidad": "Quantity",
+    "saldo": "Balance",
+    "referencia": "Reference",
+    "tipos": {
+      "saldo_inicial": "Opening balance",
+      "venta": "Sale",
+      "envase": "Container",
+      "compra": "Purchase",
+      "merma": "Waste",
+      "ajuste": "Adjustment"
+    }
+  },
+  "costos": {
+    "pts": "pts",
+    "costo": "cost",
+    "verReceta": "See recipe",
+    "registrar": "Record supplier price",
+    "registrarSub": "recalculates costs and margins instantly",
+    "insumo": "Ingredient",
+    "proveedor": "Supplier (code)",
+    "precioKg": "New price (Bs/kg)",
+    "guardar": "Record price",
+    "guardando": "Recording…",
+    "precioInvalido": "Enter a price above zero, for example 56.00.",
+    "ayudaPrecio": "The price is saved per kilo and converted to grams when costing.",
+    "registrado": "Price recorded. Margins are up to date.",
+    "errorValidacion": "The price is not valid. Check it and try again.",
+    "errorEnvio": "Could not record the price. Check the connection and try again.",
+    "leyendaPlatito": "Each little plate shows what the cost is made of; the blue rim is the margin that is left."
+  },
+  "platito": {
+    "titulo": "Margin {{margen}}"
+  },
+  "sintetico": {
+    "ejemplo": "Synthetic example",
+    "datos": "Synthetic data"
+  },
+  "evaluacion": {
+    "titulo": "Latest AI evaluation",
+    "errorCarga": "Could not load the evaluation.",
+    "generado": "Generated on {{fecha}}",
+    "nota": "Forecasts and purchasing policies are compared on the same synthetic demand: they are not real results from the restaurant.",
+    "col": {
+      "metodo": "Method",
+      "wape": "WAPE %",
+      "mase": "MASE",
+      "quiebres": "Stockouts",
+      "merma_bs": "Waste (Bs)"
+    }
+  },
+  "recomendacion": {
+    "estado": {
+      "propuesta": "Proposed",
+      "aprobada": "Approved",
+      "editada": "Edited",
+      "rechazada": "Rejected"
+    },
+    "desconocido": "a person",
+    "comprar": "Buy {{nombre}}",
+    "regla": "Usual rule",
+    "gramo": "Gramo · forecast and shelf life",
+    "pronostico": "Expected demand {{cantidad}} · shelf life {{dias}} days",
+    "explicacion": "Explanation",
+    "sinExplicacion": "No explanation available: check the figures above.",
+    "fuente": {
+      "llm": "Written by a language model",
+      "local": "Local model",
+      "plantilla": "Deterministic template"
+    },
+    "leyenda": "Gramo calculated the figures; the text only explains them.",
+    "leyendaSintetica": "The forecast is a synthetic example.",
+    "precioDe": "Price of {{nombre}}",
+    "opcionesPrecio": "Price options",
+    "margen": "Margin {{valor}}",
+    "etiqueta": {
+      "actual": "Keep",
+      "intermedio": "Middle",
+      "recupera_margen": "Restores the margin"
+    },
+    "notaPrecio": "Gramo does not guess how many customers would be lost by raising the price: it shows each option's margin and you decide.",
+    "aprobar": "Approve",
+    "editar": "Edit",
+    "rechazar": "Reject",
+    "confirmar": "Confirm decision",
+    "confirmaAprobar": "Approve buying {{cantidad}} of {{nombre}}?",
+    "confirmaRechazar": "Reject the proposal for {{nombre}}?",
+    "confirmaEditar": "Change the quantity and confirm. It will be logged as an edit.",
+    "cantidadAprobada": "Quantity to buy ({{unidad}})",
+    "cantidadInvalida": "Enter a quantity above zero.",
+    "notaHumano": "Gramo proposes and you decide: this decision is only logged, nothing is bought on its own.",
+    "guardando": "Saving…",
+    "confirmar_aprobar": "Yes, approve",
+    "confirmar_editar": "Confirm edit",
+    "confirmar_rechazar": "Yes, reject",
+    "cancelar": "Cancel",
+    "yaDecidida": "Someone already decided this proposal. Refresh the list.",
+    "errorDecision": "Could not log the decision. Try again.",
+    "resultado": "Purchase decided: {{cantidad}} · {{costo}}",
+    "auditoriaPropuesta": "Proposed by Gramo · {{cuando}}",
+    "auditoria_aprobada": "Approved by {{quien}} · {{cuando}}",
+    "auditoria_editada": "Edited by {{quien}} · {{cuando}}",
+    "auditoria_rechazada": "Rejected by {{quien}} · {{cuando}}",
+    "bandeja": "Recommendation inbox",
+    "generar": "Generate recommendation",
+    "generando": "Generating…",
+    "errorGenerar": "Could not generate the recommendation.",
+    "vacia": "No recommendations yet.",
+    "detalle": "Recommendation detail"
   }
 }
