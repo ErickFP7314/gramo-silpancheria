@@ -4,8 +4,9 @@ Léela antes de crear o tocar cualquier pantalla (`apps/web`). El sistema comple
 
 ## Lo que no se negocia
 1. **Un solo mundo visual: B «Peltre».**
-   - Fondo de esmalte blanco azulado; en oscuro, peltre azul marino.
-   - Borde cobalto.
+   - Paleta del logo de Gramo (28/11): fondo clara de huevo (#fffaf3); en oscuro, carbón (#141117).
+   - Borde y botones en brasa naranja: el token se sigue llamando `cobalto` (no renombrar; ver la revisión al inicio de `DESIGN.md`).
+   - Cada plato e insumo lleva su foto con `<Foto id="PROD-01" />` (`public/fotos/<id>.jpg`, créditos en `public/fotos/CREDITOS.md`). La foto acompaña al nombre, nunca lo reemplaza.
    - Colores de comida para identificar productos.
    - No mezclar nada de las propuestas A, C o D.
 2. **Cada color sale de un token** (variables CSS expuestas en el tema de Tailwind).
@@ -32,8 +33,8 @@ Léela antes de crear o tocar cualquier pantalla (`apps/web`). El sistema comple
    - La explicación del LLM se pide en el idioma activo.
    - El idioma se guarda en `gramo-idioma`.
 6. **Tipografía.**
-   - Unbounded solo para títulos y cifras grandes.
-   - Figtree para todo lo demás, con `font-variant-numeric: tabular-nums` en montos, gramos y tablas.
+   - Baloo 2 solo para títulos y cifras grandes.
+   - Nunito para todo lo demás, con `font-variant-numeric: tabular-nums` en montos, gramos y tablas.
 7. **Accesibilidad.**
    - Contraste AA en claro y en oscuro.
    - Botones táctiles de al menos 44 px en el mesero.

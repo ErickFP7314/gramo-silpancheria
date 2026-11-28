@@ -1,12 +1,14 @@
-/** Plato esmaltado: disco cobalto con aro blanco y punto de yema (DESIGN.md, Navigation). */
+/** Logo de Gramo: silpancho humeante en plato con borde brasa (public/logo.png). */
 export function Logo({ size = 30 }: { size?: number }) {
   return (
-    <span
+    <img
+      src="./logo.png"
+      alt=""
       aria-hidden="true"
-      className="relative inline-block shrink-0 rounded-full bg-cobalto shadow-[inset_0_0_0_4px_var(--sobre-relleno)]"
+      width={size}
+      height={size}
+      className="inline-block shrink-0 rounded-[22%]"
       style={{ width: size, height: size }}
-    >
-      <span className="absolute left-1/2 top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-yema" />
-    </span>
+    />
   )
 }

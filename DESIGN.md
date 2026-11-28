@@ -1,114 +1,114 @@
 ---
 name: Gramo
-description: "Peltre: Bolivian market enamelware (blue-white enamel ground, cobalt rim, food colors with fixed jobs) for Silpanchería El Valle's waiter ordering, kitchen/bar display, cost dashboard and AI approval screens."
+description: "Peltre con la paleta del logo de Gramo: estructura del diseño B (plato, borde = margen, colores de comida con trabajo fijo) sobre carbón y brasa naranja, con Baloo 2 + Nunito y fotos de cada plato e insumo, para el mesero, la cocina/barra, el tablero de costos y la aprobación de la IA."
 colors:
-  esmalte: "#f6f8fc"
-  esmalte-2: "#e8edf6"
+  esmalte: "#fffaf3"
+  esmalte-2: "#f6ebdd"
   blanco: "#ffffff"
-  linea: "#d6deeb"
-  tinta: "#13233f"
-  tinta-2: "#4b5b78"
-  cobalto: "#1c4fa3"
-  cobalto-osc: "#123a7c"
-  cobalto-cl: "#dfe8f7"
-  cobalto-hover: "#cad9f2"
-  cobalto-texto: "#123a7c"
-  acento-texto: "#1c4fa3"
+  linea: "#ecdccb"
+  tinta: "#1e1a21"
+  tinta-2: "#5b4f55"
+  cobalto: "#d24400"
+  cobalto-osc: "#a83500"
+  cobalto-cl: "#ffe3d2"
+  cobalto-hover: "#ffd4bd"
+  cobalto-texto: "#a83500"
+  acento-texto: "#b83b00"
   sobre-relleno: "#ffffff"
-  sobre-cobalto-2: "#cfdcf4"
-  yema: "#f2a516"
-  yema-cl: "#fdeccb"
+  sobre-cobalto-2: "#ffffff"
+  yema: "#ffb000"
+  yema-cl: "#fff0c7"
   yema-texto: "#7a4b00"
-  sobre-yema: "#13233f"
-  locoto: "#c62d1d"
-  locoto-cl: "#fbe3df"
-  locoto-texto: "#c62d1d"
-  locoto-borde: "#f2c2bb"
-  verde: "#237a39"
-  verde-cl: "#ddf0e1"
-  verde-texto: "#237a39"
-  pan: "#c98a2b"
-  papa: "#e3c27a"
-  arroz: "#fbfaf3"
-  tomate: "#e2553a"
-  cebolla: "#7d2e68"
-  trazo-sintetico: "#9fb3d6"
-  esmalte-oscuro: "#0d1628"
-  esmalte-2-oscuro: "#1b2a47"
-  blanco-oscuro: "#14213b"
-  linea-oscuro: "#2a3c62"
-  cobalto-oscuro: "#2857b0"
-  cobalto-osc-oscuro: "#1f4790"
-  cobalto-cl-oscuro: "#1d3563"
-  cobalto-texto-oscuro: "#a9c4f5"
-  acento-texto-oscuro: "#86abf0"
-  cobalto-hover-oscuro: "#26437a"
-  tinta-oscuro: "#eef3ff"
-  tinta-2-oscuro: "#a9b7d3"
-  locoto-cl-oscuro: "#3d1612"
-  locoto-texto-oscuro: "#ff8a7a"
-  locoto-borde-oscuro: "#6a2a22"
-  verde-cl-oscuro: "#15361f"
-  verde-texto-oscuro: "#6fd38a"
-  yema-cl-oscuro: "#3a2a08"
-  yema-texto-oscuro: "#f7c766"
+  sobre-yema: "#1e1a21"
+  locoto: "#c8102e"
+  locoto-cl: "#fde2e6"
+  locoto-texto: "#b00d27"
+  locoto-borde: "#f4b9c2"
+  verde: "#087f39"
+  verde-cl: "#dcf5e5"
+  verde-texto: "#087f39"
+  pan: "#f65400"
+  papa: "#ffd768"
+  arroz: "#fffbf3"
+  tomate: "#ff2a2a"
+  cebolla: "#ce008e"
+  trazo-sintetico: "#d9b8a0"
+  esmalte-oscuro: "#141117"
+  esmalte-2-oscuro: "#2a2530"
+  blanco-oscuro: "#1e1a21"
+  linea-oscuro: "#3a3340"
+  cobalto-oscuro: "#d24400"
+  cobalto-osc-oscuro: "#b83a00"
+  cobalto-cl-oscuro: "#3d2015"
+  cobalto-texto-oscuro: "#ffab7a"
+  acento-texto-oscuro: "#ff8a4c"
+  cobalto-hover-oscuro: "#4a2818"
+  tinta-oscuro: "#fff6ec"
+  tinta-2-oscuro: "#cbbdb3"
+  locoto-cl-oscuro: "#3f1218"
+  locoto-texto-oscuro: "#ff7b8a"
+  locoto-borde-oscuro: "#6e2230"
+  verde-cl-oscuro: "#103a22"
+  verde-texto-oscuro: "#5ee08f"
+  yema-cl-oscuro: "#3d2e08"
+  yema-texto-oscuro: "#ffd36b"
 typography:
   display:
-    fontFamily: "Unbounded, 'Arial Rounded MT Bold', system-ui, sans-serif"
+    fontFamily: "'Baloo 2', 'Arial Rounded MT Bold', system-ui, sans-serif"
     fontSize: "34px"
     fontWeight: 700
     lineHeight: 1
     letterSpacing: "-0.03em"
     fontFeature: "tnum"
   headline:
-    fontFamily: "Unbounded, 'Arial Rounded MT Bold', system-ui, sans-serif"
+    fontFamily: "'Baloo 2', 'Arial Rounded MT Bold', system-ui, sans-serif"
     fontSize: "22px"
     fontWeight: 700
     lineHeight: 1
     letterSpacing: "-0.02em"
     fontFeature: "tnum"
   title:
-    fontFamily: "Unbounded, 'Arial Rounded MT Bold', system-ui, sans-serif"
+    fontFamily: "'Baloo 2', 'Arial Rounded MT Bold', system-ui, sans-serif"
     fontSize: "15px"
     fontWeight: 700
     lineHeight: 1.2
     letterSpacing: "-0.01em"
   figure:
-    fontFamily: "Unbounded, 'Arial Rounded MT Bold', system-ui, sans-serif"
+    fontFamily: "'Baloo 2', 'Arial Rounded MT Bold', system-ui, sans-serif"
     fontSize: "17px"
     fontWeight: 700
     lineHeight: 1
     letterSpacing: "-0.02em"
     fontFeature: "tnum"
   body:
-    fontFamily: "Figtree, system-ui, -apple-system, 'Segoe UI', sans-serif"
+    fontFamily: "Nunito, system-ui, -apple-system, 'Segoe UI', sans-serif"
     fontSize: "14.5px"
     fontWeight: 400
     lineHeight: 1.55
     fontFeature: "tnum"
   body-strong:
-    fontFamily: "Figtree, system-ui, -apple-system, 'Segoe UI', sans-serif"
+    fontFamily: "Nunito, system-ui, -apple-system, 'Segoe UI', sans-serif"
     fontSize: "14px"
     fontWeight: 700
     lineHeight: 1.25
   station-line:
-    fontFamily: "Figtree, system-ui, -apple-system, 'Segoe UI', sans-serif"
+    fontFamily: "Nunito, system-ui, -apple-system, 'Segoe UI', sans-serif"
     fontSize: "17px"
     fontWeight: 700
     lineHeight: 1.2
   label:
-    fontFamily: "Figtree, system-ui, -apple-system, 'Segoe UI', sans-serif"
+    fontFamily: "Nunito, system-ui, -apple-system, 'Segoe UI', sans-serif"
     fontSize: "15px"
     fontWeight: 700
     lineHeight: 1
   caption:
-    fontFamily: "Figtree, system-ui, -apple-system, 'Segoe UI', sans-serif"
+    fontFamily: "Nunito, system-ui, -apple-system, 'Segoe UI', sans-serif"
     fontSize: "12.5px"
     fontWeight: 600
     lineHeight: 1.3
     fontFeature: "tnum"
   chip:
-    fontFamily: "Figtree, system-ui, -apple-system, 'Segoe UI', sans-serif"
+    fontFamily: "Nunito, system-ui, -apple-system, 'Segoe UI', sans-serif"
     fontSize: "12px"
     fontWeight: 700
     lineHeight: 1
@@ -309,6 +309,14 @@ components:
 
 # Design System: Gramo
 
+
+> **Revisión 28/11, 09:40: paleta del logo, tipografía y fotos.** El equipo adoptó el logo nuevo (silpancho humeante en un plato con borde brasa sobre carbón; `apps/web/public/logo-fuente.png`) y pidió que la app tome sus colores, conservando la estructura del diseño B. Desde esta revisión:
+> - Se mantienen los **nombres** de los tokens para no tocar los componentes. Lo que cambia es su valor: `cobalto` es ahora la **brasa** del borde del logo (#d24400 en relleno; #f65400 → #e11b00 en el logo), y `esmalte` es la **clara de huevo** (#fffaf3) en claro y el **carbón** (#141117 / #1e1a21) en oscuro. Cuando este documento dice «Market Cobalt», léase «brasa». El texto naranja usa `acento-texto` / `cobalto-texto`, nunca el relleno, por contraste.
+> - Los colores de comida salen del logo: yema #ffb000, papa #ffd768, carne/pan #f65400, tomate #ff2a2a, cebolla #ce008e, verde #00c853 (en texto, #087f39 por contraste).
+> - **Tipografía:** Baloo 2 (redonda, de letrero de comida, para títulos y cifras) y Nunito (texto, cálida y legible, con cifras tabulares). Reemplazan a Unbounded y Figtree.
+> - **Fotos:** cada plato e insumo se muestra con una foto circular (`<Foto id>`; `apps/web/public/fotos/<id>.jpg`, Wikimedia Commons con licencias libres, créditos en `public/fotos/CREDITOS.md`). La foto acompaña al nombre, no lo reemplaza; su anillo toma el color de comida del producto o `locoto` si el insumo está bajo el mínimo.
+> - Íconos de la web, la PWA y el APK salen del mismo logo (`scripts/iconos-pwa.mjs`, `scripts/make-android-icons.ts`).
+
 Source of truth: `docs/diseno/propuestas/b-peltre.html` (proposal B "Peltre", chosen by the team on 2026-11-28). This file records the **app** system shown inside that page's device screens: the waiter phone, the kitchen and bar displays, and the admin laptop (costs and recommendation). The page itself is a scroll showcase. Its device frames, exploded silpancho hero and scroll rotation are **presentation only** (see the end of Components). They are not app components.
 
 Theme and language are binding features. Every token has a light and a dark value (F20). Every string exists in Spanish and English (F13).
@@ -317,7 +325,7 @@ Theme and language are binding features. Every token has a light and a dark valu
 
 **Creative North Star: "The Market Enamel Plate"**
 
-Gramo looks like the enamel plates and mugs at a Cochabamba market stall. The ground is blue-white enamel. Things that hold and frame are cobalt, like the plate rim. Food colors are reserved for food: breadcrumb gold for the breaded beef, potato yellow, rice white, tomato, purple onion, egg yolk. Each one marks a product or an ingredient, never decoration. Corners are soft like pressed enamel. Titles and big figures use a wide, rounded sign-painter letter (Unbounded). Everything else is plain, readable Figtree with tabular numerals.
+Gramo looks like the enamel plates and mugs at a Cochabamba market stall. The ground is blue-white enamel. Things that hold and frame are cobalt, like the plate rim. Food colors are reserved for food: breadcrumb gold for the breaded beef, potato yellow, rice white, tomato, purple onion, egg yolk. Each one marks a product or an ingredient, never decoration. Corners are soft like pressed enamel. Titles and big figures use a wide, rounded sign-painter letter (Baloo 2). Everything else is plain, readable Nunito with tabular numerals.
 
 The signature is **the cost drawn as a plate** (the *platito*). The inner arcs, in food colors, show what a dish's cost is made of. The outer cobalt rim arc is the margin that is left. When beef goes up, the rim gets thinner. The owner sees at a glance what each plate is made of, down to the gram, and how much margin stays on the rim.
 
@@ -328,7 +336,7 @@ Density follows the role. The waiter phone is compact, with one tap per plate an
 - Cobalt is the frame: shell, navigation, primary action, margin.
 - Fixed color jobs: locoto red = below minimum or loss; yolk = happening now; green = ready or approved; food tints = product identity.
 - Fill tokens and text-safe tokens are separate, so dark mode passes contrast.
-- Unbounded for titles and figures only; Figtree for everything else; all numbers tabular.
+- Baloo 2 for titles and figures only; Nunito for everything else; all numbers tabular.
 - Pills for actions and chips; soft 16-22px corners for cards and panels; circles for plates.
 - Mostly flat: depth comes from tone and inset rings, with only two small shadows.
 
@@ -419,7 +427,7 @@ The CSS custom property name is the token name (`--esmalte`, `--cobalto-texto` �
 | `--cebolla` | #7d2e68 | #7d2e68 | `bg-cebolla` | onion, drinks |
 | `--trazo-sintetico` | #9fb3d6 | #9fb3d6 | `border-trazo-sintetico` | synthetic dashed border |
 
-Tailwind wiring (v4): declare the variables in `src/styles/tokens.css`, then map each one in `@theme inline { --color-esmalte: var(--esmalte); … }`. With Tailwind v3, use `theme.extend.colors = { esmalte: 'var(--esmalte)', … }`. Fonts map to `--font-letrero` (Unbounded stack) and `--font-texto` (Figtree stack). Because the variables swap per theme, components never use `dark:` color utilities. Also set `color-scheme: light` and `color-scheme: dark` per theme so native controls and scrollbars follow.
+Tailwind wiring (v4): declare the variables in `src/styles/tokens.css`, then map each one in `@theme inline { --color-esmalte: var(--esmalte); … }`. With Tailwind v3, use `theme.extend.colors = { esmalte: 'var(--esmalte)', … }`. Fonts map to `--font-letrero` (Baloo 2 stack) and `--font-texto` (Nunito stack). Because the variables swap per theme, components never use `dark:` color utilities. Also set `color-scheme: light` and `color-scheme: dark` per theme so native controls and scrollbars follow.
 
 Theme switching: the selector cycles system → light → dark → system. The icon is a monitor, sun or moon, and the label is localized ("Sistema/Claro/Oscuro", "System/Light/Dark"). The choice is stored in `localStorage['gramo-tema']` (`light` | `dark`; system = attribute removed). A blocking inline script in `index.html` applies `data-theme` before first paint, so the page never flashes the wrong theme.
 
@@ -434,27 +442,27 @@ Theme switching: the selector cycles system → light → dark → system. The i
 
 ## Typography
 
-**Display Font:** Unbounded (with "Arial Rounded MT Bold", system-ui), loaded at weights 400-800.
-**Body Font:** Figtree (with system-ui, -apple-system, "Segoe UI"), loaded at weights 400-800.
+**Display Font:** Baloo 2 (with "Arial Rounded MT Bold", system-ui), loaded at weights 400-800.
+**Body Font:** Nunito (with system-ui, -apple-system, "Segoe UI"), loaded at weights 400-800.
 
-**Character:** Unbounded is wide and rounded like a painted enamel sign. It gives figures and titles weight without shouting. Figtree is a friendly, neutral grotesque that stays readable at 12-17px on a phone or a kitchen tablet.
+**Character:** Baloo 2 is wide and rounded like a painted enamel sign. It gives figures and titles weight without shouting. Nunito is a friendly, neutral grotesque that stays readable at 12-17px on a phone or a kitchen tablet.
 
 ### Hierarchy
-- **Display** (Unbounded 700, 34px, line-height 1, -0.03em, tabular): the largest app figure, the forecast quantity ("4,22 kg"). On a waiter phone, the order total uses 26px.
-- **Headline** (Unbounded 700, 22px, line-height 1, -0.02em): station titles ("Cocina") and ticket numbers ("101"). The phone screen title ("Pedido 101") uses 19px, and price options use 20px.
-- **Title** (Unbounded 700, 15px, line-height 1.2, -0.01em): panel headings ("Margen por plato"), with a Figtree 600 12.5px `tinta-2` qualifier after them.
-- **Figure** (Unbounded 600-700, 15-18px, line-height 1, -0.02em, tabular): margins ("55,3 %"), stepper counts, stock quantities, ticket quantities inside the mini plate (18px), clocks and notice times (16px).
-- **Body** (Figtree 400, 14-14.5px, line-height 1.45-1.55): explanations, notices, row text. Keep AI explanations within the panel width.
-- **Body strong** (Figtree 700, 14px, line-height 1.25): product and ingredient names in rows.
-- **Station line** (Figtree 700, 17px): ticket lines on the kitchen display, sized to read from the griddle.
-- **Label** (Figtree 700, 15px): buttons. Toggles and small buttons use 13-13.5px.
-- **Caption** (Figtree 600, 12.5-13.5px, `tinta-2`): prices under names, ticket metadata ("Mesa 3 · hace 1 min"), units, qualifiers.
-- **Chip** (Figtree 700, 12-12.5px): status chips. Count badges use Figtree 800 11px. The solid "BAJO MÍNIMO" chip is the only uppercase text (Figtree 800 11px, +0.02em).
+- **Display** (Baloo 2 700, 34px, line-height 1, -0.03em, tabular): the largest app figure, the forecast quantity ("4,22 kg"). On a waiter phone, the order total uses 26px.
+- **Headline** (Baloo 2 700, 22px, line-height 1, -0.02em): station titles ("Cocina") and ticket numbers ("101"). The phone screen title ("Pedido 101") uses 19px, and price options use 20px.
+- **Title** (Baloo 2 700, 15px, line-height 1.2, -0.01em): panel headings ("Margen por plato"), with a Nunito 600 12.5px `tinta-2` qualifier after them.
+- **Figure** (Baloo 2 600-700, 15-18px, line-height 1, -0.02em, tabular): margins ("55,3 %"), stepper counts, stock quantities, ticket quantities inside the mini plate (18px), clocks and notice times (16px).
+- **Body** (Nunito 400, 14-14.5px, line-height 1.45-1.55): explanations, notices, row text. Keep AI explanations within the panel width.
+- **Body strong** (Nunito 700, 14px, line-height 1.25): product and ingredient names in rows.
+- **Station line** (Nunito 700, 17px): ticket lines on the kitchen display, sized to read from the griddle.
+- **Label** (Nunito 700, 15px): buttons. Toggles and small buttons use 13-13.5px.
+- **Caption** (Nunito 600, 12.5-13.5px, `tinta-2`): prices under names, ticket metadata ("Mesa 3 · hace 1 min"), units, qualifiers.
+- **Chip** (Nunito 700, 12-12.5px): status chips. Count badges use Nunito 800 11px. The solid "BAJO MÍNIMO" chip is the only uppercase text (Nunito 800 11px, +0.02em).
 
 ### Named Rules
-**The Sign Letter Rule.** Unbounded is for titles and figures only: screen titles, panel titles, ticket numbers, prices, margins, quantities, totals. Never for body text, buttons, chips or labels.
+**The Sign Letter Rule.** Baloo 2 is for titles and figures only: screen titles, panel titles, ticket numbers, prices, margins, quantities, totals. Never for body text, buttons, chips or labels.
 
-**The Unit Whisper Rule.** A figure in Unbounded carries its unit in Figtree 700 at about half the size, with a small gap ("28,00 Bs", "4,22 kg", "440 / 1 500 g"). The unit is never set in Unbounded.
+**The Unit Whisper Rule.** A figure in Baloo 2 carries its unit in Nunito 700 at about half the size, with a small gap ("28,00 Bs", "4,22 kg", "440 / 1 500 g"). The unit is never set in Baloo 2.
 
 **The Tabular Rule.** Every number uses tabular numerals (`font-variant-numeric: tabular-nums`) so columns of prices, grams and margins line up and do not jump when they update live.
 
@@ -504,7 +512,7 @@ The form language is pressed enamel: no sharp corners, and nothing heavier than 
 ## Components
 
 ### Buttons
-Tactile, full pills; every button is at least 48px tall and set in Figtree 700 15px.
+Tactile, full pills; every button is at least 48px tall and set in Nunito 700 15px.
 - **Shape:** fully round (999px), height 50px (ticket actions 48px), padding 0 20px, 8px gap before an optional 20px icon.
 - **Primary:** `cobalto` fill, `sobre-relleno` text. Full width in the phone footer ("Enviar pedido"); "Empezar" on a pending ticket.
 - **Approve / Ready:** `verde` fill, `sobre-relleno` text, check icon ("Aprobar", "Marcar listo").
@@ -516,34 +524,34 @@ Tactile, full pills; every button is at least 48px tall and set in Figtree 700 1
 - **Decision row:** Approve, Edit and Reject sit together in one row with equal widths (`flex: 1`), always in that order.
 
 ### Chips
-- **Style:** pill, Figtree 700 12px (ticket status 12.5px), padding 7px 10px, wash background + text-safe text. No border, except the synthetic chip.
+- **Style:** pill, Nunito 700 12px (ticket status 12.5px), padding 7px 10px, wash background + text-safe text. No border, except the synthetic chip.
 - **Ticket status:** Pendiente = `cobalto-cl` / `cobalto-texto`; En preparación = `yema-cl` / `yema-texto`; Listo = `verde-cl` / `verde-texto`.
 - **Recommendation status:** Propuesta = `cobalto-cl` / `cobalto-texto`; Aprobada = `verde-cl` / `verde-texto`; Editada = `yema-cl` / `yema-texto`; Rechazada = `locoto-cl` / `locoto-texto`.
 - **Synthetic:** `esmalte-2` / `tinta-2` with a 1.5px dashed `trazo-sintetico` border ("Ejemplo sintético"). It sits next to every forecast or recommendation built on synthetic data.
-- **Below minimum:** solid `locoto` / `sobre-relleno`, Figtree 800 11px uppercase, padding 4px 7px, inline after the ingredient name.
-- **Table chip:** `cobalto-cl` / `cobalto-texto`, Figtree 700 13px, padding 8px 11px ("Mesa 3").
-- **Route chip:** `esmalte-2`, Figtree 700 12px, padding 7px 9px, 14px icon ("6 a cocina", "4 a barra").
-- **Delta:** margin change in points, Figtree 800 12.5px, minimum width 46px. Negative = `locoto-cl` / `locoto-texto`; zero = `esmalte-2` / `tinta-2`.
+- **Below minimum:** solid `locoto` / `sobre-relleno`, Nunito 800 11px uppercase, padding 4px 7px, inline after the ingredient name.
+- **Table chip:** `cobalto-cl` / `cobalto-texto`, Nunito 700 13px, padding 8px 11px ("Mesa 3").
+- **Route chip:** `esmalte-2`, Nunito 700 12px, padding 7px 9px, 14px icon ("6 a cocina", "4 a barra").
+- **Delta:** margin change in points, Nunito 800 12.5px, minimum width 46px. Negative = `locoto-cl` / `locoto-texto`; zero = `esmalte-2` / `tinta-2`.
 
 ### Cards / Containers
 - **Panel (admin):** `blanco`, 20px radius, padding 16px 18px, 10px internal gap. The heading is a Title with a caption qualifier aligned to the right baseline. No shadow.
 - **Ticket (kitchen):** `blanco`, 22px radius, padding 16px, 12px gap, ticket lift shadow. Header: number (Headline) + status chip. Then a meta line (13.5px `tinta-2`, 16px icon), lines separated by 1px `linea`, an optional container notice, and the action pinned at the bottom.
-- **Ticket line:** a 44px quantity disc (`esmalte` fill, 4px cobalt rim, Unbounded 18px count) + item name in Figtree 700 17px.
-- **Container notice:** `yema-cl` / `yema-texto`, Figtree 700 13px, 12px radius, box icon ("8 envases").
-- **Bar row:** `blanco`, 16px radius, padding 10px 12px; "101 · item" on the left, count ("×4") in Unbounded 15px on the right.
-- **Live notice:** `blanco`, 18px radius, padding 12px 16px, 2px yolk inset ring. Time (Unbounded 16px), then a sentence with tabular figures, then the inverse button pushed right.
+- **Ticket line:** a 44px quantity disc (`esmalte` fill, 4px cobalt rim, Baloo 2 18px count) + item name in Nunito 700 17px.
+- **Container notice:** `yema-cl` / `yema-texto`, Nunito 700 13px, 12px radius, box icon ("8 envases").
+- **Bar row:** `blanco`, 16px radius, padding 10px 12px; "101 · item" on the left, count ("×4") in Baloo 2 15px on the right.
+- **Live notice:** `blanco`, 18px radius, padding 12px 16px, 2px yolk inset ring. Time (Baloo 2 16px), then a sentence with tabular figures, then the inverse button pushed right.
 
 ### Inputs / Fields
-- **Segmented control:** `esmalte-2` track, 14px radius, 4px padding, two equal segments at least 44px tall (the build's are about 35px). The "on" segment is `blanco` + segment knob shadow + `tinta` text; "off" is `tinta-2`. Labels are Figtree 700 13.5px ("Mesa" / "Para llevar").
-- **Stepper:** 44px circular buttons (the build draws 38px, under the touch floor; `esmalte-2` "−", `cobalto` "+" with white icon) around the count in Unbounded 17px (minimum width 24px). Items with no quantity show only "+".
-- **Station filter:** pills, padding 9px 14px, Figtree 700 14px; active = `cobalto` / `sobre-relleno`, inactive = `esmalte-2` / `tinta-2`, the count included in the label ("Activos 3").
-- **Theme and language toggles:** pills at least 44px tall (the showcase header uses 40px, under the touch floor), 1.5px `linea` border on `blanco`, Figtree 700 13.5px, 17px icon + label. Hover = `cobalto-cl` with a `cobalto` border. The language toggle shows the *target* code ("EN" while in Spanish) and its aria-label is in the target language ("Switch to English" / "Cambiar a español").
+- **Segmented control:** `esmalte-2` track, 14px radius, 4px padding, two equal segments at least 44px tall (the build's are about 35px). The "on" segment is `blanco` + segment knob shadow + `tinta` text; "off" is `tinta-2`. Labels are Nunito 700 13.5px ("Mesa" / "Para llevar").
+- **Stepper:** 44px circular buttons (the build draws 38px, under the touch floor; `esmalte-2` "−", `cobalto` "+" with white icon) around the count in Baloo 2 17px (minimum width 24px). Items with no quantity show only "+".
+- **Station filter:** pills, padding 9px 14px, Nunito 700 14px; active = `cobalto` / `sobre-relleno`, inactive = `esmalte-2` / `tinta-2`, the count included in the label ("Activos 3").
+- **Theme and language toggles:** pills at least 44px tall (the showcase header uses 40px, under the touch floor), 1.5px `linea` border on `blanco`, Nunito 700 13.5px, 17px icon + label. Hover = `cobalto-cl` with a `cobalto` border. The language toggle shows the *target* code ("EN" while in Spanish) and its aria-label is in the target language ("Switch to English" / "Cambiar a español").
 - No free-text input field exists in the build. Price edits in the recommendation flow must follow the secondary button language (`blanco`, 1.5px `linea` ring, pill or 18px radius, cobalt focus) until a field is designed and recorded.
 
 ### Navigation
-- **Admin shell:** 60px `cobalto` bar, padding 0 22px, 18px gap. Logo: 30px cobalt disc with a white 4px rim and a 10px yolk dot, then "Gramo" in Unbounded 700 18px white.
-- **Tabs:** full-height links, Figtree 600 14px, padding 0 14px. Inactive = `sobre-cobalto-2`; active = `sobre-relleno` with the 4px yolk indicator at the bottom. Tabs: Resumen, Pedidos, Costos, Inventario, Compras, Kardex.
-- **Count badge:** yolk pill, Figtree 800 11px, `sobre-yema` text, padding 4px 7px. It shows open alerts or recommendations ("Inventario 2", "Compras 2").
+- **Admin shell:** 60px `cobalto` bar, padding 0 22px, 18px gap. Logo: 30px cobalt disc with a white 4px rim and a 10px yolk dot, then "Gramo" in Baloo 2 700 18px white.
+- **Tabs:** full-height links, Nunito 600 14px, padding 0 14px. Inactive = `sobre-cobalto-2`; active = `sobre-relleno` with the 4px yolk indicator at the bottom. Tabs: Resumen, Pedidos, Costos, Inventario, Compras, Kardex.
+- **Count badge:** yolk pill, Nunito 800 11px, `sobre-yema` text, padding 4px 7px. It shows open alerts or recommendations ("Inventario 2", "Compras 2").
 - **User line:** right-aligned, 13px `sobre-cobalto-2` ("El Valle · sáb 28 nov").
 - **Phone and station screens** have no tab bar. Each shows only its own role (waiter, kitchen, bar), with a raised `blanco` header and a 1px `linea` bottom border.
 
@@ -554,17 +562,17 @@ A `blanco` row with an 18px radius, padding 8px 10px, and a `44px 1fr auto` grid
 An SVG plate, 54×54, rotated −90° so arcs start at 12 o'clock.
 - **Outer rim** (r = 24, stroke 5): track in `cobalto-cl`, and a `cobalto` arc whose length = margin ÷ price × circumference. When costs rise, the rim gets thinner. That is the story.
 - **Inner arcs** (r = 14, stroke 10): one arc per cost component, in that ingredient's food tint, with length proportional to its share of the cost. Order: beef (`pan`), potato (`papa`), rice (`arroz`), egg (`yema`), sarza (`tomate`).
-- **Where:** admin margin rows (`54px 1fr auto auto`: platito, name + "28,00 · costo 11,40 → 12,52", margin figure in Unbounded 17px, delta chip) and price options in the recommendation.
+- **Where:** admin margin rows (`54px 1fr auto auto`: platito, name + "28,00 · costo 11,40 → 12,52", margin figure in Baloo 2 17px, delta chip) and price options in the recommendation.
 - **Accessibility:** the SVG has a localized `<title>` ("Margen 55,3 %" / "Margin 55.3%"). The platito is never the only carrier: the margin figure is always printed beside it.
 
 ### Stock Rail
-A 12px pill track in `esmalte-2`. The fill width = stock ÷ scale, in `cobalto` (or `locoto` when below minimum). A 2px `tinta` marker sits at the minimum. Above the rail: ingredient name (Body strong, plus the below-minimum chip if needed) and quantity in Unbounded 15px with the scale in a caption ("440 / 1 500 g"). The remaining ingredients sit below in a 3-column summary grid (caption label + Unbounded 14px value) above a `linea` divider.
+A 12px pill track in `esmalte-2`. The fill width = stock ÷ scale, in `cobalto` (or `locoto` when below minimum). A 2px `tinta` marker sits at the minimum. Above the rail: ingredient name (Body strong, plus the below-minimum chip if needed) and quantity in Baloo 2 15px with the scale in a caption ("440 / 1 500 g"). The remaining ingredients sit below in a 3-column summary grid (caption label + Baloo 2 14px value) above a `linea` divider.
 
 ### Recommendation Decision
 - **Header:** Title ("Comprar carne de res") + Propuesta chip + Ejemplo sintético chip.
 - **Versus tiles** (two equal columns, 10px gap, 18px radius, padding 14px): the traditional rule tile in `esmalte`, and the Gramo tile in a `cobalto` fill with `sobre-relleno` text and a `sobre-cobalto-2` caption. Each tile shows the method caption, the quantity (Display + unit), the cost, and one consequence line. Risk = `locoto-texto` 700; on cobalt, the positive line = white 700.
 - **Explanation:** Body 14.5px with the key figures in bold, then a caption stating that Gramo computed the figures and the text only explains them, and that the forecast is synthetic when it is.
-- **Price options:** `esmalte` tiles, 18px radius, `54px 1fr auto` grid, with a platito, price (Unbounded 20px) and margin caption. The suggested option = `blanco` + 2px `verde` inset ring + `verde-cl`/`verde-texto` tag ("Recupera el margen").
+- **Price options:** `esmalte` tiles, 18px radius, `54px 1fr auto` grid, with a platito, price (Baloo 2 20px) and margin caption. The suggested option = `blanco` + 2px `verde` inset ring + `verde-cl`/`verde-texto` tag ("Recupera el margen").
 - **Actions:** the decision row (Aprobar, Editar, Rechazar) pinned to the bottom of the panel.
 
 ### Icons
@@ -586,7 +594,7 @@ The theme and language toggles in the showcase header **are** app requirements (
 - **Do** show ticket status with the three chips: Pendiente (`cobalto-cl`), En preparación (`yema-cl`), Listo (`verde-cl`). Show recommendation status with Propuesta, Aprobada, Editada and Rechazada.
 - **Do** draw cost as a platito wherever a margin is compared (admin margin rows, price options). Derive the inner arcs from the recipe's real cost lines, and print the margin figure beside it.
 - **Do** pair every fill with its text-safe token (`-texto`, `sobre-relleno`, `sobre-yema`). Check both themes.
-- **Do** set titles and figures in Unbounded and everything else in Figtree, with tabular numerals and Figtree units.
+- **Do** set titles and figures in Baloo 2 and everything else in Nunito, with tabular numerals and Nunito units.
 - **Do** keep touch targets at 44px or more on the phone and the station screens, and buttons at 48-50px.
 - **Do** mark every synthetic figure with the dashed "Ejemplo sintético" chip.
 - **Do** put every user-facing string in the i18next files (`es` and `en`), including aria-labels, SVG titles, chips and relative times ("hace 1 min" / "1 min ago"). No string literal in a component.
@@ -601,7 +609,7 @@ The theme and language toggles in the showcase header **are** app requirements (
 - **Don't** use food tints outside a plate shape, or as text, button or panel colors.
 - **Don't** write a hex value in a component, or use a fill token as a text color.
 - **Don't** use `dark:` color utilities. Tokens swap through custom properties.
-- **Don't** set body text, buttons or chips in Unbounded.
+- **Don't** set body text, buttons or chips in Baloo 2.
 - **Don't** add shadows beyond the ticket lift and the segment knob. Use tone steps and inset rings.
 - **Don't** use sharp corners. Everything is a pill, a circle or a 11-22px enamel radius.
 - **Don't** ship showcase material (device frames, exploded silpancho, scroll rotation) as app UI.

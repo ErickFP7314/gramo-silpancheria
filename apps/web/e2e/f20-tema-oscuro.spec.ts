@@ -14,8 +14,8 @@ test('F20: el selector pasa sistema -> claro -> oscuro y cambia el fondo', async
   const claro = await fondo(page)
   await toggle.click() // oscuro
   await expect(html).toHaveAttribute('data-theme', 'dark')
-  expect(claro).not.toBe('rgb(13, 22, 40)')
-  await expect.poll(() => fondo(page)).toBe('rgb(13, 22, 40)') // --esmalte oscuro #0d1628 (tras la transición de 0,2 s)
+  expect(claro).not.toBe('rgb(20, 17, 23)')
+  await expect.poll(() => fondo(page)).toBe('rgb(20, 17, 23)') // --esmalte oscuro #141117 (tras la transición de 0,2 s)
 })
 
 test('F20: la elección se recuerda al recargar, sin parpadeo', async ({ page }) => {
@@ -31,5 +31,5 @@ test('F20: la elección se recuerda al recargar, sin parpadeo', async ({ page })
 test('F20: sin elección sigue al sistema', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' })
   await page.goto('/cocina')
-  expect(await fondo(page)).toBe('rgb(13, 22, 40)')
+  expect(await fondo(page)).toBe('rgb(20, 17, 23)')
 })

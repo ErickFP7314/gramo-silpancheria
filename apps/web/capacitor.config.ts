@@ -8,8 +8,8 @@ const config: CapacitorConfig = {
   server: { cleartext: true, androidScheme: 'http' },
   android: { allowMixedContent: true },
   plugins: {
-    SplashScreen: { launchShowDuration: 800, backgroundColor: '#f6f8fc', showSpinner: false },
-    StatusBar: { style: 'DARK', backgroundColor: '#1c4fa3', overlaysWebView: false },
+    SplashScreen: { launchShowDuration: 800, backgroundColor: '#1e1a21', showSpinner: false },
+    StatusBar: { style: 'DARK', backgroundColor: '#1e1a21', overlaysWebView: false },
   },
 }
 
