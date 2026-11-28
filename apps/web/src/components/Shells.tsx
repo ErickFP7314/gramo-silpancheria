@@ -1,6 +1,7 @@
 import { Link, Outlet, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAlertasEnVivo, useAlertas, useRecomendaciones, type ModoAlertas } from '../lib/useAdmin'
+import { AjustesBoton } from './Ajustes'
 import { Logo } from './Logo'
 import { LanguageToggle, ThemeToggle } from './Toggles'
 
@@ -20,6 +21,7 @@ export function Controles() {
     <div className="flex items-center gap-2">
       <ThemeToggle />
       <LanguageToggle />
+      <AjustesBoton />
     </div>
   )
 }

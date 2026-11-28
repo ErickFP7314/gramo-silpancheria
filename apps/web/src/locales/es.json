@@ -253,5 +253,18 @@
     "errorGenerar": "No se pudo generar la recomendación.",
     "vacia": "No hay recomendaciones todavía.",
     "detalle": "Detalle de la recomendación"
+  },
+  "ajustes": {
+    "abrir": "Abrir ajustes",
+    "titulo": "Ajustes",
+    "cerrar": "Cerrar",
+    "servidor": "Servidor",
+    "ayuda": "Dirección de la API, por ejemplo http://192.168.0.7:8001. Vacío usa el mismo origen. Se guarda en este dispositivo.",
+    "probar": "Probar conexión",
+    "probando": "Probando…",
+    "ok": "Conexión correcta",
+    "error": "No se pudo conectar",
+    "guardar": "Guardar",
+    "cancelar": "Cancelar"
   }
 }

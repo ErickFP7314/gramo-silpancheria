@@ -253,5 +253,18 @@
     "errorGenerar": "Could not generate the recommendation.",
     "vacia": "No recommendations yet.",
     "detalle": "Recommendation detail"
+  },
+  "ajustes": {
+    "abrir": "Open settings",
+    "titulo": "Settings",
+    "cerrar": "Close",
+    "servidor": "Server",
+    "ayuda": "API address, for example http://192.168.0.7:8001. Empty uses the same origin. Stored on this device.",
+    "probar": "Test connection",
+    "probando": "Testing…",
+    "ok": "Connection OK",
+    "error": "Could not connect",
+    "guardar": "Save",
+    "cancelar": "Cancel"
   }
 }
