@@ -25,3 +25,5 @@ models/
 # Impeccable: caché local
 .impeccable/hook.cache.json
 .impeccable/live/
+# Copias de trabajo de agentes
+.claude/worktrees/

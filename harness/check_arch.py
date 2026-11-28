@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKIP_DIRS = {"node_modules", ".venv", "dist", "build", "coverage", ".pytest_cache", "__pycache__", ".git"}
+SKIP_DIRS = {"node_modules", ".venv", "dist", "build", "coverage", ".pytest_cache", "__pycache__", ".git", "worktrees"}  # worktrees: copias de trabajo de agentes en .claude/worktrees
 API = "apps/api/src/cba"
 MONEY_MODULES = "(costeo|inventario|pedidos|compras|contabilidad|ia)"
 
