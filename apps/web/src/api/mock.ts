@@ -240,7 +240,8 @@ function descontarStock(db: Db, pedido: Pedido): void {
       referencia: `PED-${pedido.id}`,
       creado_en: pedido.creado_en,
     })
-    const abierta = db.alertas.some((a) => a.insumo_id === ins.id && a.abierta)
+    const abierta = db.alertas.find((a) => a.insumo_id === ins.id && a.abierta)
+    if (abierta) abierta.cantidad = saldo // la alerta abierta muestra el saldo actual
     if (!abierta && comparar(saldo, ins.minimo) < 0) {
       const alerta: Alerta = {
         id: db.siguienteAlerta++,
@@ -382,7 +383,7 @@ function compraSugerida(db: Db, insumoId: string): CompraSugerida | null {
 
 /** Explicación de plantilla: solo repite cifras de los campos estructurados. */
 function explicar(c: CompraSugerida): string {
-  return `Quedan ${c.stock} ${c.unidad} y el mínimo es ${c.minimo} ${c.unidad}. Se espera una demanda de ${c.ia.pronostico} ${c.unidad} y la vida útil es de ${c.ia.vida_util_dias} días. Comprar ${c.ia.cantidad} ${c.unidad} cubre ese consumo y vuelve al mínimo.`
+  return `Quedan ${redondear(c.stock, 0)} ${c.unidad} y el mínimo es ${redondear(c.minimo, 0)} ${c.unidad}. Se espera una demanda de ${redondear(c.ia.pronostico, 0)} ${c.unidad} y la vida útil es de ${c.ia.vida_util_dias} días. Comprar ${redondear(c.ia.cantidad, 0)} ${c.unidad} cubre ese consumo y vuelve al mínimo.`
 }
 
 function vistaRecomendacion(db: Db, r: Recomendacion): Recomendacion {

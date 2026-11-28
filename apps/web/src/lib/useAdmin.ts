@@ -11,7 +11,8 @@ const REINTENTO_SSE_MS = 15000
 export const useCostos = () => useQuery({ queryKey: ['costos'], queryFn: api.costos })
 export const useSaldos = () => useQuery({ queryKey: ['saldos'], queryFn: api.saldos, refetchInterval: INTERVALO_ALERTAS_MS })
 export const useRecomendaciones = () => useQuery({ queryKey: ['recomendaciones'], queryFn: api.recomendaciones })
-export const useAlertas = () => useQuery({ queryKey: ['alertas'], queryFn: api.alertasAbiertas })
+export const useAlertas = () =>
+  useQuery({ queryKey: ['alertas'], queryFn: api.alertasAbiertas, refetchInterval: INTERVALO_ALERTAS_MS }) // el saldo de una alerta abierta sigue bajando
 
 /** Pedidos recientes (hasta 100) para ventas del día y últimos pedidos. */
 export const usePedidos = () => useQuery({ queryKey: ['pedidos-admin'], queryFn: () => api.pedidosRecientes(100), refetchInterval: INTERVALO_ALERTAS_MS })

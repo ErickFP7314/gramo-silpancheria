@@ -1,16 +1,19 @@
-import { NavLink, Link, Outlet } from 'react-router-dom'
+import { Link, Outlet, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAlertasEnVivo, useAlertas, useRecomendaciones, type ModoAlertas } from '../lib/useAdmin'
 import { Logo } from './Logo'
 import { LanguageToggle, ThemeToggle } from './Toggles'
 
-const PESTANAS = [
-  { ruta: '/admin', clave: 'resumen', fin: true },
-  { ruta: '/admin/costos', clave: 'costos', fin: false },
-  { ruta: '/admin/inventario', clave: 'inventario', fin: false },
-  { ruta: '/admin/compras', clave: 'compras', fin: false },
-  { ruta: '/admin/evaluacion', clave: 'evaluacion', fin: false },
-] as const
+// Las pestañas viajan en la consulta (/admin?pestana=costos): el build usa base './' (Capacitor), y
+// con rutas anidadas los recursos relativos dejarían de cargar.
+export const PESTANAS = ['resumen', 'costos', 'inventario', 'compras', 'evaluacion'] as const
+export type Pestana = (typeof PESTANAS)[number]
+
+export function usePestana(): Pestana {
+  const [q] = useSearchParams()
+  const v = q.get('pestana')
+  return (PESTANAS as readonly string[]).includes(v ?? '') ? (v as Pestana) : 'resumen'
+}
 
 export function Controles() {
   return (
@@ -42,6 +45,7 @@ export function HomeShell() {
 export function AdminShell() {
   const { t } = useTranslation()
   const modoAlertas = useAlertasEnVivo()
+  const pestana = usePestana()
   const alertas = useAlertas().data?.length ?? 0
   const propuestas = useRecomendaciones().data?.filter((r) => r.estado === 'propuesta').length ?? 0
   const insignias: Record<string, number> = { inventario: alertas, compras: propuestas }
@@ -53,28 +57,29 @@ export function AdminShell() {
           <span className="letrero text-lg">{t('app.nombre')}</span>
         </Link>
         <nav aria-label={t('nav.principal')} className="order-last flex w-full self-stretch overflow-x-auto lg:order-none lg:w-auto lg:flex-1">
-          {PESTANAS.map((p) => (
-            <NavLink
-              key={p.clave}
-              to={p.ruta}
-              end={p.fin}
-              data-testid={`pestana-${p.clave}`}
-              className={({ isActive }) =>
-                `relative flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap px-3.5 text-sm font-semibold ${
-                  isActive
+          {PESTANAS.map((clave) => {
+            const activa = clave === pestana
+            return (
+              <Link
+                key={clave}
+                to={clave === 'resumen' ? '/admin' : `/admin?pestana=${clave}`}
+                aria-current={activa ? 'page' : undefined}
+                data-testid={`pestana-${clave}`}
+                className={`relative flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap px-3.5 text-sm font-semibold ${
+                  activa
                     ? "text-sobre-relleno after:absolute after:inset-x-3 after:bottom-0 after:h-1 after:rounded-t-sm after:bg-yema after:content-['']"
                     : 'text-sobre-cobalto-2'
-                }`
-              }
-            >
-              {t(`admin.pestanas.${p.clave}`)}
-              {(insignias[p.clave] ?? 0) > 0 && (
-                <span data-testid={`insignia-${p.clave}`} className="rounded-full bg-yema px-[7px] py-1 text-[11px] leading-none font-extrabold text-sobre-yema">
-                  {insignias[p.clave]}
-                </span>
-              )}
-            </NavLink>
-          ))}
+                }`}
+              >
+                {t(`admin.pestanas.${clave}`)}
+                {(insignias[clave] ?? 0) > 0 && (
+                  <span data-testid={`insignia-${clave}`} className="rounded-full bg-yema px-[7px] py-1 text-[11px] leading-none font-extrabold text-sobre-yema">
+                    {insignias[clave]}
+                  </span>
+                )}
+              </Link>
+            )
+          })}
         </nav>
         <span className="hidden text-[13px] lg:inline">{t('app.lema')}</span>
         <Controles />

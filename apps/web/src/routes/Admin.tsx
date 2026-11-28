@@ -57,7 +57,7 @@ export default function Admin() {
                 })
               : t('admin.resumen.avisoGenerico', { count: cambiados.length })}
           </span>
-          <Link to="/admin/costos" className="pastilla ml-auto bg-tinta text-esmalte">
+          <Link to="/admin?pestana=costos" className="pastilla ml-auto bg-tinta text-esmalte">
             {t('admin.resumen.verCostos')}
           </Link>
         </div>

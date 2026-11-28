@@ -33,8 +33,11 @@ function ChipEstado({ estado }: { estado: EstadoRecomendacion }) {
   )
 }
 
-/** Producto cuyo costo depende más del insumo: es el que muestran las opciones de precio. */
-function productoDe(costos: CostoProducto[] | undefined, insumo: string): CostoProducto | undefined {
+/** Producto al que se refieren las opciones de precio. */
+function productoDe(costos: CostoProducto[] | undefined, insumo: string, precioActual?: string): CostoProducto | undefined {
+  // El contrato no trae el producto de las opciones de precio: la primera opción es el precio vigente.
+  const vigente = precioActual ? costos?.find((p) => comparar(p.precio, precioActual) === 0 && p.insumos?.some((i) => i.insumo_id === insumo)) : undefined
+  if (vigente) return vigente
   let mejor: CostoProducto | undefined
   let mayor = '0'
   for (const p of costos ?? []) {
@@ -89,7 +92,7 @@ function Detalle({ r }: { r: Recomendacion }) {
     } else if (modo) decidir.mutate({ accion: modo })
   }
 
-  const producto = productoDe(costos.data, r.insumo_id)
+  const producto = productoDe(costos.data, r.insumo_id, compra?.precios[0]?.precio)
   const sintetico = compra?.origen === 'sintetico'
   const abierta = r.estado === 'propuesta'
   const conflicto = decidir.error instanceof ApiError && decidir.error.status === 409
