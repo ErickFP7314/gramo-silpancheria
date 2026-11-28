@@ -31,3 +31,11 @@ def bs_kg_a_bs_g(precio_bs_kg: Decimal | int | str) -> Decimal:
 def q1(x: Decimal | int | str) -> Decimal:
     """Presenta con 1 decimal, HALF_UP (margen % de 59.2857 -> 59.3)."""
     return a_decimal(x).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
+
+
+def texto_exacto(x: Decimal | int | str) -> str:
+    """Decimal exacto en notación fija, sin ceros de cola ni exponente (440.000 -> "440")."""
+    valor = a_decimal(x)
+    if valor == 0:
+        return "0"
+    return format(valor.normalize(), "f")

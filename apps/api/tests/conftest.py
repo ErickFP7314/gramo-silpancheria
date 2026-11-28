@@ -25,6 +25,7 @@ from cba.shared.db import get_engine  # noqa: E402
 RAIZ_API = Path(__file__).resolve().parents[1]
 RAIZ_REPO = RAIZ_API.parents[1]
 TABLAS = (
+    "evento_outbox, alerta, comanda_item, comanda, "
     "costeo_cambio, receta_linea, pedido_item, pedido, merma, movimiento_inventario, "
     "inventario_saldo, precio_insumo, insumo, producto, proveedor"
 )
