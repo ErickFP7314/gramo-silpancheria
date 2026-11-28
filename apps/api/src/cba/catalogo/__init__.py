@@ -15,6 +15,7 @@ from cba.catalogo.application.servicio import (
     upsert_insumo,
     upsert_producto,
 )
+from cba.catalogo.http.router import router
 
 __all__ = [
     "InsumoVista",
@@ -29,6 +30,7 @@ __all__ = [
     "proveedores_preferidos",
     "recetas_por_producto",
     "reemplazar_receta",
+    "router",
     "upsert_insumo",
     "upsert_producto",
 ]
