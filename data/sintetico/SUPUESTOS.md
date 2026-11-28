@@ -1,4 +1,6 @@
-# Supuestos de la historia sintética (completar en F07)
+# Supuestos de la historia sintética (F07)
+
+Valores implementados en `apps/api/src/cba/ia/domain/supuestos.py`. Precisiones al implementar: la demanda del día es `base x patrón semanal` (el patrón promedia 1,12, así que la media semanal queda por encima de la base); feriado = x1,3 sobre el día; binomial negativa con dispersión 8; mermas: cada merma del paquete ocurre con probabilidad 1/6 por día con 50-150 % de la cantidad oficial; el precio de la carne sintético llega solo a 48 Bs/kg (el alza a 56 es el evento en vivo del escenario, no historia).
 
 Todo lo de esta carpeta es SINTÉTICO y se marca `origen='sintetico'`. No describe ventas reales de ningún restaurante.
 
