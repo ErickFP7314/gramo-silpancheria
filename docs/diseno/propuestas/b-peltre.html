@@ -15,6 +15,7 @@
   --cobalto:#1c4fa3; --cobalto-osc:#123a7c; --cobalto-cl:#dfe8f7;
   --tinta:#13233f; --tinta-2:#4b5b78;
   --pan:#c98a2b; --yema:#f2a516; --locoto:#c62d1d; --locoto-cl:#fbe3df; --cebolla:#7d2e68; --tomate:#e2553a; --papa:#e3c27a; --arroz:#fbfaf3; --verde:#237a39; --verde-cl:#ddf0e1;
+  --acento-texto:#1c4fa3; --cobalto-texto:#123a7c; --cobalto-hover:#cad9f2; --yema-cl:#fdeccb; --yema-texto:#7a4b00; --locoto-texto:#c62d1d; --locoto-borde:#f2c2bb; --verde-texto:#237a39; --sobre-yema:#13233f;
   --f-letrero:"Unbounded","Arial Rounded MT Bold",system-ui,sans-serif;
   --f-texto:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
   --gutter:max(16px,env(safe-area-inset-left,0px));
@@ -22,11 +23,23 @@
   --head:68px;
   color-scheme:light;
 }
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --esmalte:#0d1628; --esmalte-2:#1b2a47; --blanco:#14213b; --linea:#2a3c62;
+  --cobalto:#2857b0; --cobalto-osc:#1f4790; --cobalto-cl:#1d3563; --cobalto-texto:#a9c4f5; --acento-texto:#86abf0; --cobalto-hover:#26437a;
+  --tinta:#eef3ff; --tinta-2:#a9b7d3;
+  --locoto-cl:#3d1612; --locoto-texto:#ff8a7a; --locoto-borde:#6a2a22; --verde-cl:#15361f; --verde-texto:#6fd38a; --yema-cl:#3a2a08; --yema-texto:#f7c766;
+  color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --esmalte:#0d1628; --esmalte-2:#1b2a47; --blanco:#14213b; --linea:#2a3c62;
+  --cobalto:#2857b0; --cobalto-osc:#1f4790; --cobalto-cl:#1d3563; --cobalto-texto:#a9c4f5; --acento-texto:#86abf0; --cobalto-hover:#26437a;
+  --tinta:#eef3ff; --tinta-2:#a9b7d3;
+  --locoto-cl:#3d1612; --locoto-texto:#ff8a7a; --locoto-borde:#6a2a22; --verde-cl:#15361f; --verde-texto:#6fd38a; --yema-cl:#3a2a08; --yema-texto:#f7c766;
+  color-scheme:dark;}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-color:#9fb3d6 var(--esmalte)}
 body{margin:0;background:var(--esmalte);color:var(--tinta);font:400 17px/1.6 var(--f-texto);padding-top:env(safe-area-inset-top,0px)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--blanco);z-index:60}
-::selection{background:var(--yema);color:var(--tinta)}
+::selection{background:var(--yema);color:var(--sobre-yema)}
 :focus-visible{outline:3px solid var(--cobalto);outline-offset:3px;border-radius:8px}
 a{color:inherit}
 .num{font-variant-numeric:tabular-nums}
@@ -42,22 +55,27 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .marca span{font-size:13px;color:var(--tinta-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top nav{margin-left:auto;display:flex;gap:2px}
 .top nav a{font:600 14.5px/1 var(--f-texto);text-decoration:none;padding:10px 13px;border-radius:999px;color:var(--tinta-2);transition:background-color .2s,color .2s}
-.top nav a:hover{background:var(--cobalto-cl);color:var(--cobalto-osc)}
+.top nav a:hover{background:var(--cobalto-cl);color:var(--cobalto-texto)}
 .volver{font:700 13.5px/1 var(--f-texto);color:#fff;background:var(--cobalto);text-decoration:none;padding:11px 16px;border-radius:999px;white-space:nowrap;transition:background-color .2s}
 .volver:hover{background:var(--cobalto-osc)}
-@media (max-width:900px){.top nav{display:none}.volver{margin-left:auto}}
+.ctl{display:flex;gap:6px}
+.tg{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 13px;border-radius:999px;border:1.5px solid var(--linea);background:var(--blanco);color:var(--tinta);font:700 13.5px/1 var(--f-texto);cursor:pointer;transition:background-color .2s,border-color .2s}
+.tg:hover{background:var(--cobalto-cl);border-color:var(--cobalto)}
+.tg svg{width:17px;height:17px}
+@media (max-width:900px){.top nav{display:none}.ctl{margin-left:auto}}
+@media (max-width:560px){.tg span,.marca > span:not(.logo){display:none}.tg{padding:0 11px}.volver{padding:10px 12px}.top-in{gap:8px}}
 
 /* Hero: el plato que gira y se separa en capas */
 .hero{height:280vh;position:relative}
 .hero-in{position:sticky;top:calc(var(--head) + env(safe-area-inset-top,0px));min-height:calc(100vh - var(--head));display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:28px var(--gutter-r) 28px var(--gutter);max-width:1320px;margin:0 auto}
 .hero h1{font:700 clamp(36px,5vw,68px)/1.02 var(--f-letrero);letter-spacing:-.03em;margin:0;text-wrap:balance}
-.hero h1 em{font-style:normal;color:var(--cobalto)}
+.hero h1 em{font-style:normal;color:var(--acento-texto)}
 .lead{font-size:clamp(17px,1.5vw,20px);color:var(--tinta-2);max-width:36ch;margin:20px 0 0}
 .cuenta{margin-top:28px;display:grid;grid-template-columns:auto auto auto;justify-content:start;gap:4px 28px;align-items:end}
 .cuenta div{display:grid;gap:2px}
 .cuenta small{font:600 13px/1.2 var(--f-texto);color:var(--tinta-2)}
 .cuenta b{font:600 clamp(26px,2.6vw,36px)/1 var(--f-letrero);letter-spacing:-.02em}
-.cuenta b.m{color:var(--cobalto)}
+.cuenta b.m{color:var(--acento-texto)}
 .cuenta .u{font:700 max(12px,.45em)/1 var(--f-texto);margin-left:.2em;letter-spacing:0}
 .mesa{position:relative;height:min(620px,72vh);display:grid;place-items:center start;padding-left:3%}
 .pila{--t:clamp(0,calc(var(--p,1)*1.6),1);--e:clamp(0,calc((var(--p,1) - .08)*1.7),1);position:relative;width:min(400px,80vw);aspect-ratio:1;perspective:1300px}
@@ -136,7 +154,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .ph{padding:8px 16px 12px;background:var(--blanco);border-bottom:1px solid var(--linea)}
 .ph-row{display:flex;align-items:center;gap:10px}
 .ph h3{font:700 19px/1 var(--f-letrero);margin:0;letter-spacing:-.02em}
-.ph .mesa-chip{margin-left:auto;font:700 13px/1 var(--f-texto);background:var(--cobalto-cl);color:var(--cobalto-osc);padding:8px 11px;border-radius:999px}
+.ph .mesa-chip{margin-left:auto;font:700 13px/1 var(--f-texto);background:var(--cobalto-cl);color:var(--cobalto-texto);padding:8px 11px;border-radius:999px}
 .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--esmalte-2);border-radius:14px;padding:4px;margin-top:12px}
 .seg span{text-align:center;padding:9px 0;border-radius:11px;font-weight:700;font-size:13.5px;color:var(--tinta-2)}
 .seg .on{background:var(--blanco);color:var(--tinta);box-shadow:0 1px 3px rgba(19,35,63,.14)}
@@ -178,9 +196,9 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .tk-h{display:flex;justify-content:space-between;align-items:center}
 .tk-h b{font:700 22px/1 var(--f-letrero);letter-spacing:-.02em}
 .est{font:700 12.5px/1 var(--f-texto);padding:7px 10px;border-radius:999px}
-.est.pend{background:var(--cobalto-cl);color:var(--cobalto-osc)}
-.est.prep{background:#fdeccb;color:#7a4b00}
-.est.listo{background:var(--verde-cl);color:var(--verde)}
+.est.pend{background:var(--cobalto-cl);color:var(--cobalto-texto)}
+.est.prep{background:var(--yema-cl);color:var(--yema-texto)}
+.est.listo{background:var(--verde-cl);color:var(--verde-texto)}
 .tk .meta{font-size:13.5px;color:var(--tinta-2);font-weight:600;display:flex;gap:8px;align-items:center}
 .pl{display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px;padding:8px 0;border-top:1px solid var(--linea)}
 .pl b{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--esmalte);box-shadow:0 0 0 4px var(--cobalto) inset;font:700 18px/1 var(--f-letrero)}
@@ -188,7 +206,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .acc.empezar{background:var(--cobalto);color:#fff}
 .acc.listo{background:var(--verde);color:#fff}
 .acc.entregar{background:var(--esmalte-2);color:var(--tinta)}
-.env{font:700 13px/1.2 var(--f-texto);color:#7a4b00;background:#fdeccb;border-radius:12px;padding:8px 10px;display:flex;gap:6px;align-items:center}
+.env{font:700 13px/1.2 var(--f-texto);color:var(--yema-texto);background:var(--yema-cl);border-radius:12px;padding:8px 10px;display:flex;gap:6px;align-items:center}
 .barra{position:absolute;left:-30px;bottom:-70px;width:320px;border-radius:26px;background:#1d2738;padding:10px;box-shadow:0 40px 60px -30px rgba(19,35,63,.6);
   transform:rotateZ(calc((1 - var(--q))*-20deg - 3deg)) rotateX(calc((1 - var(--q))*-24deg)) translateY(calc((1 - var(--q))*60px))}
 .barra .kds{border-radius:18px}
@@ -208,12 +226,12 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .pest a{display:flex;align-items:center;gap:8px;padding:0 14px;font:600 14px/1 var(--f-texto);color:#cfdcf4;text-decoration:none;position:relative}
 .pest a.on{color:#fff}
 .pest a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:4px;border-radius:4px 4px 0 0;background:var(--yema)}
-.pest .bd{background:var(--yema);color:var(--tinta);font:800 11px/1 var(--f-texto);padding:4px 7px;border-radius:999px}
+.pest .bd{background:var(--yema);color:var(--sobre-yema);font:800 11px/1 var(--f-texto);padding:4px 7px;border-radius:999px}
 .usuario{margin-left:auto;font-size:13px;color:#cfdcf4}
 .cuerpo{flex:1;padding:18px 22px;display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto 1fr;gap:14px;min-height:0}
 .aviso{grid-column:1 / -1;display:flex;align-items:center;gap:14px;background:var(--blanco);border-radius:18px;padding:12px 16px;box-shadow:0 0 0 2px var(--yema) inset;font-weight:600;font-size:14.5px}
 .aviso .hora{font:700 16px/1 var(--f-letrero)}
-.aviso .ver{margin-left:auto;background:var(--tinta);color:#fff;border-radius:999px;padding:10px 16px;font:700 13px/1 var(--f-texto);white-space:nowrap}
+.aviso .ver{margin-left:auto;background:var(--tinta);color:var(--esmalte);border-radius:999px;padding:10px 16px;font:700 13px/1 var(--f-texto);white-space:nowrap}
 .panel{background:var(--blanco);border-radius:20px;padding:16px 18px;min-width:0;display:flex;flex-direction:column;gap:10px}
 .panel .h4{margin:0;font:700 15px/1.2 var(--f-letrero);letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .panel .h4 small{font:600 12.5px/1 var(--f-texto);color:var(--tinta-2);letter-spacing:0}
@@ -223,7 +241,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .prod b{font-weight:700;display:block}
 .prod small{color:var(--tinta-2);font-weight:600}
 .prod .mg{font:700 17px/1 var(--f-letrero);letter-spacing:-.02em;text-align:right;min-width:72px}
-.prod .dl{font:800 12.5px/1 var(--f-texto);color:var(--locoto);background:var(--locoto-cl);padding:5px 7px;border-radius:999px;min-width:46px;text-align:center}
+.prod .dl{font:800 12.5px/1 var(--f-texto);color:var(--locoto-texto);background:var(--locoto-cl);padding:5px 7px;border-radius:999px;min-width:46px;text-align:center}
 .prod .dl.cero{color:var(--tinta-2);background:var(--esmalte-2)}
 svg.platito{width:54px;height:54px;transform:rotate(-90deg)}
 .stock{display:grid;gap:10px}
@@ -242,7 +260,7 @@ svg.platito{width:54px;height:54px;transform:rotate(-90deg)}
 /* IA */
 .decision{flex:1;padding:18px 22px;display:grid;grid-template-columns:1.1fr 1fr;gap:14px;min-height:0}
 .chip{font:700 12px/1 var(--f-texto);padding:7px 10px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
-.chip.prop{background:var(--cobalto-cl);color:var(--cobalto-osc)}
+.chip.prop{background:var(--cobalto-cl);color:var(--cobalto-texto)}
 .chip.sint{background:var(--esmalte-2);color:var(--tinta-2);border:1.5px dashed #9fb3d6}
 .versus{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .vs{border-radius:18px;padding:14px;display:grid;gap:6px;background:var(--esmalte)}
@@ -252,7 +270,7 @@ svg.platito{width:54px;height:54px;transform:rotate(-90deg)}
 .vs .cant{font:700 34px/1 var(--f-letrero);letter-spacing:-.03em}
 .vs .cant small{font:700 15px/1 var(--f-texto);letter-spacing:0;margin-left:4px}
 .vs p{margin:0;font-size:13.5px;line-height:1.45}
-.vs .rk{color:var(--locoto);font-weight:700}
+.vs .rk{color:var(--locoto-texto);font-weight:700}
 .vs.ia .ok{color:#fff;font-weight:700}
 .expl{font-size:14.5px;line-height:1.55;margin:0}
 .expl small{display:block;color:var(--tinta-2);font-size:12.5px;margin-top:6px}
@@ -261,12 +279,12 @@ svg.platito{width:54px;height:54px;transform:rotate(-90deg)}
 .op.sug{box-shadow:0 0 0 2px var(--verde) inset;background:var(--blanco)}
 .op b{font:700 20px/1 var(--f-letrero);letter-spacing:-.02em}
 .op span{font-size:13px;color:var(--tinta-2);font-weight:600}
-.op em{font-style:normal;font:800 12px/1 var(--f-texto);color:var(--verde);background:var(--verde-cl);padding:6px 9px;border-radius:999px}
+.op em{font-style:normal;font:800 12px/1 var(--f-texto);color:var(--verde-texto);background:var(--verde-cl);padding:6px 9px;border-radius:999px}
 .acciones{display:flex;gap:10px;margin-top:auto}
 .acciones .btn{flex:1}
 .btn.ok{background:var(--verde);color:#fff}
 .btn.sec{background:var(--blanco);color:var(--tinta);box-shadow:0 0 0 1.5px var(--linea) inset}
-.btn.no{background:var(--blanco);color:var(--locoto);box-shadow:0 0 0 1.5px #f2c2bb inset}
+.btn.no{background:var(--blanco);color:var(--locoto-texto);box-shadow:0 0 0 1.5px var(--locoto-borde) inset}
 
 /* Sistema */
 .sistema{padding:96px var(--gutter-r) 80px var(--gutter);max-width:1320px;margin:0 auto}
@@ -284,21 +302,22 @@ svg.platito{width:54px;height:54px;transform:rotate(-90deg)}
 .comp{display:flex;flex-wrap:wrap;gap:10px}
 .comp .btn{width:auto}
 .estados{display:flex;flex-wrap:wrap;gap:8px}
-.estados .chip.ap{background:var(--verde-cl);color:var(--verde)}
-.estados .chip.ed{background:#fdeccb;color:#7a4b00}
-.estados .chip.re{background:var(--locoto-cl);color:var(--locoto)}
+.estados .chip.ap{background:var(--verde-cl);color:var(--verde-texto)}
+.estados .chip.ed{background:var(--yema-cl);color:var(--yema-texto)}
+.estados .chip.re{background:var(--locoto-cl);color:var(--locoto-texto)}
 @media (max-width:860px){.sis{grid-template-columns:1fr}.tintes{grid-template-columns:repeat(3,1fr)}}
 
 .cierre{background:var(--blanco);border-top:1px solid var(--linea);padding:36px var(--gutter-r) calc(36px + env(safe-area-inset-bottom,0px)) var(--gutter)}
 .cierre-in{max-width:1320px;margin:0 auto;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;font-size:14px;color:var(--tinta-2)}
 .otras{display:flex;gap:8px;flex-wrap:wrap}
-.otras a{text-decoration:none;color:var(--cobalto-osc);font-weight:700;background:var(--cobalto-cl);border-radius:999px;padding:10px 15px;transition:background-color .2s}
-.otras a:hover{background:#cad9f2}
+.otras a{text-decoration:none;color:var(--cobalto-texto);font-weight:700;background:var(--cobalto-cl);border-radius:999px;padding:10px 15px;transition:background-color .2s}
+.otras a:hover{background:var(--cobalto-hover)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .escenario.pan{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
 .escenario.pan .scaler{left:0;transform-origin:0 0;transform:scale(var(--s,1))}
 .desliza{margin:10px 0 0;font-size:13.5px;line-height:1.4;color:var(--tinta-2)}
 </style>
+<script>try{var t=localStorage.getItem("gramo-tema");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -313,6 +332,10 @@ svg.platito{width:54px;height:54px;transform:rotate(-90deg)}
   <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-sys" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-lang" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></symbol>
   <symbol id="i-scale" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.9.7-1.9 1-3 1s-2.1-.3-3-1Z"/><path d="m2 16 3-8 3 8c-.9.7-1.9 1-3 1s-2.1-.3-3-1Z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol>
 </svg>
 
@@ -320,6 +343,10 @@ svg.platito{width:54px;height:54px;transform:rotate(-90deg)}
   <div class="top-in">
     <a class="marca" href="#inicio"><span class="logo"><i></i></span><b>Gramo</b><span>Silpanchería El Valle</span></a>
     <nav aria-label="Escenas"><a href="#mesero">Mesero</a><a href="#cocina">Cocina y barra</a><a href="#admin">Costos</a><a href="#ia">Recomendación</a><a href="#sistema">Sistema</a></nav>
+    <div class="ctl">
+      <button class="tg" type="button" data-idioma aria-label="Switch to English"><svg class="i"><use href="#i-lang"/></svg><span data-idioma-txt>EN</span></button>
+      <button class="tg" type="button" data-tema aria-label="Tema: sistema"><svg class="i"><use href="#i-sys" data-tema-ico/></svg><span data-tema-txt>Sistema</span></button>
+    </div>
     <a class="volver" href="index.html">Las 4 propuestas</a>
   </div>
 </header>
@@ -593,13 +620,13 @@ svg.platito{width:54px;height:54px;transform:rotate(-90deg)}
       svg.appendChild(k); return k;
     };
     const R = 24, L = 2 * Math.PI * R;
-    circ(R, '#dfe8f7', 5);
-    circ(R, '#1c4fa3', 5, `${(m * L).toFixed(2)} ${L.toFixed(2)}`);
+    circ(R, '#dfe8f7', 5).style.stroke = 'var(--cobalto-cl)';
+    circ(R, '#1c4fa3', 5, `${(m * L).toFixed(2)} ${L.toFixed(2)}`).style.stroke = 'var(--cobalto)';
     const r = 14, l = 2 * Math.PI * r;
     const partes = c > 6 ? [0.6, 0.15, 0.1, 0.1, 0.05] : [0.7, 0.3];
     let acc = 0;
     partes.forEach((f, i) => { circ(r, colores[i % colores.length], 10, `${(f * l).toFixed(2)} ${l.toFixed(2)}`, (-acc * l).toFixed(2)); acc += f; });
-    const t = document.createElementNS(NS, 'title'); t.textContent = `Margen ${(m * 100).toFixed(1).replace('.', ',')} %`; svg.appendChild(t);
+    const t = document.createElementNS(NS, 'title'); t.dataset.m = (m * 100).toFixed(1); t.textContent = `Margen ${t.dataset.m.replace('.', ',')} %`; svg.appendChild(t);
   });
 
   const rm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -635,6 +662,59 @@ svg.platito{width:54px;height:54px;transform:rotate(-90deg)}
   addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(() => { q = false; tick(); }); } }, { passive: true });
   addEventListener('resize', () => { fit(); tick(); });
   fit(); tick();
+
+  // Idioma ES/EN y tema claro/oscuro/sistema
+  let idioma = 'es';
+  const EN = {"Escenas": "Scenes", "Mesero": "Waiter", "Cocina y barra": "Kitchen & bar", "Costos": "Costs", "Recomendación": "Recommendation", "Sistema": "System", "Las 4 propuestas": "All 4 proposals", "Un Silpancho Clásico,": "A Silpancho Clásico,", "al gramo.": "to the gram.", "Arroz, papa, carne apanada, huevo y sarza. Baje la página: el plato gira, se separa en capas y cada capa dice cuánto pesa y cuánto cuesta.": "Rice, potatoes, breaded beef, egg and sarza. Scroll down: the plate turns and splits into layers, and each layer shows what it weighs and what it costs.", "Precio": "Price", "Costo": "Cost", "Margen": "Margin", "Silpancho Clásico separado en capas: arroz 120 g, papa 180 g, carne 140 g, huevo 1 unidad y sarza 90 g, sobre un plato de peltre": "Silpancho Clásico split into layers: rice 120 g, potatoes 180 g, beef 140 g, 1 egg and 90 g of sarza, on an enamel plate", "Plato": "Plate", "28,00 Bs · margen 15,48": "28.00 Bs · margin 15.48", "Arroz 120 g": "Rice 120 g", "Papa 180 g": "Potatoes 180 g", "Carne 140 g": "Beef 140 g", "+ pan molido 0,42 · aceite 0,56": "+ breadcrumbs 0.42 · oil 0.56", "Huevo 1 u": "Egg 1 u", "tomate, cebolla, locoto": "tomato, onion, locoto pepper", "Un toque por plato, el total siempre abajo.": "One tap per plate, the total always at the bottom.", "Cada producto lleva su platito de color para encontrarlo sin leer. Mesa o para llevar se elige antes, y el envase se suma solo.": "Each product has its own colored plate so you can find it without reading. Dine-in or takeaway is chosen first, and the container is added automatically.", "Para llevar: un envase por plato, sin que nadie se acuerde.": "Takeaway: one container per plate, without anyone having to remember.", "Al confirmar, cada plato descuenta su receta en gramos.": "On confirm, each plate deducts its recipe in grams.", "Pedido 101": "Order 101", "Mesa 3": "Table 3", "Mesa": "Dine-in", "Para llevar": "Takeaway", "6 a cocina": "6 to kitchen", "4 a barra": "4 to bar", "Enviar pedido": "Send order", "Cocina": "Kitchen", "Activos 3": "Active 3", "Entregados": "Served", "Pendiente": "Pending", "Mesa 3 · hace 1 min": "Table 3 · 1 min ago", "Empezar": "Start", "En preparación": "Preparing", "Para llevar · hace 6 min": "Takeaway · 6 min ago", "8 envases": "8 containers", "Marcar listo": "Mark ready", "Listo": "Ready", "Mesa 1 · hace 11 min": "Table 1 · 11 min ago", "Entregado": "Served", "Barra": "Bar", "3 activos": "3 active", "101 · Jugo de naranja": "101 · Orange juice", "102 · Soda personal": "102 · Personal soda", "103 · Jugo y soda": "103 · Juice and soda", "Platos a la cocina, vasos a la barra.": "Plates to the kitchen, glasses to the bar.", "Los tres pedidos llegan casi a la vez y cada estación recibe solo lo suyo. Cantidades grandes dentro de un plato, para leer desde la plancha.": "The three orders arrive almost at once and each station gets only its own. Big quantities inside a plate, readable from the griddle.", "Pendiente, En preparación, Listo: un toque por estado.": "Pending, Preparing, Ready: one tap per state.", "El pedido para llevar avisa sus 8 envases.": "The takeaway order flags its 8 containers.", "El borde del plato es su margen.": "The rim of the plate is your margin.", "Cada producto se dibuja como un plato: los colores son sus insumos y el borde azul es lo que queda. Cuando la carne sube, el borde se adelgaza.": "Each product is drawn as a plate: the colors are its ingredients and the blue rim is what is left. When beef goes up, the rim gets thinner.", "Carne 440 g y naranja 500 g bajo su mínimo; los otros 11 insumos, en orden.": "Beef at 440 g and oranges at 500 g are below their minimum; the other 11 ingredients are fine.", "Panel de costos con márgenes dibujados como platos y stock bajo mínimo": "Costs panel with margins drawn as plates and stock below minimum", "Resumen": "Overview", "Pedidos": "Orders", "Inventario": "Inventory", "Compras": "Purchasing", "Kardex": "Stock ledger", "El Valle · sáb 28 nov": "El Valle · Sat, Nov 28", "Frigorífico del Valle subió la carne de": "Frigorífico del Valle raised beef from", "a": "to", ". Tres platos cambiaron de margen.": ". Three plates changed margin.", "Ver recetas": "See recipes", "Margen por plato": "Margin per plate", "costo de reposición": "replacement cost", "28,00 · costo 11,40 → 12,52": "28.00 · cost 11.40 → 12.52", "35,00 · costo 15,40 → 17,00": "35.00 · cost 15.40 → 17.00", "22,00 · costo 9,55 → 10,43": "22.00 · cost 9.55 → 10.43", "10,00 · costo 3,60": "10.00 · cost 3.60", "8,00 · costo 4,50": "8.00 · cost 4.50", "2 bajo mínimo · gramos": "2 below minimum · grams", "Carne de res": "Beef", "BAJO MÍNIMO": "BELOW MIN", "Naranja para jugo": "Oranges for juice", "Papa blanca": "White potatoes", "Arroz blanco": "White rice", "Huevo": "Eggs", "Pan molido": "Breadcrumbs", "Aceite": "Oil", "Tomate": "Tomatoes", "Locoto": "Locoto pepper", "Envases": "Containers", "Recomendación de compra de carne frente a la regla tradicional, con opciones de precio": "Beef purchase recommendation against the traditional rule, with price options", "Comprar carne de res": "Buy beef", "Propuesta": "Proposed", "Ejemplo sintético": "Synthetic example", "Regla de siempre · hasta 2× el mínimo": "Usual rule · up to 2× the minimum", "Faltarían 160 g antes del cierre de mañana.": "It would run 160 g short before tomorrow's closing.", "Gramo · pronóstico y vida útil": "Gramo · forecast and shelf life", "Alcanza hasta el lunes, dentro de los 3 días de vida útil.": "Lasts until Monday, within the 3-day shelf life.", "Quedan": "There are", "y el mínimo es 1 500 g. Mañana se esperan 12 Clásicos, 3 Especiales y 8 Trancapechos:": "left and the minimum is 1,500 g. Tomorrow we expect 12 Clásico, 3 Especial and 8 Trancapecho:", "de carne. Con 4,22 kg cubre ese día y vuelve al mínimo.": "of beef. With 4.22 kg it covers that day and gets back to the minimum.", "Gramo calculó las cifras; el texto solo las explica. Pronóstico: ejemplo sintético.": "Gramo calculated the figures; the text only explains them. Forecast: synthetic example.", "Aprobar": "Approve", "Editar": "Edit", "Rechazar": "Reject", "Precio del Silpancho Clásico": "Silpancho Clásico price", "costo 12,52 Bs": "cost 12.52 Bs", "Mantener · margen 55,3 %": "Keep · margin 55.3%", "Margen 58,3 %": "Margin 58.3%", "Margen 59,6 %": "Margin 59.6%", "Recupera el margen": "Restores the margin", "Gramo no adivina cuántos clientes perdería al subir el precio: muestra el margen de cada opción y usted decide.": "Gramo does not guess how many customers a higher price would lose: it shows the margin of each option and you decide.", "Gramo propone, usted decide.": "Gramo proposes, you decide.", "Al lado de la regla de siempre, la propuesta de Gramo con su porqué en palabras simples. Aprobar, editar o rechazar queda registrado.": "Next to the usual rule, Gramo's proposal with its reasons in plain words. Approving, editing or rejecting is logged.", "Nada se compra ni cambia de precio sin su aprobación.": "Nothing is bought and no price changes without your approval.", "El sistema detrás": "The system behind it", "El esmalte y el borde cobalto son el marco. Los colores de la comida identifican insumos y productos; el locoto marca lo que falta y el verde lo aprobado.": "The enamel and the cobalt rim are the frame. Food colors identify ingredients and products; locoto red marks what is missing and green what is approved.", "Cobalto": "Cobalt", "Borde, navegación, margen": "Rim, navigation, margin", "Carne apanada, platos": "Breaded beef, plates", "Yema": "Yolk", "Pasa ahora, pestaña activa": "Happening now, active tab", "Bajo mínimo, pérdida": "Below minimum, loss", "Papa": "Potato", "Guarniciones": "Sides", "Cebolla": "Onion", "Bebidas, sarza": "Drinks, sarza", "Verde": "Green", "Listo, aprobado": "Ready, approved", "Esmalte": "Enamel", "Fondo de trabajo": "Work surface", "Unbounded, ancha y redondeada como un letrero enlozado, para cifras y títulos. Figtree para leer.": "Unbounded, wide and rounded like an enamel sign, for figures and titles. Figtree for reading.", "Aprobada": "Approved", "Editada": "Edited", "Rechazada": "Rejected", "Propuesta B de 4 · Peltre. Datos del paquete oficial; pronóstico y recomendación son ejemplo sintético.": "Proposal B of 4 · Enamel. Official data package; the forecast and recommendation are a synthetic example.", "A · Afiche": "A · Poster", "C · Cuadrícula": "C · Grid", "D · Monocromo": "D · Monochrome", "Pantalla de laptop a tamaño legible: deslice de lado para recorrerla.": "Laptop screen at readable size: swipe sideways to explore it.", "Pantalla de tablet a tamaño legible: deslice de lado para recorrerla.": "Tablet screen at readable size: swipe sideways to explore it."};
+  const orig = new WeakMap(), origAttr = new WeakMap();
+  const numEN = t => t.replace(/(\d),(\d)/g, '$1.$2').replace(/(\d) (\d{3})(?!\d)/g, '$1,$2').replace(/ %/g, '%');
+  const recorrer = fn => {
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => {
+      const el = n.parentElement;
+      if (!el || el.closest('script,style,svg,[data-idioma],[data-tema]')) return NodeFilter.FILTER_REJECT;
+      return n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; } });
+    let n; while ((n = w.nextNode())) fn(n);
+  };
+  const TXT = { es: { sys: 'Sistema', light: 'Claro', dark: 'Oscuro', tema: 'Tema', otro: 'EN', aria: 'Switch to English', margen: 'Margen' },
+                en: { sys: 'System', light: 'Light', dark: 'Dark', tema: 'Theme', otro: 'ES', aria: 'Cambiar a español', margen: 'Margin' } };
+  let tema = 'system';
+  try { const t = localStorage.getItem('gramo-tema'); if (t === 'light' || t === 'dark') tema = t; } catch (e) {}
+  const btnTema = document.querySelector('[data-tema]'), btnIdioma = document.querySelector('[data-idioma]');
+  const pintarTema = () => {
+    const tx = TXT[idioma], nombre = { system: tx.sys, light: tx.light, dark: tx.dark }[tema];
+    btnTema.querySelector('[data-tema-txt]').textContent = nombre;
+    btnTema.querySelector('[data-tema-ico]').setAttribute('href', { system: '#i-sys', light: '#i-sun', dark: '#i-moon' }[tema]);
+    btnTema.setAttribute('aria-label', tx.tema + ': ' + nombre.toLowerCase());
+  };
+  const aplicarTema = t => {
+    tema = t;
+    if (t === 'system') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('gramo-tema', t); } catch (e) {}
+    pintarTema();
+  };
+  const aplicarIdioma = l => {
+    idioma = l; document.documentElement.lang = l;
+    recorrer(n => {
+      if (!orig.has(n)) orig.set(n, n.nodeValue);
+      const o = orig.get(n), k = o.trim();
+      n.nodeValue = l === 'es' ? o : o.replace(k, EN[k] ?? (/\d/.test(k) ? numEN(k) : k));
+    });
+    document.querySelectorAll('[aria-label]:not([data-tema]):not([data-idioma])').forEach(el => {
+      if (!origAttr.has(el)) origAttr.set(el, el.getAttribute('aria-label'));
+      const o = origAttr.get(el); el.setAttribute('aria-label', l === 'es' ? o : (EN[o] ?? o));
+    });
+    document.querySelectorAll('svg.platito title').forEach(t => { t.textContent = `${TXT[l].margen} ${l === 'es' ? t.dataset.m.replace('.', ',') + ' %' : t.dataset.m + '%'}`; });
+    btnIdioma.querySelector('[data-idioma-txt]').textContent = TXT[l].otro;
+    btnIdioma.setAttribute('aria-label', TXT[l].aria);
+    pintarTema();
+    try { localStorage.setItem('gramo-idioma', l); } catch (e) {}
+  };
+  btnTema.addEventListener('click', () => aplicarTema({ system: 'light', light: 'dark', dark: 'system' }[tema]));
+  btnIdioma.addEventListener('click', () => aplicarIdioma(idioma === 'es' ? 'en' : 'es'));
+  let inicial = 'es';
+  try { if (localStorage.getItem('gramo-idioma') === 'en') inicial = 'en'; } catch (e) {}
+  if (location.hash === '#en') inicial = 'en';
+  pintarTema(); if (inicial === 'en') aplicarIdioma('en');
 })();
 </script>
 </body>
