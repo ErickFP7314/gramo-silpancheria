@@ -6,6 +6,12 @@ import { VitePWA } from 'vite-plugin-pwa'
 // base './' para que el mismo build sirva dentro de Capacitor (APK) y en un servidor web.
 export default defineConfig({
   base: './',
+  // Vista previa de demo: un solo origen. /api va a la API (API_PROXY) y se aceptan los dominios del
+  // túnel de Cloudflare. Así la web sirve igual en la LAN y por el enlace público.
+  preview: {
+    allowedHosts: true,
+    proxy: { '/api': { target: process.env.API_PROXY ?? 'http://localhost:8001', changeOrigin: true } },
+  },
   plugins: [
     react(),
     tailwindcss(),
