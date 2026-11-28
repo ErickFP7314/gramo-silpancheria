@@ -54,7 +54,7 @@ def explicacion_plantilla(tipo: str, payload: dict, idioma: str) -> Explicacion:
         ops = []
         for p in payload["precios"]:
             ops.append(Opcion(
-                titulo=t["precio"].format(n=p["nombre"], p=p["precio"]) + f" ({p['etiqueta']})",
+                titulo=t["precio"].format(n=p["nombre"], p=p["precio"]) + f" ({p.get('etiqueta_texto', p['etiqueta'])})",
                 accion=t["accion_precio"].format(p=p["precio"]),
                 justificacion=t["just_precio"].format(m=p["margen"]),
                 riesgo=t["riesgo_precio"],
@@ -78,6 +78,15 @@ def explicacion_plantilla(tipo: str, payload: dict, idioma: str) -> Explicacion:
         n=ins["nombre"], s=payload["stock"], u=u, m=payload["minimo"],
         ci=ia["cantidad"], cr=regla["cantidad"],
     )
+    opciones = [o_ia, o_regla]
+    for p in payload.get("precios", []):
+        if p["etiqueta"] == "recupera_margen":
+            opciones.append(Opcion(
+                titulo=t["precio"].format(n=p["nombre"], p=p["precio"]),
+                accion=t["accion_precio"].format(p=p["precio"]),
+                justificacion=t["just_precio"].format(m=p["margen"]),
+                riesgo=t["riesgo_precio"],
+            ))
     return Explicacion(
-        resumen=resumen, opciones=[o_ia, o_regla], recomendada=o_ia.titulo, advertencias=adv
+        resumen=resumen, opciones=opciones, recomendada=o_ia.titulo, advertencias=adv
     )

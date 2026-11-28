@@ -82,6 +82,10 @@ class CompraSugeridaOut(BaseModel):
     opciones_precio: list[PlatoPrecioOut]
 
 
+def compra_a_dict(s: Sugerencia) -> dict:
+    return _salida(s).model_dump(mode="json")
+
+
 def _salida(s: Sugerencia) -> CompraSugeridaOut:
     return CompraSugeridaOut(
         insumo_id=s.insumo_id,

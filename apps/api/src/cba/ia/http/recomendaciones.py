@@ -66,7 +66,8 @@ class PrecioOut(BaseModel):
     precio: str
     costo: str
     margen: str
-    etiqueta: str
+    etiqueta: str  # actual | intermedio | recupera_margen
+    etiqueta_texto: str
 
 
 class AuditoriaOut(BaseModel):
@@ -80,6 +81,10 @@ class RecomendacionOut(BaseModel):
     id: int
     tipo: str
     estado: str
+    insumo_id: str
+    nombre: str
+    compra: dict | None
+    resultado: dict | None
     insumo: InsumoOut
     stock: str
     minimo: str
@@ -100,9 +105,10 @@ class RecomendacionOut(BaseModel):
     auditoria: list[AuditoriaOut]
 
 
-@router.post("/ia/recomendar", response_model=list[RecomendacionOut], status_code=201)
+@router.post("/ia/recomendar", response_model=RecomendacionOut, status_code=201)
 def post_recomendar(body: RecomendarIn, session: SesionDep, cadena: CadenaDep):
-    return svc.recomendar(session, body.motivo, body.insumo_id, body.idioma, cadena)
+    """Crea la(s) recomendación(es) y devuelve la del insumo pedido (INS-01 por defecto)."""
+    return svc.recomendar(session, body.motivo, body.insumo_id, body.idioma, cadena)[0]
 
 
 @router.get("/recomendaciones", response_model=list[RecomendacionOut])

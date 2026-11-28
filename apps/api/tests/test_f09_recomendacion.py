@@ -231,18 +231,25 @@ def test_escenario_propuesta_para_ins01_tras_el_alza(cliente, cadena_fake):
     _alza(cliente)
     r = cliente.post("/ia/recomendar", json={"motivo": "cambio_precio"})
     assert r.status_code == 201
-    recs = r.json()
-    ins01 = [x for x in recs if x["insumo"]["id"] == "INS-01"]
-    assert {x["tipo"] for x in ins01} == {"compra", "precio"}
-    compra = next(x for x in ins01 if x["tipo"] == "compra")
+    compra = r.json()
+    assert compra["insumo_id"] == "INS-01" and compra["tipo"] == "compra"
+    assert compra["motivo"] == "cambio_precio" and compra["nombre"]
+    # compra = el mismo objeto que devuelve GET /ia/compra-sugerida
+    directo = cliente.get("/ia/compra-sugerida", params={"insumo": "INS-01"}).json()
+    assert set(compra["compra"]) == set(directo)
+    assert compra["compra"]["ia"]["cantidad"] == compra["ia"]["cantidad"]
+    assert compra["resultado"] is None
+    # INS-11 también quedó propuesta
+    todas = cliente.get("/recomendaciones", params={"estado": "propuesta"}).json()
+    assert {x["insumo_id"] for x in todas} == {"INS-01", "INS-11"}
     assert compra["estado"] == "propuesta"
     assert compra["origen_datos"] == "sintetico"
     assert compra["regla"]["cantidad"] and compra["ia"]["cantidad"]
     assert D(compra["ia"]["cantidad"]) != D(compra["regla"]["cantidad"])
     assert compra["explicacion"] and compra["explicacion_fuente"] == "llm"
     assert compra["auditoria"][0]["accion"] == "crear"
-    precio = next(x for x in ins01 if x["tipo"] == "precio")
-    assert {p["producto_id"] for p in precio["precios"]} >= {"PROD-01"}
+    assert {p["producto_id"] for p in compra["precios"]} >= {"PROD-01"}
+    assert {p["etiqueta"] for p in compra["precios"]} <= {"actual", "intermedio", "recupera_margen"}
     # visible para el admin: aparece en el listado filtrado y también bajo /api
     lst = cliente.get("/api/recomendaciones", params={"estado": "propuesta"}).json()
     assert any(x["insumo"]["id"] == "INS-01" for x in lst)
@@ -253,14 +260,14 @@ def test_sin_llm_usa_plantilla_y_en_ingles(cliente):
     _usar([PlantillaLlm()])
     r = cliente.post("/ia/recomendar", json={"motivo": "manual", "insumo_id": "INS-11",
                                              "idioma": "en"})
-    rec = r.json()[0]
+    rec = r.json()
     assert rec["explicacion_fuente"] == "plantilla" and rec["idioma"] == "en"
     assert "Traditional rule" in rec["explicacion"]
 
 
 def test_llm_con_numero_inventado_queda_plantilla_con_aviso(cliente):
     _usar([FakeLlm(_json(resumen="Comprar 123456 g ya."))])
-    rec = cliente.post("/ia/recomendar", json={"motivo": "alerta", "insumo_id": "INS-01"}).json()[0]
+    rec = cliente.post("/ia/recomendar", json={"motivo": "alerta", "insumo_id": "INS-01"}).json()
     assert rec["explicacion_fuente"] == "plantilla"
     assert rec["aviso"] and "123456" not in rec["explicacion"]
 
@@ -275,7 +282,7 @@ def test_insumo_inexistente_404_y_estado_invalido(cliente, cadena_fake):
 
 def _crear(cliente, cadena):
     _usar(cadena)
-    return cliente.post("/ia/recomendar", json={"motivo": "manual", "insumo_id": "INS-01"}).json()[0]
+    return cliente.post("/ia/recomendar", json={"motivo": "manual", "insumo_id": "INS-01"}).json()
 
 
 def test_aprobar_audita_y_no_toca_inventario_ni_precios(cliente, cadena_fake, rec_db):
@@ -289,6 +296,7 @@ def test_aprobar_audita_y_no_toca_inventario_ni_precios(cliente, cadena_fake, re
     assert r.status_code == 200
     out = r.json()
     assert out["estado"] == "aprobada" and out["decidida_por"] == "admin@valle"
+    assert out["resultado"] == {"cantidad": rec["ia"]["cantidad"], "costo": rec["ia"]["costo"]}
     assert [a["accion"] for a in out["auditoria"]] == ["crear", "aprobar"]
     rec_db.expire_all()
     despues = (
@@ -309,6 +317,7 @@ def test_editar_exige_cambios_y_los_guarda(cliente, cadena_fake):
     r = cliente.post(url, json={"accion": "editar", "cambios": {"cantidad": "4000"}})
     out = r.json()
     assert out["estado"] == "editada" and out["cambios"] == {"cantidad": "4000"}
+    assert out["resultado"]["cantidad"] == "4000.0" and D(out["resultado"]["costo"]) > 0
     assert out["auditoria"][-1]["cambios"] == {"cantidad": "4000"}
     assert out["decidida_por"] == "admin"
 

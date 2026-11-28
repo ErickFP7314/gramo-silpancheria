@@ -24,6 +24,7 @@ from cba.ia.domain.llm import (
     parsear_explicacion,
 )
 from cba.ia.domain.plantilla import explicacion_plantilla
+from cba.ia.http.router import compra_a_dict
 from cba.ia.infra.models import Recomendacion, RecomendacionAuditoria
 from cba.shared.dinero import q1, q2
 from cba.shared.errores import ErrorDeDominio
@@ -33,6 +34,8 @@ logger = logging.getLogger(__name__)
 PROMPT_VERSION = "recomendacion_v1"
 INSUMOS_ESCENARIO = ("INS-01", "INS-11")
 ESTADOS = ("propuesta", "aprobada", "editada", "rechazada")
+# Código de etiqueta que consume la UI; el texto legible va en etiqueta_texto.
+_CODIGO = {"mantener": "actual", "intermedio": "intermedio", "recuperar_margen": "recupera_margen"}
 _ETIQUETAS = {
     "es": {"mantener": "Mantener precio", "intermedio": "Subida intermedia",
            "recuperar_margen": "Recuperar margen"},
@@ -76,7 +79,8 @@ def construir_payload(s: Sugerencia, tipo: str, motivo: str, idioma: str) -> dic
                 "producto_id": pid,
                 "nombre": s.nombres_productos.get(pid, pid),
                 "opcion": o.clave,
-                "etiqueta": _ETIQUETAS[idioma].get(o.clave, o.clave),
+                "etiqueta": _CODIGO.get(o.clave, o.clave),
+                "etiqueta_texto": _ETIQUETAS[idioma].get(o.clave, o.clave),
                 "precio": str(q2(o.precio)),
                 "costo": str(q2(o.costo)),
                 "margen": str(q1(o.margen_pct)),
@@ -147,6 +151,18 @@ def _auditar(session: Session, rec: Recomendacion, accion: str, quien: str,
     ))
 
 
+def _resultado(rec: Recomendacion) -> dict | None:
+    """Lo decidido: la IA tal cual (aprobada) o la cantidad editada. Otro estado: None."""
+    p = rec.payload
+    if rec.estado == "aprobada":
+        return {"cantidad": p["ia"]["cantidad"], "costo": p["ia"]["costo"]}
+    if rec.estado == "editada" and rec.tipo == "compra" and rec.cambios:
+        cantidad = Decimal(rec.cambios["cantidad"])
+        unitario = Decimal(p["costo_insumo"]["actual"])
+        return {"cantidad": str(q1(cantidad)), "costo": str(q2(cantidad * unitario))}
+    return None
+
+
 def vista(session: Session, rec: Recomendacion) -> dict:
     """Forma que consume la web: números del payload + explicación + auditoría."""
     p = rec.payload
@@ -160,6 +176,10 @@ def vista(session: Session, rec: Recomendacion) -> dict:
         "id": rec.id,
         "tipo": rec.tipo,
         "estado": rec.estado,
+        "insumo_id": p["insumo"]["id"],
+        "nombre": p["insumo"]["nombre"],
+        "compra": p.get("compra"),
+        "resultado": _resultado(rec),
         "insumo": p["insumo"],
         "stock": p["stock"],
         "minimo": p["minimo"],
@@ -167,7 +187,7 @@ def vista(session: Session, rec: Recomendacion) -> dict:
         "ia": p["ia"],
         "precios": [
             {k: x[k] for k in ("producto_id", "nombre", "opcion", "precio", "costo", "margen",
-                               "etiqueta")}
+                               "etiqueta", "etiqueta_texto")}
             for x in p["precios"]
         ],
         "motivo": p.get("motivo"),
@@ -195,6 +215,8 @@ def _crear_una(
 ) -> Recomendacion:
     payload = construir_payload(s, tipo, motivo, idioma)
     expl, fuente, avisos = explicar(cadena, tipo, motivo, payload, idioma)
+    # La salida completa de compra-sugerida se guarda aparte: no entra a la guardia.
+    payload = {**payload, "compra": compra_a_dict(s)}
     rec = Recomendacion(
         tipo=tipo, insumo_id=s.insumo_id, producto_id=None, payload=payload,
         explicacion=expl.a_texto(idioma),
@@ -212,7 +234,10 @@ def recomendar(
     session: Session, motivo: str, insumo_id: str | None, idioma: str,
     cadena: list[LlmClient],
 ) -> list[dict]:
-    """Crea recomendaciones en 'propuesta' (compra y, si hubo alza de costo, precio)."""
+    """Crea recomendaciones de compra en 'propuesta' (con opciones de precio si hubo alza).
+
+    Sin insumo_id crea INS-01 e INS-11; la primera de la lista es la de INS-01.
+    """
     if idioma not in IDIOMAS:
         raise ErrorDeDominio("idioma_invalido", "El idioma debe ser 'es' o 'en'.")
     ids = (insumo_id,) if insumo_id else INSUMOS_ESCENARIO
@@ -220,8 +245,6 @@ def recomendar(
     for iid in ids:
         s = compra_sugerida(session, iid)
         creadas.append(_crear_una(session, s, "compra", motivo, idioma, cadena))
-        if s.opciones_precio:
-            creadas.append(_crear_una(session, s, "precio", motivo, idioma, cadena))
     session.flush()
     return [vista(session, r) for r in creadas]
 

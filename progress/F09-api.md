@@ -19,13 +19,13 @@ Puerto `LlmClient` (`cba/ia/domain/llm.py`) con adaptadores en `cba/ia/infra/llm
 `cba/ia/domain/guardia.py`. Extrae cada número de todos los textos del LLM y exige que exista (tolerancia 0,01) entre los números del payload (todas sus hojas, incluyendo fechas e ids). Entiende `1 500,50` y `1,500.50`; una cifra ambigua como `1,500` pasa si alguna de sus lecturas (1500 o 1,5) coincide. Si falla: texto descartado, `explicacion_fuente='plantilla'` y `aviso` visible.
 
 ## Humano en el circuito
-- `POST /ia/recomendar` crea recomendaciones en `propuesta` (compra para INS-01 e INS-11, o el insumo dado; más una de tipo precio si hubo cambio de costo). Usa `compra_sugerida` de F08 con el stock y los precios actuales.
+- `POST /ia/recomendar` crea recomendaciones de compra en `propuesta` (INS-01 e INS-11, o el insumo dado; las opciones de precio van dentro del mismo registro) y devuelve UNA: la del insumo pedido (INS-01 por defecto). Usa `compra_sugerida` de F08 con el stock y los precios actuales.
 - `POST /recomendaciones/{id}/decision` con `aprobar|editar|rechazar`, `cambios` (obligatorio y validado al editar: `cantidad` en compra, `precio` en precio) y `quien` (por defecto `admin`). Solo se decide una vez (409 si ya está decidida). Cada paso queda en `recomendacion_auditoria` (`crear` por el sistema y la decisión).
 - Aprobar NO escribe inventario ni precios: solo registra la decisión. Ejecutar sería una acción determinista aparte. Hay una prueba que verifica que los conteos de `movimiento_inventario` y `precio_insumo` no cambian.
 
 ## Endpoints (también bajo `/api`)
-`POST /ia/recomendar {motivo, insumo_id?, idioma?}` → 201 lista · `GET /recomendaciones?estado=` · `GET /recomendaciones/{id}` · `POST /recomendaciones/{id}/decision`.
-Forma: `{id, tipo, estado, insumo{id,nombre,unidad}, stock, minimo, regla{cantidad,costo,explicacion_corta}, ia{cantidad,costo,pronostico[{fecha,cantidad}],vida_util_dias,...}, precios[{producto_id,nombre,opcion,precio,costo,margen,etiqueta}], explicacion, explicacion_estructurada, explicacion_fuente, aviso, idioma, origen_datos:"sintetico", decidida_*, cambios, auditoria[{accion,quien,cuando,cambios}]}`. Montos como string decimal.
+`POST /ia/recomendar {motivo, insumo_id?, idioma?}` → 201 un objeto · `GET /recomendaciones?estado=` · `GET /recomendaciones/{id}` · `POST /recomendaciones/{id}/decision`.
+Forma: `{id, tipo, estado, insumo{id,nombre,unidad}, stock, minimo, regla{cantidad,costo,explicacion_corta}, ia{cantidad,costo,pronostico[{fecha,cantidad}],vida_util_dias,...}, precios[{producto_id,nombre,opcion,precio,costo,margen,etiqueta}], explicacion, explicacion_estructurada, explicacion_fuente, aviso, idioma, origen_datos:"sintetico", decidida_*, cambios, auditoria[{accion,quien,cuando,cambios}]}`. Montos como string decimal. Superset para la UI admin: `insumo_id`, `nombre`, `compra` (mismo objeto que `GET /ia/compra-sugerida`), `resultado{cantidad,costo}` (aprobada: la IA; editada: cantidad editada por costo unitario; si no, null). `precios[].etiqueta` es `actual|intermedio|recupera_margen` y `etiqueta_texto` el texto legible.
 
 ## Pendiente
 - Una recomendación nueva no reemplaza a una abierta anterior del mismo insumo (hay duplicados si se llama dos veces).
