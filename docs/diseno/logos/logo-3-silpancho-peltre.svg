@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="lightBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e8edf6"/>
+    </linearGradient>
+    <radialGradient id="softHalo" cx="50%" cy="54%" r="44%">
+      <stop offset="0%" stop-color="#dfe8f7" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#dfe8f7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="apanadoGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#de9f38"/>
+      <stop offset="65%" stop-color="#c98a2b"/>
+      <stop offset="100%" stop-color="#ab6e16"/>
+    </linearGradient>
+    <linearGradient id="plateGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e3ebf8"/>
+    </linearGradient>
+    <radialGradient id="yemaGrad3" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ffcf48"/>
+      <stop offset="68%" stop-color="#f2a516"/>
+      <stop offset="100%" stop-color="#d98906"/>
+    </radialGradient>
+    <filter id="softDrop" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#13233f" flood-opacity="0.16"/>
+    </filter>
+    <filter id="eggDrop" x="-20%" y="-20%" width="140%" height="145%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#6b4205" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <!-- App icon squircle in Enamel White with Market Cobalt rim -->
+  <rect x="32" y="32" width="960" height="960" rx="224" fill="url(#lightBg)"/>
+  <rect x="44" y="44" width="936" height="936" rx="212" fill="none" stroke="#1c4fa3" stroke-width="24"/>
+
+  <!-- Soft cobalt wash halo behind the dish -->
+  <circle cx="512" cy="542" r="386" fill="url(#softHalo)"/>
+
+  <!-- Warm rising steam wisps above the silpancho -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M 412 284 C 396 250, 428 224, 412 192" stroke="#86abf0" stroke-width="18"/>
+    <path d="M 512 262 C 492 222, 532 190, 512 152" stroke="#1c4fa3" stroke-width="22"/>
+    <path d="M 612 284 C 596 250, 628 224, 612 192" stroke="#86abf0" stroke-width="18"/>
+  </g>
+
+  <!-- Ground shadow under enamel plate -->
+  <ellipse cx="512" cy="822" rx="232" ry="24" fill="#13233f" opacity="0.12"/>
+
+  <!-- Group: Layered Silpancho on Enamel Plate -->
+  <g filter="url(#softDrop)">
+    <!-- Plate foot ring -->
+    <rect x="358" y="766" width="308" height="32" rx="16" fill="#123a7c"/>
+
+    <!-- Plate bowl body -->
+    <path
+      d="M 206 650 C 228 742, 308 780, 512 780 C 716 780, 796 742, 818 650 Z"
+      fill="url(#plateGrad)"
+      stroke="#1c4fa3"
+      stroke-width="22"
+      stroke-linejoin="round"
+    />
+    <!-- Subtle inner highlight on bowl -->
+    <path
+      d="M 280 692 C 330 730, 414 746, 512 746 C 610 746, 694 730, 744 692"
+      fill="none"
+      stroke="#ffffff"
+      stroke-width="10"
+      stroke-linecap="round"
+      opacity="0.88"
+    />
+
+    <!-- Layer 1: Rice mound & golden sliced potatoes resting neatly in the dish -->
+    <path
+      d="M 234 612 C 254 554, 344 532, 512 532 C 680 532, 770 554, 790 612 Z"
+      fill="#fbfaf3"
+      stroke="#d6deeb"
+      stroke-width="8"
+    />
+    <!-- Golden potato slices -->
+    <ellipse cx="316" cy="588" rx="68" ry="26" fill="#e3c27a"/>
+    <ellipse cx="450" cy="594" rx="74" ry="26" fill="#edd08e"/>
+    <ellipse cx="586" cy="592" rx="72" ry="26" fill="#e3c27a"/>
+    <ellipse cx="712" cy="588" rx="66" ry="26" fill="#edd08e"/>
+
+    <!-- Plate upper cobalt enamel rim -->
+    <rect
+      x="156"
+      y="602"
+      width="712"
+      height="56"
+      rx="28"
+      fill="#ffffff"
+      stroke="#1c4fa3"
+      stroke-width="22"
+    />
+
+    <!-- Layer 2: Signature Cochabamba oversized breaded beef (apanado) -->
+    <path
+      d="M 218 486 C 308 468, 716 468, 806 486 C 844 494, 860 518, 854 544 C 848 566, 822 576, 782 576 L 242 576 C 202 576, 176 566, 170 544 C 164 518, 180 494, 218 486 Z"
+      fill="url(#apanadoGrad)"
+    />
+    <!-- Warm top crust sheen & subtle breadcrumb specks -->
+    <path
+      d="M 244 498 C 352 486, 672 486, 780 498"
+      fill="none"
+      stroke="#f2c46d"
+      stroke-opacity="0.58"
+      stroke-width="10"
+      stroke-linecap="round"
+    />
+    <circle cx="242" cy="534" r="7" fill="#f2c46d" opacity="0.65"/>
+    <circle cx="304" cy="550" r="6" fill="#91570c" opacity="0.4"/>
+    <circle cx="712" cy="546" r="7" fill="#91570c" opacity="0.4"/>
+    <circle cx="778" cy="532" r="6" fill="#f2c46d" opacity="0.65"/>
+
+    <!-- Layer 3: Asymmetric fresh Sarza (diced tomato, purple onion slice, fresh green locoto/herb) -->
+    <!-- Left sarza cluster: tomato wedge + purple onion arc + green leaf -->
+    <rect x="262" y="426" width="54" height="54" rx="14" transform="rotate(-14 289 453)" fill="#e2553a"/>
+    <path d="M 218 480 A 42 42 0 0 1 280 444" fill="none" stroke="#7d2e68" stroke-width="16" stroke-linecap="round"/>
+    <path d="M 314 456 C 324 416, 366 408, 382 436 C 362 456, 336 462, 314 456 Z" fill="#237a39"/>
+
+    <!-- Right sarza cluster: fresh herb + diced tomato + purple onion strip -->
+    <path d="M 702 448 C 718 408, 766 416, 774 446 C 748 462, 722 460, 702 448 Z" fill="#237a39"/>
+    <rect x="656" y="428" width="50" height="50" rx="13" transform="rotate(16 681 453)" fill="#e2553a"/>
+    <path d="M 744 476 C 754 454, 778 446, 796 462" fill="none" stroke="#7d2e68" stroke-width="16" stroke-linecap="round"/>
+
+    <!-- Layer 4: Geometric fried egg crowning the dish -->
+    <g filter="url(#eggDrop)">
+      <!-- Smooth white dome cradling the yolk -->
+      <path
+        d="M 346 482 C 346 392, 412 342, 512 342 C 612 342, 678 392, 678 482 C 678 504, 650 512, 610 502 C 574 494, 552 512, 512 512 C 472 512, 450 494, 414 502 C 374 512, 346 504, 346 482 Z"
+        fill="#ffffff"
+      />
+      <!-- Centered Golden Yolk nestled smoothly inside the egg white -->
+      <circle cx="512" cy="422" r="74" fill="url(#yemaGrad3)"/>
+      <!-- Crisp enamel gloss on yolk -->
+      <path
+        d="M 480 388 A 48 48 0 0 1 528 372"
+        fill="none"
+        stroke="#ffffff"
+        stroke-opacity="0.62"
+        stroke-width="10"
+        stroke-linecap="round"
+      />
+    </g>
+  </g>
+</svg>

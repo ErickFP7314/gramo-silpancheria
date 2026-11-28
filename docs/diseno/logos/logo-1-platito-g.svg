@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="cobaltBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#245bb8"/>
+      <stop offset="100%" stop-color="#133d82"/>
+    </linearGradient>
+    <linearGradient id="enamelPlate" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#eef3fb"/>
+    </linearGradient>
+    <linearGradient id="cobaltRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2257b3"/>
+      <stop offset="100%" stop-color="#15408a"/>
+    </linearGradient>
+    <radialGradient id="yolkGrad" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ffca3a"/>
+      <stop offset="65%" stop-color="#f2a516"/>
+      <stop offset="100%" stop-color="#dc8c08"/>
+    </radialGradient>
+    <filter id="plateShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#0a1f45" flood-opacity="0.34"/>
+    </filter>
+    <filter id="yolkShadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#13233f" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <!-- App icon squircle in Market Cobalt -->
+  <rect x="32" y="32" width="960" height="960" rx="224" fill="url(#cobaltBg)"/>
+  <rect x="52" y="52" width="920" height="920" rx="206" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="4"/>
+
+  <!-- White enamel market plate -->
+  <circle cx="512" cy="512" r="374" fill="url(#enamelPlate)" filter="url(#plateShadow)"/>
+  <circle cx="512" cy="512" r="352" fill="none" stroke="#dfe8f7" stroke-width="6"/>
+
+  <!-- Inner food-cost arcs (Platito signature: carne, papa, tomate, cebolla) -->
+  <g fill="none" stroke-width="40" stroke-linecap="butt">
+    <!-- Subtle enamel track ONLY behind the food-arc span (42° -> 315°), keeping the G opening pure white -->
+    <path d="M 639.8 627.1 A 172 172 0 1 1 633.6 390.4" stroke="#e8edf6" stroke-width="40"/>
+    <!-- Carne / apanado (42° -> 154°) -->
+    <path d="M 639.8 627.1 A 172 172 0 0 1 357.4 587.4" stroke="#c98a2b"/>
+    <!-- Papa (162° -> 226°) -->
+    <path d="M 348.4 565.1 A 172 172 0 0 1 392.5 388.3" stroke="#e3c27a"/>
+    <!-- Tomate / sarza (234° -> 278°) -->
+    <path d="M 410.9 372.9 A 172 172 0 0 1 535.9 341.7" stroke="#e2553a"/>
+    <!-- Cebolla morada (286° -> 315°) -->
+    <path d="M 559.4 346.7 A 172 172 0 0 1 633.6 390.4" stroke="#7d2e68"/>
+  </g>
+
+  <!-- Bold geometric cobalt "G" acting as the enamel plate margin rim -->
+  <path
+    d="M 707.2 316.8 A 276 276 0 1 0 788 512 L 664 512"
+    fill="none"
+    stroke="url(#cobaltRim)"
+    stroke-width="84"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Center golden egg yolk (Gramo focal point) -->
+  <circle cx="512" cy="512" r="82" fill="url(#yolkGrad)" filter="url(#yolkShadow)"/>
+  <!-- Subtle enamel gloss on the yolk -->
+  <path
+    d="M 476 474 A 52 52 0 0 1 528 456"
+    fill="none"
+    stroke="#ffffff"
+    stroke-opacity="0.58"
+    stroke-width="11"
+    stroke-linecap="round"
+  />
+</svg>

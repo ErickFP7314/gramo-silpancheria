@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="nightBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#19171e"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+    <radialGradient id="hearthGlow" cx="50%" cy="54%" r="45%">
+      <stop offset="0%" stop-color="#ff5a00" stop-opacity="0.28"/>
+      <stop offset="62%" stop-color="#ff5a00" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#ff5a00" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="orangeFrame" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff851b"/>
+      <stop offset="50%" stop-color="#ff5500"/>
+      <stop offset="100%" stop-color="#d13a00"/>
+    </linearGradient>
+    <linearGradient id="darkBowl" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#27242e"/>
+      <stop offset="100%" stop-color="#131218"/>
+    </linearGradient>
+    <linearGradient id="crispyApanado" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff8c24"/>
+      <stop offset="55%" stop-color="#f0640a"/>
+      <stop offset="100%" stop-color="#bd4100"/>
+    </linearGradient>
+    <radialGradient id="yolkGlow3" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ffd954"/>
+      <stop offset="62%" stop-color="#ff9900"/>
+      <stop offset="100%" stop-color="#e35200"/>
+    </radialGradient>
+    <filter id="dishShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000000" flood-opacity="0.68"/>
+    </filter>
+    <filter id="eggShadowDark" x="-20%" y="-20%" width="140%" height="145%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#4d1800" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <!-- Obsidian Black Squircle with Intense Orange Enamel Rim -->
+  <rect x="32" y="32" width="960" height="960" rx="224" fill="url(#nightBg)"/>
+  <rect x="32" y="32" width="960" height="960" rx="224" fill="url(#hearthGlow)"/>
+  <rect x="44" y="44" width="936" height="936" rx="212" fill="none" stroke="url(#orangeFrame)" stroke-width="24"/>
+
+  <!-- Glowing Orange Steam Wisps -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M 412 284 C 396 250, 428 224, 412 192" stroke="#ff9a3d" stroke-width="18" opacity="0.82"/>
+    <path d="M 512 262 C 492 222, 532 190, 512 152" stroke="#ff5a00" stroke-width="22"/>
+    <path d="M 612 284 C 596 250, 628 224, 612 192" stroke="#ff9a3d" stroke-width="18" opacity="0.82"/>
+  </g>
+
+  <!-- Ground shadow under bowl -->
+  <ellipse cx="512" cy="824" rx="240" ry="26" fill="#000000" opacity="0.55"/>
+
+  <!-- Group: Layered Silpancho on Matte Black & Intense Orange Plate -->
+  <g filter="url(#dishShadow)">
+    <!-- Plate foot ring -->
+    <rect x="358" y="766" width="308" height="32" rx="16" fill="#c73d00"/>
+
+    <!-- Matte black bowl body with intense orange rim stroke -->
+    <path
+      d="M 206 650 C 228 742, 308 780, 512 780 C 716 780, 796 742, 818 650 Z"
+      fill="url(#darkBowl)"
+      stroke="url(#orangeFrame)"
+      stroke-width="22"
+      stroke-linejoin="round"
+    />
+    <!-- Subtle warm metallic highlight on black bowl -->
+    <path
+      d="M 284 692 C 334 730, 416 746, 512 746 C 608 746, 690 730, 740 692"
+      fill="none"
+      stroke="#ff9642"
+      stroke-width="8"
+      stroke-linecap="round"
+      opacity="0.32"
+    />
+
+    <!-- Layer 1: Warm Rice & Golden Potato Medallions -->
+    <path
+      d="M 234 612 C 254 554, 344 532, 512 532 C 680 532, 770 554, 790 612 Z"
+      fill="#f5efe6"
+    />
+    <ellipse cx="316" cy="588" rx="68" ry="26" fill="#f2bd57"/>
+    <ellipse cx="450" cy="594" rx="74" ry="26" fill="#ffd073"/>
+    <ellipse cx="586" cy="592" rx="72" ry="26" fill="#f2bd57"/>
+    <ellipse cx="712" cy="588" rx="66" ry="26" fill="#ffd073"/>
+
+    <!-- Plate upper intense-orange rim with dark-charcoal center lip -->
+    <rect
+      x="156"
+      y="602"
+      width="712"
+      height="56"
+      rx="28"
+      fill="#1b1920"
+      stroke="url(#orangeFrame)"
+      stroke-width="22"
+    />
+
+    <!-- Layer 2: Oversized Crispy Orange-Golden Apanado -->
+    <path
+      d="M 218 486 C 308 468, 716 468, 806 486 C 844 494, 860 518, 854 544 C 848 566, 822 576, 782 576 L 242 576 C 202 576, 176 566, 170 544 C 164 518, 180 494, 218 486 Z"
+      fill="url(#crispyApanado)"
+    />
+    <path
+      d="M 244 498 C 352 486, 672 486, 780 498"
+      fill="none"
+      stroke="#ffc46b"
+      stroke-opacity="0.6"
+      stroke-width="10"
+      stroke-linecap="round"
+    />
+    <circle cx="242" cy="534" r="7" fill="#ffc46b" opacity="0.65"/>
+    <circle cx="304" cy="550" r="6" fill="#822900" opacity="0.45"/>
+    <circle cx="712" cy="546" r="7" fill="#822900" opacity="0.45"/>
+    <circle cx="778" cy="532" r="6" fill="#ffc46b" opacity="0.65"/>
+
+    <!-- Layer 3: Vibrant Fresh Sarza (tomato, bright purple onion, fresh green leaf) -->
+    <!-- Left cluster -->
+    <rect x="262" y="426" width="54" height="54" rx="14" transform="rotate(-14 289 453)" fill="#ff3b24"/>
+    <path d="M 218 480 A 42 42 0 0 1 280 444" fill="none" stroke="#c2468f" stroke-width="16" stroke-linecap="round"/>
+    <path d="M 314 456 C 324 416, 366 408, 382 436 C 362 456, 336 462, 314 456 Z" fill="#2db859"/>
+
+    <!-- Right cluster -->
+    <path d="M 702 448 C 718 408, 766 416, 774 446 C 748 462, 722 460, 702 448 Z" fill="#2db859"/>
+    <rect x="656" y="428" width="50" height="50" rx="13" transform="rotate(16 681 453)" fill="#ff3b24"/>
+    <path d="M 744 476 C 754 454, 778 446, 796 462" fill="none" stroke="#c2468f" stroke-width="16" stroke-linecap="round"/>
+
+    <!-- Layer 4: Crisp Warm-White Fried Egg & Luminous Golden-Orange Yolk -->
+    <g filter="url(#eggShadowDark)">
+      <path
+        d="M 346 482 C 346 392, 412 342, 512 342 C 612 342, 678 392, 678 482 C 678 504, 650 512, 610 502 C 574 494, 552 512, 512 512 C 472 512, 450 494, 414 502 C 374 512, 346 504, 346 482 Z"
+        fill="#fffaf4"
+      />
+      <circle cx="512" cy="422" r="74" fill="url(#yolkGlow3)"/>
+      <path
+        d="M 480 388 A 48 48 0 0 1 528 372"
+        fill="none"
+        stroke="#ffffff"
+        stroke-opacity="0.65"
+        stroke-width="10"
+        stroke-linecap="round"
+      />
+    </g>
+  </g>
+</svg>

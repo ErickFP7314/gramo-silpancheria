@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="navyBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#192d52"/>
+      <stop offset="100%" stop-color="#0c1629"/>
+    </linearGradient>
+    <linearGradient id="cobaltBezel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2c66cc"/>
+      <stop offset="100%" stop-color="#174494"/>
+    </linearGradient>
+    <linearGradient id="dialFace" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#eaf0fa"/>
+    </linearGradient>
+    <radialGradient id="pivotYolk" cx="36%" cy="34%" r="65%">
+      <stop offset="0%" stop-color="#ffcb3d"/>
+      <stop offset="68%" stop-color="#f2a516"/>
+      <stop offset="100%" stop-color="#d98906"/>
+    </radialGradient>
+    <filter id="dialShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#050b16" flood-opacity="0.55"/>
+    </filter>
+    <filter id="needleShadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#13233f" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+
+  <!-- App icon squircle in Dark Navy Enamel ("peltre azul marino") -->
+  <rect x="32" y="32" width="960" height="960" rx="224" fill="url(#navyBg)"/>
+  <rect x="54" y="54" width="916" height="916" rx="204" fill="none" stroke="#2a4578" stroke-width="5"/>
+
+  <!-- Outer Cobalt Enamel Bezel -->
+  <circle cx="512" cy="512" r="372" fill="url(#cobaltBezel)" filter="url(#dialShadow)"/>
+  <!-- White Enamel Scale Face -->
+  <circle cx="512" cy="512" r="326" fill="url(#dialFace)"/>
+  <circle cx="512" cy="512" r="312" fill="none" stroke="#d6deeb" stroke-width="3"/>
+
+  <!-- Precision Gram Graduations (from -135° to +135° around 12 o'clock) -->
+  <g stroke-linecap="round">
+    <!-- Major ticks every 45° -->
+    <line x1="512" y1="220" x2="512" y2="266" stroke="#13233f" stroke-width="14" transform="rotate(-135 512 512)"/>
+    <!-- Minimum stock marker at -90° in Locoto Red -->
+    <line x1="512" y1="216" x2="512" y2="270" stroke="#c62d1d" stroke-width="16" transform="rotate(-90 512 512)"/>
+    <line x1="512" y1="220" x2="512" y2="266" stroke="#13233f" stroke-width="14" transform="rotate(-45 512 512)"/>
+    <line x1="512" y1="220" x2="512" y2="266" stroke="#13233f" stroke-width="14" transform="rotate(0 512 512)"/>
+    <line x1="512" y1="220" x2="512" y2="266" stroke="#1c4fa3" stroke-width="16" transform="rotate(45 512 512)"/>
+    <line x1="512" y1="220" x2="512" y2="266" stroke="#13233f" stroke-width="14" transform="rotate(90 512 512)"/>
+    <line x1="512" y1="220" x2="512" y2="266" stroke="#13233f" stroke-width="14" transform="rotate(135 512 512)"/>
+
+    <!-- Minor ticks every 15° -->
+    <line x1="512" y1="224" x2="512" y2="252" stroke="#7c8dab" stroke-width="7" transform="rotate(-120 512 512)"/>
+    <line x1="512" y1="224" x2="512" y2="252" stroke="#7c8dab" stroke-width="7" transform="rotate(-105 512 512)"/>
+    <line x1="512" y1="224" x2="512" y2="252" stroke="#7c8dab" stroke-width="7" transform="rotate(-75 512 512)"/>
+    <line x1="512" y1="224" x2="512" y2="252" stroke="#7c8dab" stroke-width="7" transform="rotate(-60 512 512)"/>
+    <line x1="512" y1="224" x2="512" y2="252" stroke="#7c8dab" stroke-width="7" transform="rotate(-30 512 512)"/>
+    <line x1="512" y1="224" x2="512" y2="252" stroke="#7c8dab" stroke-width="7" transform="rotate(-15 512 512)"/>
+    <line x1="512" y1="224" x2="512" y2="252" stroke="#7c8dab" stroke-width="7" transform="rotate(15 512 512)"/>
+    <line x1="512" y1="224" x2="512" y2="252" stroke="#7c8dab" stroke-width="7" transform="rotate(30 512 512)"/>
+    <line x1="512" y1="224" x2="512" y2="252" stroke="#7c8dab" stroke-width="7" transform="rotate(60 512 512)"/>
+    <line x1="512" y1="224" x2="512" y2="252" stroke="#7c8dab" stroke-width="7" transform="rotate(75 512 512)"/>
+    <line x1="512" y1="224" x2="512" y2="252" stroke="#7c8dab" stroke-width="7" transform="rotate(105 512 512)"/>
+    <line x1="512" y1="224" x2="512" y2="252" stroke="#7c8dab" stroke-width="7" transform="rotate(120 512 512)"/>
+  </g>
+
+  <!-- Gauge Progress Track & Active Cobalt Arc (r=196) -->
+  <!-- Full 270° track from 135° (373.4, 650.6) to 45° (650.6, 650.6) -->
+  <path
+    d="M 373.4 650.6 A 196 196 0 1 1 650.6 650.6"
+    fill="none"
+    stroke="#dfe8f7"
+    stroke-width="26"
+    stroke-linecap="round"
+  />
+  <!-- Low-threshold locoto segment (135° -> 173°) -->
+  <path
+    d="M 373.4 650.6 A 196 196 0 0 1 317.5 535.9"
+    fill="none"
+    stroke="#c62d1d"
+    stroke-width="26"
+    stroke-linecap="round"
+  />
+  <!-- Active cobalt arc (187° -> 315°, cleanly separated from red threshold) -->
+  <path
+    d="M 317.5 488.1 A 196 196 0 0 1 650.6 373.4"
+    fill="none"
+    stroke="#1c4fa3"
+    stroke-width="26"
+    stroke-linecap="round"
+  />
+
+  <!-- Bottom Culinary Dish Emblem (layered ingredients on a mini cobalt plate) -->
+  <g>
+    <!-- Mini dish layers (sarza, apanado, papa) -->
+    <rect x="466" y="670" width="92" height="18" rx="9" fill="#e2553a"/>
+    <rect x="434" y="694" width="156" height="22" rx="11" fill="#c98a2b"/>
+    <rect x="452" y="722" width="120" height="18" rx="9" fill="#e3c27a"/>
+    <!-- Mini enamel saucer base -->
+    <path
+      d="M 416 748 L 608 748 C 594 776, 560 788, 512 788 C 464 788, 430 776, 416 748 Z"
+      fill="#1c4fa3"
+    />
+  </g>
+
+  <!-- Precision Scale Needle pointing to +45° (stops cleanly inside the tick ring) -->
+  <g transform="rotate(45 512 512)" filter="url(#needleShadow)">
+    <path
+      d="M 512 278 L 538 522 L 512 568 L 486 522 Z"
+      fill="#13233f"
+    />
+    <path
+      d="M 512 278 L 524 522 L 512 568 Z"
+      fill="#2857b0"
+      opacity="0.5"
+    />
+  </g>
+
+  <!-- Central Pivot (White Enamel Halo + Cobalt Collar + Golden Yolk Core) -->
+  <circle cx="512" cy="512" r="88" fill="#ffffff" filter="url(#needleShadow)"/>
+  <circle cx="512" cy="512" r="74" fill="#1c4fa3"/>
+  <circle cx="512" cy="512" r="46" fill="url(#pivotYolk)"/>
+  <path
+    d="M 492 490 A 30 30 0 0 1 522 480"
+    fill="none"
+    stroke="#ffffff"
+    stroke-opacity="0.6"
+    stroke-width="7"
+    stroke-linecap="round"
+  />
+</svg>

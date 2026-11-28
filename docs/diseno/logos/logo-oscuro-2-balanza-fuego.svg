@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="obsidianBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#17161c"/>
+      <stop offset="100%" stop-color="#070709"/>
+    </linearGradient>
+    <linearGradient id="orangeBezel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff851b"/>
+      <stop offset="52%" stop-color="#ff5500"/>
+      <stop offset="100%" stop-color="#c93600"/>
+    </linearGradient>
+    <radialGradient id="blackDial" cx="50%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#222029"/>
+      <stop offset="70%" stop-color="#141318"/>
+      <stop offset="100%" stop-color="#0d0c10"/>
+    </radialGradient>
+    <linearGradient id="orangeArc" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff5500"/>
+      <stop offset="100%" stop-color="#ff9914"/>
+    </linearGradient>
+    <radialGradient id="pivotAmber" cx="36%" cy="34%" r="66%">
+      <stop offset="0%" stop-color="#ffd54a"/>
+      <stop offset="60%" stop-color="#ff8c00"/>
+      <stop offset="100%" stop-color="#e04600"/>
+    </radialGradient>
+    <filter id="bezelShadow" x="-18%" y="-18%" width="136%" height="136%">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#000000" flood-opacity="0.78"/>
+    </filter>
+    <filter id="hotGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#ff5a00" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <!-- Obsidian Black Squircle -->
+  <rect x="32" y="32" width="960" height="960" rx="224" fill="url(#obsidianBg)"/>
+  <rect x="52" y="52" width="920" height="920" rx="206" fill="none" stroke="#2d2a34" stroke-width="5"/>
+
+  <!-- Intense Orange Outer Bezel Ring -->
+  <circle cx="512" cy="512" r="372" fill="url(#orangeBezel)" filter="url(#bezelShadow)"/>
+  <!-- Matte Black Precision Instrument Face -->
+  <circle cx="512" cy="512" r="326" fill="url(#blackDial)"/>
+  <circle cx="512" cy="512" r="314" fill="none" stroke="#302d38" stroke-width="3"/>
+
+  <!-- Precision Gram Graduations (-135° to +135° around 12 o'clock) -->
+  <g stroke-linecap="round">
+    <!-- Major ticks every 45° -->
+    <line x1="512" y1="220" x2="512" y2="266" stroke="#fff3e6" stroke-width="14" transform="rotate(-135 512 512)"/>
+    <!-- Minimum threshold marker at -90° in vivid ember red -->
+    <line x1="512" y1="216" x2="512" y2="270" stroke="#ff2e1f" stroke-width="16" transform="rotate(-90 512 512)"/>
+    <line x1="512" y1="220" x2="512" y2="266" stroke="#fff3e6" stroke-width="14" transform="rotate(-45 512 512)"/>
+    <line x1="512" y1="220" x2="512" y2="266" stroke="#fff3e6" stroke-width="14" transform="rotate(0 512 512)"/>
+    <!-- Target mark at +45° in intense orange -->
+    <line x1="512" y1="216" x2="512" y2="268" stroke="#ff6a00" stroke-width="16" transform="rotate(45 512 512)"/>
+    <line x1="512" y1="220" x2="512" y2="266" stroke="#fff3e6" stroke-width="14" transform="rotate(90 512 512)"/>
+    <line x1="512" y1="220" x2="512" y2="266" stroke="#fff3e6" stroke-width="14" transform="rotate(135 512 512)"/>
+
+    <!-- Minor ticks every 15° -->
+    <line x1="512" y1="224" x2="512" y2="252" stroke="#6f6a7a" stroke-width="7" transform="rotate(-120 512 512)"/>
+    <line x1="512" y1="224" x2="512" y2="252" stroke="#6f6a7a" stroke-width="7" transform="rotate(-105 512 512)"/>
+    <line x1="512" y1="224" x2="512" y2="252" stroke="#6f6a7a" stroke-width="7" transform="rotate(-75 512 512)"/>
+    <line x1="512" y1="224" x2="512" y2="252" stroke="#6f6a7a" stroke-width="7" transform="rotate(-60 512 512)"/>
+    <line x1="512" y1="224" x2="512" y2="252" stroke="#6f6a7a" stroke-width="7" transform="rotate(-30 512 512)"/>
+    <line x1="512" y1="224" x2="512" y2="252" stroke="#6f6a7a" stroke-width="7" transform="rotate(-15 512 512)"/>
+    <line x1="512" y1="224" x2="512" y2="252" stroke="#6f6a7a" stroke-width="7" transform="rotate(15 512 512)"/>
+    <line x1="512" y1="224" x2="512" y2="252" stroke="#6f6a7a" stroke-width="7" transform="rotate(30 512 512)"/>
+    <line x1="512" y1="224" x2="512" y2="252" stroke="#6f6a7a" stroke-width="7" transform="rotate(60 512 512)"/>
+    <line x1="512" y1="224" x2="512" y2="252" stroke="#6f6a7a" stroke-width="7" transform="rotate(75 512 512)"/>
+    <line x1="512" y1="224" x2="512" y2="252" stroke="#6f6a7a" stroke-width="7" transform="rotate(105 512 512)"/>
+    <line x1="512" y1="224" x2="512" y2="252" stroke="#6f6a7a" stroke-width="7" transform="rotate(120 512 512)"/>
+  </g>
+
+  <!-- Gauge Progress Track & Glowing Intense Orange Arc (r=196) -->
+  <path
+    d="M 373.4 650.6 A 196 196 0 1 1 650.6 650.6"
+    fill="none"
+    stroke="#282630"
+    stroke-width="26"
+    stroke-linecap="round"
+  />
+  <!-- Low-threshold segment (135° -> 173°) -->
+  <path
+    d="M 373.4 650.6 A 196 196 0 0 1 317.5 535.9"
+    fill="none"
+    stroke="#e62b1e"
+    stroke-width="26"
+    stroke-linecap="round"
+  />
+  <!-- Active intense-orange progress arc (187° -> 315°) -->
+  <path
+    d="M 317.5 488.1 A 196 196 0 0 1 650.6 373.4"
+    fill="none"
+    stroke="url(#orangeArc)"
+    stroke-width="26"
+    stroke-linecap="round"
+    filter="url(#hotGlow)"
+  />
+
+  <!-- Bottom Culinary Dish Emblem in orange & warm tones -->
+  <g>
+    <rect x="466" y="670" width="92" height="18" rx="9" fill="#ff3b24"/>
+    <rect x="434" y="694" width="156" height="22" rx="11" fill="#ff841a"/>
+    <rect x="452" y="722" width="120" height="18" rx="9" fill="#f5cc6c"/>
+    <path
+      d="M 416 748 L 608 748 C 594 776, 560 788, 512 788 C 464 788, 430 776, 416 748 Z"
+      fill="#ff5a00"
+    />
+  </g>
+
+  <!-- High-Contrast Precision Needle in Warm White pointing to +45° -->
+  <g transform="rotate(45 512 512)">
+    <path
+      d="M 512 278 L 538 522 L 512 568 L 486 522 Z"
+      fill="#fff8f0"
+    />
+    <path
+      d="M 512 278 L 526 522 L 512 568 Z"
+      fill="#ffd9ba"
+      opacity="0.65"
+    />
+  </g>
+
+  <!-- Central Pivot (Dark Halo + Intense Orange Ring + Luminous Yolk Core) -->
+  <circle cx="512" cy="512" r="90" fill="#141318" stroke="#302d38" stroke-width="4"/>
+  <circle cx="512" cy="512" r="74" fill="url(#orangeBezel)" filter="url(#hotGlow)"/>
+  <circle cx="512" cy="512" r="46" fill="url(#pivotAmber)"/>
+  <path
+    d="M 492 490 A 30 30 0 0 1 522 480"
+    fill="none"
+    stroke="#ffffff"
+    stroke-opacity="0.65"
+    stroke-width="7"
+    stroke-linecap="round"
+  />
+</svg>
