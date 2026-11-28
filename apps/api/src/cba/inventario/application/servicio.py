@@ -35,7 +35,10 @@ def _aplicar_movimiento(
 ) -> MovimientoInventario:
     """Inserta el movimiento y actualiza el saldo en la misma transacción del llamador."""
     saldo = session.scalar(
-        select(InventarioSaldo).where(InventarioSaldo.insumo_id == insumo_id).with_for_update()
+        select(InventarioSaldo)
+        .where(InventarioSaldo.insumo_id == insumo_id)
+        .with_for_update()
+        .execution_options(populate_existing=True)  # valor fresco tras esperar el candado
     )
     if saldo is None:
         saldo = InventarioSaldo(insumo_id=insumo_id, cantidad=Decimal("0"))
