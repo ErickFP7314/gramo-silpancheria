@@ -1,0 +1,319 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,top=2.1cm,bottom=2.1cm,left=2.0cm,right=2.0cm,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{Lato}
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\usepackage[spanish,es-tabla,es-noquoting]{babel}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,tabularx,xltabular,array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{amssymb}
+\usepackage{needspace}
+
+\definecolor{ink}{HTML}{1F2937}
+\definecolor{accent}{HTML}{B45309}
+\definecolor{deep}{HTML}{1E3A5F}
+\definecolor{soft}{HTML}{F3F4F6}
+\definecolor{musc}{HTML}{166534}
+\definecolor{shc}{HTML}{1D4ED8}
+\definecolor{coc}{HTML}{6B7280}
+
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.22}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=1.3em}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\titleformat{\section}{\Large\bfseries\color{deep}}{\thesection.}{0.5em}{}[\vspace{-9pt}{\color{accent}\rule{\linewidth}{1.2pt}}]
+\titleformat{\subsection}{\large\bfseries\color{deep}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}Plan · Silpanchería El Valle · Gramo (nombre de trabajo)}
+\fancyhead[R]{\small\color{gray}Actualizado: 28 de noviembre de 2026}
+\fancyfoot[C]{\small\color{gray}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\newtcolorbox{nota}[1][]{colback=soft,colframe=accent,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newcommand{\must}{\textcolor{musc}{\textbf{Must}}}
+\newcommand{\should}{\textcolor{shc}{\textbf{Should}}}
+\newcommand{\could}{\textcolor{coc}{\textbf{Could}}}
+\newcommand{\ns}[1]{\needspace{#1\baselineskip}}
+
+\begin{document}
+
+\begin{titlepage}
+\vspace*{2.0cm}
+{\color{accent}\rule{3cm}{3pt}}\par\vspace{0.6cm}
+{\fontsize{30}{36}\selectfont\bfseries\color{deep} Plan definitivo}\par\vspace{0.4cm}
+{\LARGE Gramo \normalsize(nombre de trabajo)}\par\vspace{0.3cm}
+{\Large Gestión inteligente para la Silpanchería El Valle}\par\vspace{1.2cm}
+{\large Qué construimos, qué dejamos fuera, cómo está pensada la arquitectura, qué dice la ley y la contabilidad boliviana, cómo usamos la IA, el IoT y el servidor de 8~GB, cuánto cuesta, qué nos diferencia y qué tenemos que decidir como equipo antes de escribir la primera línea.}\par
+\vfill
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\textbf{Equipo} & 2 personas, ambas con agentes de IA (A: dominio, datos, IA numérica, despliegue · B: pantallas, tiempo real, LLM, demo)\\
+\textbf{Tiempo real} & Vie 20:15 → sáb \textasciitilde 12:00 (congelamiento), unas 9 horas útiles\\
+\textbf{Pitch} & 3 min de demo en vivo + 2 min de preguntas, sáb 12:30--14:30\\
+\textbf{Repositorio} & Carpeta \texttt{Proyecto CBA/}: empezar por \texttt{AGENTS.md} y \texttt{docs/plan/11-decisiones-del-equipo.md}\\
+\end{tabularx}
+\end{titlepage}
+
+\begin{nota}[colframe=deep]
+\textbf{Actualización del 28 de noviembre (decisiones del equipo).} Diseño elegido: propuesta A «Afiche», con tema oscuro y toda la interfaz en español e inglés. Backend Python + FastAPI. La demo corre en la laptop de 8~GB dentro del CBA, sin depender de internet; el servidor de casa publica la URL con un túnel de Cloudflare con nombre (el túnel rápido no soporta SSE; hay plan B por consulta). LLM en línea: GLM-4.7-Flash en Cloudflare Workers AI (gratis); sin internet: Ollama + Qwen3.5 4B; último recurso: plantilla. Bono: inglés + sin internet. IoT descartado del MVP (no está en la rúbrica). Sin facturas simuladas; pre-cuenta «SIN VALOR FISCAL» solo si sobra tiempo. Detalle, pitch por persona y 34 preguntas del jurado: \texttt{docs/plan/13-informe-decisiones-pitch-y-jurado.md} (y su PDF). Donde este plan diga otra cosa, manda la actualización.
+\end{nota}
+
+\section{Qué construimos y por qué}
+\begin{nota}
+\textbf{Un sistema que lleva cada pedido de la mesa a la cocina, descuenta del inventario cada gramo que usa, recalcula al instante cuánto cuesta y cuánto deja cada plato, y le sugiere al dueño qué comprar y qué precio cobrar, comparado con lo que haría la regla de siempre. La IA propone; el dueño decide.}
+\end{nota}
+
+\textbf{El problema, en Cochabamba.} El reto describe restaurantes que controlan pedidos, inventario y costos a mano. Los datos públicos lo agravan: según el Programa Mundial de Alimentos, la carne de res en el mercado de Cochabamba pasó de 28,9 a 57,2~Bs/kg entre enero de 2024 y octubre de 2026 (casi el doble), y la inflación de 2025 cerró en 20,4\,\%. Con insumos que cambian de precio casi cada mes, recalcular costos en una hoja es inviable: el dueño pierde margen sin saberlo, se queda sin carne en hora pico y no ve sus mermas.
+
+\textbf{Requisito clave del jurado.} Descontar inventario y recalcular costos son reglas \emph{deterministas}. Por eso la IA no toca esos números: los usa para recomendar.
+
+\textbf{Para quién.} Mesero/caja (registra), cocina y barra (preparan), administrador/dueño (decide). Primer segmento: silpancherías y restaurantes de comida tradicional con 1 a 3 locales.
+
+\section{El día de la demo: qué verá el jurado}
+\subsection*{Guion de 3 minutos (escenario oficial, igual para todos los equipos)}
+\begin{xltabular}{\linewidth}{@{}L{1.7cm}L{6.4cm}Y@{}}
+\toprule
+\textbf{Tiempo} & \textbf{Qué se ve} & \textbf{Qué se dice}\\\midrule
+0:00--0:20 & Portada con el dato de la carne & ``La silpanchería que no recalcula pierde plata en cada plato sin saberlo.''\\
+0:20--0:45 & Admin: PROV-01 sube la carne de 48 a 56~Bs/kg & Márgenes al instante: Silpancho 59,3 → 55,3\,\%; Especial 56,0 → 51,4\,\%; Trancapecho 56,6 → 52,6\,\%\\
+0:45--1:30 & Dos celulares cargan los pedidos \#101, \#102 (para llevar) y \#103 casi a la vez & Cocina recibe solo platos y Barra solo bebidas, en tiempo real; se descuentan 8 envases\\
+1:30--1:50 & Admin: alertas y kardex & Carne en 440~g y naranja en 500~g bajo su mínimo; ninguna otra alerta\\
+1:50--2:40 & Recomendación de IA al lado de la regla tradicional & La regla repone ``hasta 2× el mínimo''; la IA compra lo que pide el pronóstico del sábado, respeta 3 días de vida útil de la carne y propone opciones de precio. El admin aprueba. Métricas del backtest en una línea\\
+2:40--3:00 & Cierre & Costo casi cero, corre en el local incluso sin internet, quién lo usa y qué sigue\\\bottomrule
+\end{xltabular}
+
+\textbf{Pantallas:} \texttt{/mesero} (celular), \texttt{/cocina} y \texttt{/barra} (tablet o laptop), \texttt{/admin} (proyector). Selector español/inglés en todas.
+
+\textbf{Números verificados del caso} (aritmética decimal exacta, redondeo comercial): costos 11,40 → 12,52; 15,40 → 17,00; 9,55 → 10,43; totales de pedidos 208, 216 y 80~Bs; stock final de los 13 insumos y exactamente 2 alertas. Todo está en una prueba automática (\texttt{evals/escenario\_oficial.json}) que corre en cada commit.
+
+\ns{8}
+\subsection*{Lo que NO estará, y qué decir si preguntan}
+\begin{xltabular}{\linewidth}{@{}L{4.2cm}Y@{}}
+\toprule
+\textbf{No estará} & \textbf{Frase para el jurado}\\\midrule
+Factura electrónica SIAT & ``Dejamos el puerto de facturación; integrarlo es certificación ante el SIN, no un problema técnico de 9 horas.''\\
+Cobro con QR o tarjeta & ``El reto pide el total a cobrar; el cobro es una integración posterior.''\\
+Datos reales de ventas & ``Usamos el paquete oficial y una historia sintética etiquetada; con datos reales se repite la misma evaluación.''\\
+Elasticidad de la demanda & ``No inventamos cuánto cae la venta si sube el precio: mostramos escenarios y decide el dueño.''\\
+IoT en producción & ``Mostramos el contrato y el simulador (o el dispositivo si llegó); las lecturas no mueven el inventario sin aprobación.''\\
+Costos indirectos (gas, luz, sueldos) & ``El MVP cubre el costo de insumos, que es lo que pide el reto; el siguiente paso es el costo total por plato.''\\\bottomrule
+\end{xltabular}
+
+\section{Features: MVP y futuro}
+\begin{xltabular}{\linewidth}{@{}L{0.9cm}L{1.3cm}L{0.6cm}Y@{}}
+\toprule
+\textbf{ID} & \textbf{Prioridad} & \textbf{Resp.} & \textbf{Feature y comportamiento verificable}\\\midrule
+F00 & \must & A & Esqueleto: API, web, base de datos, \texttt{make check} con reglas de arquitectura\\
+F01 & \must & B & Importación de los 7 archivos oficiales con informe de inconsistencias\\
+F02 & \must & A & Costeo y márgenes con precio vigente, antes y después de cada cambio\\
+F03 & \must & B & Toma de pedidos (mesa o para llevar) con total y sin duplicados al reintentar\\
+F04 & \must & A & Descuento de inventario transaccional, kardex, envases y alertas sin duplicados\\
+F05 & \must & B & Comandas por área en tiempo real con estados Pendiente → En preparación → Listo\\
+F06 & \must & B & Panel del administrador: ventas, alertas, márgenes, precios, kardex, recomendaciones\\
+F07 & \must & A & Historia sintética etiquetada (12 semanas) y regla tradicional sin IA\\
+F08 & \must & A & Pronóstico de demanda y compra recomendada (seguridad, entrega, vida útil, tendencia)\\
+F09 & \must & B & Recomendación explicada por LLM, al lado de la regla tradicional, con aprobación humana\\
+F10 & \must & A & Evaluación IA vs tradicional con métricas (\texttt{make eval})\\
+F11 & \must & B & Modo demo: reiniciar y ensayar el escenario oficial\\
+F12 & \must & A & Despliegue en el servidor, URL para el jurado y video de respaldo\\
+F13 & \should & B & Interfaz en inglés (bono)\\
+F14 & \should & A & Margen real después de IVA 13\,\% e IT 3\,\%, con o sin factura de compra\\
+F15 & --- & A & IoT: \textbf{descartado del MVP (28/11)}\\
+F16 & \should & A & Detección de anomalías: consumo teórico vs real\\
+F17 & \could & B & Pedidos sin conexión en el celular del mesero (PWA)\\
+F18 & \could & A & Costo contable promedio ponderado y resultado por tenencia\\
+F19 & \could & A & Asientos contables automáticos para el contador\\\bottomrule
+\end{xltabular}
+
+\textbf{Futuro (se menciona, no se construye):} facturación SIAT, impresión térmica de comandas, multi-sucursal, pedidos a proveedores por WhatsApp, lotes y vencimientos, costos indirectos y punto de equilibrio, ingeniería de menú, cobro con QR, delivery.
+
+\section{Arquitectura: cada decisión, su porqué y cómo escala}
+Monolito modular con puertos y adaptadores, \emph{local-first}: todo corre en un servidor del restaurante (o el de 8~GB del equipo) con Docker Compose. Internet mejora la experiencia (LLM en la nube, acceso remoto) pero no es requisito.
+
+\begin{xltabular}{\linewidth}{@{}L{3.6cm}L{6.2cm}Y@{}}
+\toprule
+\textbf{Decisión} & \textbf{Por qué} & \textbf{Cómo escala}\\\midrule
+Python + FastAPI; React + Vite (PWA) & Dominio numérico con decimales nativos y la IA vive en Python: un solo lenguaje en el backend & Más procesos detrás del proxy; módulos separables\\
+Monolito modular & El pedido y el descuento deben ser una sola transacción; la modularidad se ve en el repo & Extraer IA o IoT a servicios cuando lo pida la carga\\
+PostgreSQL 17 & Transacciones, bloqueo de filas, JSON; estándar de la industria & Un esquema o \texttt{tenant\_id} por restaurante; réplicas\\
+Decimal y redondeo comercial & Con números de coma flotante el Trancapecho da 9,54 y el jurado espera 9,55 & Igual a cualquier escala\\
+Kardex de solo-agregar con saldo y bloqueo ordenado & Auditable; tres pedidos simultáneos dan lo mismo que en fila & Particionar movimientos por mes\\
+Descontar al confirmar; reverso al cancelar & El stock real se necesita al instante en hora pico & Configurable por local\\
+Stock negativo con alerta & No se bloquea una venta real por un saldo teórico que puede estar mal & Bloqueo opcional por insumo\\
+Margen a costo de reposición & Lo pide el jurado y coincide con el DS 24051 (art. 9) & Costo contable promedio y PEPS con lotes\\
+Tiempo real por SSE & Simple, reconecta solo, pasa proxies & Broker de eventos con varias instancias\\
+La IA propone, la persona aprueba & Rúbrica de uso responsable; evita alucinaciones caras & Autoaprobación por umbral, auditada\\
+Pronóstico estadístico + modelo fundacional opcional & Corre en CPU en segundos, con intervalos y explicable & Modelo global entre restaurantes\\
+LLM híbrido: GLM-4.7-Flash (Workers AI) / Ollama local & Calidad en línea y funcionamiento sin internet (bono) & Router por costo y latencia\\
+IoT por MQTT que genera conteos, no movimientos & Los sensores derivan; el kardex es contable & Broker administrado, un tópico por local\\
+Demo en la laptop; Cloudflare Tunnel con nombre desde el servidor & La demo no depende del Wi-Fi; URL pública sin abrir puertos & Mismo compose en VPS o como SaaS\\
+Español e inglés desde el inicio & Bono barato, turismo gastronómico & Más idiomas = más archivos\\\bottomrule
+\end{xltabular}
+
+\ns{10}
+\textbf{Memoria del servidor de 8~GB:} sistema 1~GB, PostgreSQL hasta 1~GB, API y pronóstico 0,4--0,8~GB, proxy/web/MQTT 0,2~GB, LLM local de 4B parámetros 3--5~GB. Total \textasciitilde 6--7,5~GB: cabe si se carga un solo modelo a la vez. Los 400~GB de disco sobran.
+
+\section{Contabilidad y marco legal: lo que cambia el diseño}
+\subsection*{Tres costos que no se deben confundir}
+\textbf{De receta} (gramaje × precio) para fijar precios; \textbf{de reposición} (lo que cuesta comprar hoy) para decidir con inflación; \textbf{contable} (lo que realmente se pagó) para libros e impuestos. En el caso oficial, los 2\,060~g de carne consumidos cuestan 98,88~Bs a precio histórico y 115,36~Bs a reposición: los 16,48~Bs de diferencia son resultado por tenencia, no ganancia operativa. El Reglamento del IUE (DS 24051, art. 9) valora los bienes de cambio a costo de reposición o de mercado, el menor.
+
+\subsection*{Margen bruto vs margen que de verdad queda}
+\begin{xltabular}{\linewidth}{@{}Y L{4.2cm}L{4.2cm}@{}}
+\toprule
+\textbf{Silpancho Clásico (28~Bs, costo 12,52)} & \textbf{Compras con factura} & \textbf{Compras sin factura}\\\midrule
+Débito IVA 13\,\% e IT 3\,\% & $-$3,64 y $-$0,84 & $-$3,64 y $-$0,84\\
+Crédito fiscal (13\,\% de 12,52) & +1,63 & 0\\
+\textbf{Margen después de impuestos} & \textbf{12,63~Bs (45,1\,\%)} & \textbf{11,00~Bs (39,3\,\%)}\\
+Margen bruto del paquete oficial & 55,3\,\% & 55,3\,\%\\\bottomrule
+\end{xltabular}
+
+\subsection*{Puntos legales y administrativos}
+\begin{itemize}
+\item \textbf{Régimen:} una silpanchería con \textasciitilde 100 platos/día supera los topes del Régimen Simplificado (pensado para vivanderos pequeños): Régimen General, con IVA 13\,\% incluido en el precio, IT 3\,\% e IUE 25\,\%. En 2026 se eliminó el ITF (Ley 1717), no el IT.
+\item \textbf{Facturación:} el SIN asigna una de tres modalidades en línea (electrónica con firma digital, computarizada o portal web; RND 102100000011, modificada en 2026). Fuera del MVP; queda un puerto de facturación.
+\item \textbf{Compras en mercado sin factura:} no generan crédito fiscal y quien es agente de retención debe retener 5\,\% IUE + 3\,\% IT en bienes. El sistema marca cada compra con o sin factura.
+\item \textbf{Mermas:} la merma normal (recorte de nervios, cáscara, cambio de aceite) es costo; la anormal (rotura, vencimiento, robo) es pérdida. Las bajas y pérdidas deducibles exigen avisos al SIN (DS 24051, arts. 23 y 30): el sistema guarda fecha, cantidad, motivo y responsable.
+\item \textbf{Libros:} el Código de Comercio exige Diario, Mayor e Inventarios y Balances (art. 37). El sistema prepara datos para el contador; no lo reemplaza.
+\item \textbf{Datos personales:} Bolivia no tiene una ley general vigente según lo encontrado (hay un anteproyecto). Igual minimizamos: pedidos por mesa, sin datos de clientes.
+\item \textbf{Consumidores (Ley 453):} derecho a información veraz sobre precios. Si la IA sugiere subir un precio, primero se actualiza la carta; la IA nunca cambia precios sola.
+\item \textbf{Balanzas:} IBMETRO certifica modelos de balanzas (DS 5103 de 2024). Para control interno no se cobra con lecturas IoT; en un piloto, preferir modelos aprobados.
+\item \textbf{Funcionamiento:} licencia municipal y carnet sanitario de manipuladores; los requisitos vigentes de la Alcaldía de Cochabamba quedan por confirmar.
+\end{itemize}
+
+\section{Inteligencia artificial}
+\begin{xltabular}{\linewidth}{@{}L{4.6cm}L{2.6cm}Y@{}}
+\toprule
+\textbf{Módulo} & \textbf{¿Usa IA?} & \textbf{Por qué}\\\midrule
+Descuento, costeo, alertas & No & El reto exige reglas deterministas\\
+Pronóstico de demanda & Sí & Hay incertidumbre real; se mide contra baselines\\
+Compra sugerida & Híbrido & Fórmulas de inventario + pronóstico + vida útil y tendencia de precio\\
+Impacto de precio & Escenarios & No se conoce la elasticidad; no se inventa\\
+Explicación de opciones & LLM & Lenguaje claro para el dueño, en español o inglés\\
+Anomalías de consumo & Estadística robusta & Pocos datos: métodos interpretables\\\bottomrule
+\end{xltabular}
+
+\textbf{Modelos para el servidor de 8~GB (CPU):} promedio móvil como método tradicional; AutoETS/AutoARIMA (statsforecast) como modelo principal; Chronos-Bolt (9 a 48 millones de parámetros, sin entrenamiento) como técnica avanzada opcional si mejora el error. No entrenamos deep learning ni hacemos fine-tuning: con 4 pedidos de historia y 9 horas no se justifica. \textbf{LLM:} Claude Haiku 5.5 en línea (\textasciitilde USD 0,0005 por recomendación) y Qwen3.5 4B con Ollama en local sin internet.
+
+\textbf{Guardias:} el LLM solo recibe resultados de herramientas; responde en un esquema validado; cada número de su texto debe existir en los datos o se descarta y se muestra la versión determinista; toda recomendación queda ``propuesta'' hasta que el administrador la aprueba, edita o rechaza, con auditoría.
+
+\textbf{Evaluación medida:} backtest de 4 semanas (WAPE y MASE) contra los baselines, y simulación con la misma demanda de la regla min-max vs la política de IA (quiebres de stock, platos no servidos, merma por vencimiento, capital inmovilizado). Se declara que la historia es sintética.
+
+\section{IoT}
+\textbf{Descartado del MVP el 28/11:} no aparece en la rúbrica ni en el reglamento; queda como hoja de ruta. Balanzas (celda de carga + HX711 + ESP32) bajo los contenedores de carne, naranja y aceite; sensor de temperatura del refrigerador; opcionalmente medidores de energía. Llegan por MQTT (Mosquitto), se filtra el ruido (mediana de lecturas estables) y se convierten en \textbf{conteos físicos}: el sensor observa, el kardex registra. Así se detectan diferencias entre consumo teórico y real sin que una celda que deriva ``mueva'' inventario. Si los dispositivos no llegan o fallan, un simulador con el mismo contrato mantiene la demo.
+
+\ns{16}\section{Servicios: recomendado, alternativas y qué pasa si no pagamos}
+\begin{xltabular}{\linewidth}{@{}L{2.4cm}L{3.5cm}L{3.3cm}Y@{}}
+\toprule
+\textbf{Necesidad} & \textbf{Recomendado} & \textbf{Alternativa paga} & \textbf{Open source / si no pagamos}\\\midrule
+Servidor & Servidor propio 8~GB & VPS (USD 5--15/mes), Railway, Fly & Coolify/Dokploy; laptop + video\\
+Base de datos & PostgreSQL 17 en Docker & Neon, Supabase & SQLite para un solo local\\
+HTTPS y URL & Caddy + Cloudflare Tunnel & ngrok de pago & Nginx, Tailscale Funnel\\
+LLM & GLM-4.7-Flash en Workers AI (gratis) & Claude Haiku 5.5 (USD 5) & Ollama + Qwen3.5 4B (lento en CPU)\\
+Pronóstico & statsforecast & TimeGPT & Chronos-Bolt, TimesFM\\
+IoT & Mosquitto & HiveMQ Cloud, AWS IoT & EMQX; simulador\\
+Tiempo real & SSE & Pusher, Ably & Centrifugo; polling\\
+Autenticación & PIN por rol (argon2) & Clerk, Auth0 & Keycloak\\
+Monitoreo & logs estructurados + Uptime Kuma & Sentry & GlitchTip\\
+Respaldos & pg\_dump + restic & Backblaze B2, R2 & disco local\\
+Facturación (futuro) & Proveedor certificado & Suscripción & Sistema propio homologado\\\bottomrule
+\end{xltabular}
+
+\begin{xltabular}{\linewidth}{@{}L{4.0cm}Y L{3.1cm}@{}}
+\toprule
+\textbf{Escenario} & \textbf{Qué incluye} & \textbf{Costo}\\\midrule
+Cero & Todo en el servidor propio, LLM local, túnel gratis & USD 0\\
+\textbf{Mínimo recomendado} & Lo anterior + crédito de API para el LLM en la nube & \textbf{USD 5}\\
+Piloto, 1 restaurante & Servidor en el local o VPS pequeño + API + respaldo externo & USD 0--15/mes\\
+SaaS, 100 restaurantes & VPS 16~GB, base administrada, LLM, respaldos, monitoreo & \textasciitilde USD 150--250/mes\\\bottomrule
+\end{xltabular}
+Si no pagamos nada, el sistema funciona igual; solo la explicación del LLM es más lenta y de menor calidad (se pre-genera para que la demo no espere). El costo de IA por local es de centavos al mes: lo caro de un SaaS es la base de datos y el soporte.
+
+\section{Datos externos}
+\textbf{Ya descargado:} precios de alimentos de Bolivia del Programa Mundial de Alimentos (2008--2026, incluye Cochabamba: carne, pollo, papa, huevo, pan, arroz). Sirve para calibrar la historia sintética de precios y sostener el impacto local. La carne pasó de 28,9 a 57,2~Bs/kg (+97,6\,\%); el pollo cambió más de 5\,\% en 19 de 33 meses.
+
+\textbf{Conviene sumar si hay tiempo:} feriados de Bolivia (librería \texttt{holidays} + 14 de septiembre), IPC del INE, serie de FAOSTAT, sondeos mensuales de la Defensoría del Pueblo, clima histórico de Open-Meteo (hipótesis a probar). \textbf{No conviene:} datasets de restaurantes de otros países para afirmar algo sobre Cochabamba, ni datos personales.
+
+\textbf{Pedir a los organizadores:} más historial de ventas y mermas, detalle de los dispositivos IoT, acceso al servidor y hora exacta del congelamiento.
+
+\section{Qué nos diferencia}
+\begin{enumerate}
+\item \textbf{Exactitud demostrable:} el escenario del jurado es una prueba automática; decimales exactos; kardex auditable y concurrente.
+\item \textbf{IA medida contra el método tradicional} con los mismos casos y métricas publicadas en el repositorio.
+\item \textbf{La IA propone, el dueño decide:} guardia contra números inventados y aprobación auditada.
+\item \textbf{Contabilidad boliviana real:} costo de reposición vs contable, margen después de IVA e IT, costo de comprar sin factura.
+\item \textbf{Funciona en el local sin internet}, con LLM local de respaldo.
+\item \textbf{IoT con criterio contable:} el sensor detecta diferencias sin mover inventario por sí solo.
+\item \textbf{Bilingüe} y \textbf{anclado en datos públicos de Cochabamba}.
+\end{enumerate}
+
+\textbf{Impacto con supuestos explícitos:} con 40 clásicos, 12 especiales y 25 trancapechos al día (supuesto sintético), el alza de la carne cuesta 86~Bs/día (\textasciitilde 2\,580~Bs/mes) si nadie ajusta nada; el sistema lo muestra el mismo día. Costeo e inventario a mano: 1 a 1,5~h/día a validar con 3 dueños. Los quiebres evitados se reportan solo después de medirlos.
+
+\section{Flujo de trabajo de dos personas con agentes}
+\begin{xltabular}{\linewidth}{@{}L{3.4cm}Y@{}}
+\toprule
+\textbf{Cuándo} & \textbf{Qué}\\\midrule
+Vie 20:15--21:00 & Decidir las preguntas de la sección 12 (20 min), crear repo, F00\\
+Vie 21:00--01:00 & A: F02, F04 y escenario oficial en verde · B: F01, F03, inicio de F05 · integración 23:00\\
+Vie 01:00--07:00 & Dormir (las preguntas del jurado valen 10 puntos)\\
+Sáb 07:00--08:00 & A: F07 y F08 · B: F05 y F06\\
+Sáb 08:00--10:30 & F09, F10, F11, F13 · integración 09:30\\
+Sáb 10:30--11:30 & F12: despliegue, video de respaldo, 5 diapositivas, declaración de uso de IA, 3 ensayos\\
+Sáb \textasciitilde 12:00 & Congelamiento: no se toca nada más\\\bottomrule
+\end{xltabular}
+\textbf{Reglas del harness:} una feature por worktree; se declara terminada solo cuando su verificación automática pasa; un subagente verificador revisa antes de integrar; reglas de arquitectura ejecutables (sin coma flotante en dinero, stock solo desde inventario, la IA no ejecuta, sin secretos en el repo); commits pequeños cada 20--40 minutos sin reescribir historia (el reglamento sanciona manipular commits y exige historia continua); cada integración termina con 5 minutos de ``explícame lo que hiciste''.
+
+\clearpage
+\section{Lo que debemos decidir como equipo}
+\begin{xltabular}{\linewidth}{@{}L{0.6cm}L{6.6cm}Y@{}}
+\toprule
+\textbf{\#} & \textbf{Pregunta} & \textbf{Recomendación (por defecto)}\\\midrule
+1 & ¿Python o TypeScript en el backend? & Python + FastAPI\\
+2 & ¿La demo corre en el servidor de 8~GB o en una laptop? & Servidor + laptop idéntica de respaldo\\
+3 & ¿El servidor tiene IP pública, Docker y salida a internet? ¿Quién tiene acceso? & Averiguarlo hoy\\
+4 & ¿Qué opciones de IA del reto cubrimos? & Compras + precios, con demanda como base; anomalías si hay IoT\\
+5 & ¿LLM en la nube, local o ambos? ¿Quién pone USD 5? & Ambos\\
+6 & ¿Qué bono perseguimos? & Inglés + funcionamiento sin internet\\
+7 & ¿Se descuenta al confirmar o al marcar ``Listo''? & Al confirmar, con reverso\\
+8 & ¿Se permite stock negativo? & Sí, con alerta\\
+9 & ¿Margen a reposición, contable o ambos? & Reposición en pantalla; contable como extra\\
+10 & ¿Mostramos el margen con IVA e IT? & Sí, como pestaña con supuestos\\
+11 & ¿Generamos historia sintética? ¿Con qué volúmenes? & Sí, 12 semanas, etiquetada\\
+12 & ¿Cuál es la regla tradicional oficial? & Min-max (hasta 2× el mínimo) y precio fijo\\
+13 & ¿Qué IoT hay realmente y quién lo integra? & Preguntar; persona A; simulador por defecto\\
+14 & ¿Repo: nombre, visibilidad, quién lo crea? & Crear ya, público, primer commit con harness\\
+15 & ¿Nombre del producto? & ``Gramo''\\
+16 & ¿Quién presenta y quién maneja la demo? & B presenta, A maneja el admin\\
+17 & ¿Qué dispositivos usamos en la demo? & 2 celulares, 1 tablet/laptop, 1 laptop proyectada\\
+18 & ¿Horario de sueño? & 01:00--07:00\\
+19 & ¿Quién redacta la declaración de uso de IA? & B, cerrada antes de las 11:00\\
+20 & ¿Qué pedimos a los organizadores esta noche? & Historial, IoT, servidor, hora de congelamiento\\\bottomrule
+\end{xltabular}
+
+\ns{14}\section{Riesgos y plan B}
+\begin{xltabular}{\linewidth}{@{}L{4.2cm}Y@{}}
+\toprule
+\textbf{Riesgo} & \textbf{Mitigación y plan B}\\\midrule
+Falla el Wi-Fi en la demo & Todo corre en local; hotspot del celular; video grabado antes del congelamiento\\
+El LLM tarda o falla & Explicación pre-generada; si falla, versión determinista con aviso\\
+Un número del caso no coincide & Prueba automática en cada commit; reiniciar con \texttt{make demo-reset}; nunca editar a mano\\
+No alcanza el tiempo para la IA & Empezar F07 temprano; mínimo: estacional ingenuo vs promedio móvil + punto de reorden\\
+Servidor inaccesible & Todo en una laptop\\
+Dispositivos IoT no funcionan & Simulador con el mismo contrato\\
+Código que nadie sabe explicar & Revisión humana antes de cada commit y verificador\\
+Clave filtrada en el repo público & \texttt{.env} ignorado y detector de secretos; revocar de inmediato\\\bottomrule
+\end{xltabular}
+
+\end{document}
