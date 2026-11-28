@@ -11,7 +11,7 @@ Un CRUD de pedidos, una pantalla de cocina, un descuento de inventario y un chat
 3. **Separación clara: la IA propone, el dueño decide.** El LLM solo explica números calculados por código, con guardia contra cifras inventadas y aprobación auditada. → E (10).
 4. **Contabilidad boliviana real, no solo "margen bruto".** Distinguimos costo de reposición (DS 24051 art. 9) del costo contable, mostramos el margen después de IVA 13 % e IT 3 % y el costo de comprar sin factura. → C (20) y preguntas.
 5. **Funciona en el local, incluso sin internet.** Todo corre en un servidor de 8 GB; LLM local como respaldo. → bono (+5) y F (10).
-6. **Diseño propio y completo.** Identidad de gráfica popular boliviana (propuesta A «Afiche») con tema oscuro y bilingüe en toda la interfaz. (El IoT quedó fuera del MVP el 28/11: no está en la rúbrica.)
+6. **Diseño propio y completo.** Identidad del plato de peltre del mercado (propuesta B «Peltre»): cada producto se dibuja como un plato y el borde azul es su margen. Con tema oscuro (peltre azul marino) y bilingüe en toda la interfaz. (El IoT quedó fuera del MVP el 28/11: no está en la rúbrica.)
 7. **Bilingüe ES/EN.** Bono barato, útil para turismo gastronómico.
 8. **Anclado en Cochabamba con datos públicos.** Carne de 28,9 a 57,2 Bs/kg (2024 → 2026, WFP); inflación 2025 de 20,4 %.
 

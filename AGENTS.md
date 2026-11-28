@@ -37,6 +37,7 @@ docs/          plan/ (investigación), agents/ (guías bajo demanda), pitch/
 7. **Commits pequeños y frecuentes, sin reescribir historia** (nada de `push --force`, `rebase` de ramas compartidas ni `amend` tras push). El reglamento sanciona manipular commits y exige historia continua.
 8. **Nada de secretos ni datos personales en el repo.** Claves en `.env` (ignorado). Sin CSV fuera de `data/` y `evals/`.
 9. **Una feature se declara terminada solo con `harness/feature.py verify`**, nunca a mano.
+10. **Las pantallas siguen el diseño B «Peltre» de `DESIGN.md`, en claro y oscuro, y en ES/EN.** Ningún color fuera de los tokens; ningún texto escrito directo en un componente (todo en los archivos i18n). Lo eligió el equipo y el bono de inglés depende de esto.
 
 ## Sesión
 - **Al entrar:** lee este archivo, `PROGRESS.md`, tu `progress/<worktree>.md` y `feature.py status`. Toma UNA feature (`next` + `start`). Lee solo las guías que pide esa feature.
@@ -57,3 +58,4 @@ docs/          plan/ (investigación), agents/ (guías bajo demanda), pitch/
 | Datos, privacidad, uso responsable, secretos | `docs/agents/seguridad-y-datos.md` |
 | Escribir pruebas o cerrar una feature | `docs/agents/testing-y-dod.md` |
 | Revisar el trabajo de otro agente | `docs/agents/verificador.md` |
+| Construir o tocar pantallas (frontend, tema oscuro, inglés) | `docs/agents/frontend-y-diseno.md` y `DESIGN.md` |

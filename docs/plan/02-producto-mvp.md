@@ -1,6 +1,6 @@
 # 02 · Producto: qué entra al MVP, qué queda fuera, cómo se ve la demo
 
-> Actualización 28/11: diseño A «Afiche» con tema oscuro y ES/EN; demo en la laptop sin internet; LLM GLM-4.7-Flash (Workers AI) + Ollama local; IoT fuera del MVP. Guion nuevo por persona en `13-informe-decisiones-pitch-y-jurado.md`.
+> Actualización 28/11: diseño B «Peltre» con tema oscuro y ES/EN; demo en la laptop sin internet; LLM GLM-4.7-Flash (Workers AI) + Ollama local; IoT fuera del MVP. Guion nuevo por persona en `13-informe-decisiones-pitch-y-jurado.md`.
 
 Nombre de trabajo: **Gramo** ("tu silpanchería, al gramo y al centavo"). El nombre final es decisión del equipo.
 

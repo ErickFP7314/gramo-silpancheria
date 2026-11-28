@@ -29,7 +29,7 @@ Cada pregunta tiene una recomendación y un valor por defecto: si no hay acuerdo
 
 | # | Decisión tomada |
 |---|---|
-| Diseño | Propuesta A «Afiche» + tema oscuro + toda la interfaz en ES/EN |
+| Diseño | Propuesta B «Peltre» + tema oscuro + toda la interfaz en ES/EN (corregido: antes decía A por error) |
 | 1 | Python 3.12 + FastAPI |
 | 2 | La demo corre en la laptop de 8 GB, local, en el CBA. El servidor de casa publica la URL con un túnel de Cloudflare con nombre (el túnel rápido no soporta SSE) |
 | 3/5 | LLM en línea: GLM-4.7-Flash en Cloudflare Workers AI (gratis, 10 000 neuronas/día). Sin internet: Ollama + Qwen3.5 4B en la laptop. Último recurso: plantilla. Claude Haiku queda opcional |

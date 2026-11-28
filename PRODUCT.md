@@ -57,7 +57,11 @@ Exactitud al gramo y al centavo, demostrable: Decimal con redondeo comercial y u
 - Descontar inventario, costear y alertar es determinista. La IA solo pronostica y explica.
 - Toda recomendación tiene estado: propuesta / aprobada / editada / rechazada.
 - Sin facturación SIAT, sin cobro/QR.
-- UI en español con inglés opcional (bono).
+- Toda la UI en español e inglés (bono) y con tema claro y oscuro.
+
+## Brand Commitments
+
+- Diseño elegido por el equipo el 2026-11-28: propuesta B «Peltre» (`docs/diseno/propuestas/b-peltre.html`), con tema oscuro y toda la interfaz en español e inglés. Sistema en `DESIGN.md`.
 
 ## Evidence on Hand
 

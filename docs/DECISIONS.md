@@ -19,6 +19,6 @@ Formato: Dxx · decisión · por qué · cómo escala · revisar cuando. Detalle
 - **D15** · Local-first (actualizado 28/11): la demo corre en la laptop en el CBA; el servidor de casa publica la URL con un túnel de Cloudflare con nombre; SSE con plan B por consulta cada 2 s · no depender del Wi-Fi del CBA ni de la casa · mismo compose en VPS o SaaS · post-evento.
 - **D16** · i18n ES/EN desde F00 · bono barato · más idiomas · nunca.
 - **D17** · Montos como string decimal en la API · JS pierde precisión · igual · nunca.
-- **D18** · Diseño A «Afiche» (gráfica popular fluorescente) con tema oscuro y ES/EN en toda la interfaz · lo eligió el equipo el 28/11 · tokens claro/oscuro desde F00 · nunca mezclar con las otras propuestas.
+- **D18** · Diseño B «Peltre» (plato enlozado del mercado; el borde del plato es el margen) con tema oscuro (peltre azul marino) y ES/EN en toda la interfaz · lo eligió el equipo el 28/11 (corrigió una primera respuesta que decía A) · tokens claro/oscuro desde F00 · nunca mezclar con las otras propuestas.
 - **D19** · No mostrar imágenes de facturas simuladas; si sobra tiempo, pre-cuenta «SIN VALOR FISCAL» (F21) · el reglamento sanciona falsear el funcionamiento · facturación real con proveedor certificado · post-evento.
 - **D20** · Volumen sintético base coherente con el stock del paquete (12/3/8 platos por día hábil, ×1,6 fin de semana) y sensibilidad con 40/12/25 · el impacto se presenta como rango 25-86 Bs/día · reemplazar por ventas reales · apenas existan.

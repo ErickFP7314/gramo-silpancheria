@@ -14,7 +14,7 @@ Celulares/tablets (PWA) ──LAN/HTTPS──► Caddy ──► API FastAPI (mo
 Acceso del jurado/dueño ◄── Cloudflare Tunnel con nombre desde el servidor de casa (la demo en vivo corre en la laptop)
 ```
 
-> Actualización 28/11: ver `13-informe-decisiones-pitch-y-jurado.md` (demo en la laptop, túnel con nombre, GLM-4.7-Flash, IoT fuera, diseño A con tema oscuro e i18n).
+> Actualización 28/11: ver `13-informe-decisiones-pitch-y-jurado.md` (demo en la laptop, túnel con nombre, GLM-4.7-Flash, IoT fuera, diseño B «Peltre» con tema oscuro e i18n).
 
 ## Decisiones (resumen)
 | # | Decisión | Por qué | Alternativa | Cómo escala |

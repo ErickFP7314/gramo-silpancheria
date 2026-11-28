@@ -167,7 +167,7 @@
       "priority": "must",
       "owner": "B",
       "title": "Interfaz completa en inglés (bono)",
-      "behavior": "Selector ES/EN en todas las pantallas (mesero, cocina, barra, admin, recomendación); ningún texto escrito directo en componentes, todo en archivos i18n; números y fechas con formato del idioma; la explicación del LLM sale en el idioma elegido.",
+      "behavior": "Selector ES/EN en todas las pantallas (mesero, cocina, barra, admin, recomendación); ningún texto escrito directo en componentes, todo en archivos i18n; números y fechas con formato del idioma; la explicación del LLM sale en el idioma elegido. Referencia visual: docs/diseno/propuestas/b-peltre.html (botón EN/ES).",
       "verification": "cd apps/web && npx playwright test e2e/f13-ingles.spec.ts",
       "exclusions": "Datos del menú no se traducen automáticamente.",
       "depends_on": [
@@ -238,8 +238,8 @@
       "id": "F20",
       "priority": "must",
       "owner": "B",
-      "title": "Tema oscuro del diseño A (Afiche)",
-      "behavior": "Selector claro/oscuro/sistema en todas las pantallas, recordado por dispositivo. Todos los colores salen de tokens (índigo, papel, tintas fluo) con valores para claro y oscuro; contraste AA en ambos. Las tintas conservan su función: rosa = bajo mínimo, amarillo = pasa ahora, verde = listo.",
+      "title": "Tema oscuro del diseño B (Peltre)",
+      "behavior": "Selector claro/oscuro/sistema en todas las pantallas, recordado por dispositivo. Todos los colores salen de tokens de DESIGN.md con valores para claro (esmalte blanco azulado) y oscuro (peltre azul marino); contraste AA en ambos, con tokens de texto separados de los de relleno. Los colores conservan su función: cobalto = marco, acción principal y margen; locoto = bajo mínimo; yema = pasa ahora; verde = listo/aprobado; colores de comida = productos.",
       "verification": "cd apps/web && npx playwright test e2e/f20-tema-oscuro.spec.ts",
       "exclusions": "Sin temas personalizados por local.",
       "depends_on": [

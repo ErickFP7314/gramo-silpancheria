@@ -6,7 +6,7 @@ lang: es
 
 # 0. Resumen
 
-- **Diseño elegido:** propuesta A, «Afiche», con tema oscuro y toda la interfaz en español e inglés.
+- **Diseño elegido:** propuesta B, «Peltre» (el plato enlozado del mercado: el borde del plato es el margen), con tema oscuro y toda la interfaz en español e inglés.
 - **Stack:** backend en Python 3.12 con FastAPI; frontend en React con Vite y TypeScript; base PostgreSQL 17.
 - **Dónde corre la demo:** en la laptop de 8 GB, dentro del CBA, sin depender de internet. El servidor de casa publica una URL con un túnel de Cloudflare con nombre. Es un respaldo y la dirección que se deja para después del evento.
 - **LLM en línea:** GLM-4.7-Flash en Cloudflare Workers AI, con plan gratuito.
@@ -54,7 +54,7 @@ Dos frases del documento anterior siguen valiendo y conviene tenerlas presentes:
 | 6 | Historia sintética y regla tradicional | **Sí, 12 semanas etiquetadas. Regla min-max (hasta 2 veces el mínimo) y precio fijo hasta la revisión mensual** | Volúmenes en la sección 5 |
 | 7 | IoT | **Descartado del MVP** | No suma puntos. El Arduino Uno no tiene red: habría que comprar celda de carga y HX711 y hacer un puente serial, 2-3 h por 0 puntos |
 | 8 | Quién presenta | **Todos.** Cada uno tiene un tramo del guion y todos responden | Guion por persona en la sección 9 |
-| — | Diseño | **Propuesta A «Afiche», con tema oscuro y ES/EN** | Tokens claro y oscuro desde F00; ningún texto escrito directo en el código |
+| — | Diseño | **Propuesta B «Peltre», con tema oscuro y ES/EN** | Tokens claro y oscuro desde F00; ningún texto escrito directo en el código |
 
 ## 2.1 ¿La demo puede correr en Cloudflare?
 
@@ -96,7 +96,7 @@ Fuentes: [GLM-4.7-Flash en Workers AI](https://developers.cloudflare.com/workers
 
 | Prioridad | Qué | Quién | Por qué ese orden |
 |-----------|--------------------------------------|------|-----------------------------|
-| **P0 · sin esto no hay demo** | Repositorio público y primer commit; F00 esqueleto con tokens del diseño A (claro y oscuro) e i18n base; F01 datos oficiales; F02 costeo; F04 descuento y alertas; F03 pedidos; F05 comandas (SSE con plan B por consulta); F06 panel admin; F11 modo demo con la prueba del escenario oficial | A: dominio e infraestructura. B: pantallas | Prototipo A (25) y demo D (10). El caso del jurado tiene que dar exacto |
+| **P0 · sin esto no hay demo** | Repositorio público y primer commit; F00 esqueleto con tokens del diseño B «Peltre» (claro y oscuro) e i18n base; F01 datos oficiales; F02 costeo; F04 descuento y alertas; F03 pedidos; F05 comandas (SSE con plan B por consulta); F06 panel admin; F11 modo demo con la prueba del escenario oficial | A: dominio e infraestructura. B: pantallas | Prototipo A (25) y demo D (10). El caso del jurado tiene que dar exacto |
 | **P1 · IA, 25 pts y desempate** | F07 historia sintética y regla tradicional; F08 pronóstico y compra; F09 recomendación explicada con aprobar, editar y rechazar; F10 evaluación IA contra regla; checklist ético E | A: modelos. B: pantalla y LLM | B desempata. E (10) se cumple con lo mismo |
 | **P2 · bono y entrega** | F13 inglés completo; F20 tema oscuro; F12 laptop sin internet, túnel y video de respaldo; README; declaración de uso de IA; 5 diapositivas; ensayos | Todos | Bono +5, entregables obligatorios y pitch |
 | **P3 · solo si sobra tiempo** | Lista de la sección 8 | — | No mueve puntos tanto como lo anterior |
@@ -105,7 +105,7 @@ Fuentes: [GLM-4.7-Flash en Workers AI](https://developers.cloudflare.com/workers
 
 | Hora | Persona A | Persona B |
 |-------------|-------------------------------------------|-------------------------------------------|
-| 02:00-03:00 | Crear repo, F00, F01 y F02 con prueba de costos | F00 web: tokens A claro y oscuro, i18n, rutas |
+| 02:00-03:00 | Crear repo, F00, F01 y F02 con prueba de costos | F00 web: tokens B «Peltre» claro y oscuro, i18n, rutas |
 | 03:00-07:00 | Dormir | Dormir |
 | 07:00-08:00 | F04 y prueba completa del escenario | F03 pedidos |
 | 08:00-09:30 | F07 y F08 | F05 comandas y F06 panel |
