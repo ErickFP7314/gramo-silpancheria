@@ -1,0 +1,94 @@
+fecha,id_insumo,cantidad_perdida,unidad,motivo,origen
+2026-09-06,INS-07,266,g,Tomate sobre-maduro descartado en limpieza,sintetico
+2026-09-09,INS-07,247,g,Tomate sobre-maduro descartado en limpieza,sintetico
+2026-09-13,INS-07,125,g,Tomate sobre-maduro descartado en limpieza,sintetico
+2026-09-18,INS-07,330,g,Tomate sobre-maduro descartado en limpieza,sintetico
+2026-09-19,INS-07,226,g,Tomate sobre-maduro descartado en limpieza,sintetico
+2026-09-22,INS-07,173,g,Tomate sobre-maduro descartado en limpieza,sintetico
+2026-09-29,INS-07,153,g,Tomate sobre-maduro descartado en limpieza,sintetico
+2026-10-01,INS-07,232,g,Tomate sobre-maduro descartado en limpieza,sintetico
+2026-10-03,INS-07,158,g,Tomate sobre-maduro descartado en limpieza,sintetico
+2026-10-04,INS-07,275,g,Tomate sobre-maduro descartado en limpieza,sintetico
+2026-10-05,INS-07,283,g,Tomate sobre-maduro descartado en limpieza,sintetico
+2026-10-20,INS-07,289,g,Tomate sobre-maduro descartado en limpieza,sintetico
+2026-10-22,INS-07,299,g,Tomate sobre-maduro descartado en limpieza,sintetico
+2026-10-25,INS-07,362,g,Tomate sobre-maduro descartado en limpieza,sintetico
+2026-10-26,INS-07,258,g,Tomate sobre-maduro descartado en limpieza,sintetico
+2026-10-27,INS-07,157,g,Tomate sobre-maduro descartado en limpieza,sintetico
+2026-11-04,INS-07,154,g,Tomate sobre-maduro descartado en limpieza,sintetico
+2026-11-17,INS-07,252,g,Tomate sobre-maduro descartado en limpieza,sintetico
+2026-11-25,INS-07,194,g,Tomate sobre-maduro descartado en limpieza,sintetico
+2026-11-26,INS-07,286,g,Tomate sobre-maduro descartado en limpieza,sintetico
+2026-11-27,INS-07,352,g,Tomate sobre-maduro descartado en limpieza,sintetico
+2026-09-05,INS-08,268,g,Descarte de capas externas dañadas,sintetico
+2026-09-17,INS-08,253,g,Descarte de capas externas dañadas,sintetico
+2026-09-19,INS-08,119,g,Descarte de capas externas dañadas,sintetico
+2026-09-30,INS-08,158,g,Descarte de capas externas dañadas,sintetico
+2026-10-08,INS-08,238,g,Descarte de capas externas dañadas,sintetico
+2026-10-09,INS-08,258,g,Descarte de capas externas dañadas,sintetico
+2026-10-14,INS-08,217,g,Descarte de capas externas dañadas,sintetico
+2026-10-20,INS-08,211,g,Descarte de capas externas dañadas,sintetico
+2026-10-26,INS-08,129,g,Descarte de capas externas dañadas,sintetico
+2026-10-27,INS-08,127,g,Descarte de capas externas dañadas,sintetico
+2026-10-31,INS-08,248,g,Descarte de capas externas dañadas,sintetico
+2026-11-08,INS-08,183,g,Descarte de capas externas dañadas,sintetico
+2026-11-09,INS-08,163,g,Descarte de capas externas dañadas,sintetico
+2026-11-15,INS-08,189,g,Descarte de capas externas dañadas,sintetico
+2026-11-23,INS-08,162,g,Descarte de capas externas dañadas,sintetico
+2026-09-08,INS-10,501,ml,Recambio de aceite quemado en freidora,sintetico
+2026-09-25,INS-10,334,ml,Recambio de aceite quemado en freidora,sintetico
+2026-10-03,INS-10,346,ml,Recambio de aceite quemado en freidora,sintetico
+2026-10-07,INS-10,413,ml,Recambio de aceite quemado en freidora,sintetico
+2026-10-22,INS-10,325,ml,Recambio de aceite quemado en freidora,sintetico
+2026-10-24,INS-10,380,ml,Recambio de aceite quemado en freidora,sintetico
+2026-10-25,INS-10,378,ml,Recambio de aceite quemado en freidora,sintetico
+2026-11-11,INS-10,445,ml,Recambio de aceite quemado en freidora,sintetico
+2026-11-19,INS-10,471,ml,Recambio de aceite quemado en freidora,sintetico
+2026-11-23,INS-10,350,ml,Recambio de aceite quemado en freidora,sintetico
+2026-09-05,INS-04,1,unid,Huevos quebrados durante recepción,sintetico
+2026-09-06,INS-04,2,unid,Huevos quebrados durante recepción,sintetico
+2026-09-07,INS-04,1,unid,Huevos quebrados durante recepción,sintetico
+2026-09-19,INS-04,1,unid,Huevos quebrados durante recepción,sintetico
+2026-09-25,INS-04,1,unid,Huevos quebrados durante recepción,sintetico
+2026-10-03,INS-04,1,unid,Huevos quebrados durante recepción,sintetico
+2026-10-09,INS-04,2,unid,Huevos quebrados durante recepción,sintetico
+2026-10-12,INS-04,1,unid,Huevos quebrados durante recepción,sintetico
+2026-10-13,INS-04,2,unid,Huevos quebrados durante recepción,sintetico
+2026-10-20,INS-04,2,unid,Huevos quebrados durante recepción,sintetico
+2026-10-24,INS-04,2,unid,Huevos quebrados durante recepción,sintetico
+2026-10-25,INS-04,1,unid,Huevos quebrados durante recepción,sintetico
+2026-10-26,INS-04,1,unid,Huevos quebrados durante recepción,sintetico
+2026-11-09,INS-04,1,unid,Huevos quebrados durante recepción,sintetico
+2026-11-21,INS-04,1,unid,Huevos quebrados durante recepción,sintetico
+2026-11-22,INS-04,1,unid,Huevos quebrados durante recepción,sintetico
+2026-11-24,INS-04,2,unid,Huevos quebrados durante recepción,sintetico
+2026-09-09,INS-11,341,g,Naranjas con daño en cáscara,sintetico
+2026-09-15,INS-11,250,g,Naranjas con daño en cáscara,sintetico
+2026-09-20,INS-11,456,g,Naranjas con daño en cáscara,sintetico
+2026-09-21,INS-11,490,g,Naranjas con daño en cáscara,sintetico
+2026-09-27,INS-11,572,g,Naranjas con daño en cáscara,sintetico
+2026-10-01,INS-11,318,g,Naranjas con daño en cáscara,sintetico
+2026-10-02,INS-11,221,g,Naranjas con daño en cáscara,sintetico
+2026-10-06,INS-11,232,g,Naranjas con daño en cáscara,sintetico
+2026-10-10,INS-11,237,g,Naranjas con daño en cáscara,sintetico
+2026-10-11,INS-11,563,g,Naranjas con daño en cáscara,sintetico
+2026-10-19,INS-11,506,g,Naranjas con daño en cáscara,sintetico
+2026-10-22,INS-11,304,g,Naranjas con daño en cáscara,sintetico
+2026-10-27,INS-11,498,g,Naranjas con daño en cáscara,sintetico
+2026-11-08,INS-11,217,g,Naranjas con daño en cáscara,sintetico
+2026-11-11,INS-11,578,g,Naranjas con daño en cáscara,sintetico
+2026-11-16,INS-11,475,g,Naranjas con daño en cáscara,sintetico
+2026-11-26,INS-11,243,g,Naranjas con daño en cáscara,sintetico
+2026-09-08,INS-01,179,g,Recorte de nervios y grasa no aprovechable,sintetico
+2026-09-16,INS-01,189,g,Recorte de nervios y grasa no aprovechable,sintetico
+2026-09-24,INS-01,219,g,Recorte de nervios y grasa no aprovechable,sintetico
+2026-09-28,INS-01,232,g,Recorte de nervios y grasa no aprovechable,sintetico
+2026-10-03,INS-01,120,g,Recorte de nervios y grasa no aprovechable,sintetico
+2026-10-11,INS-01,217,g,Recorte de nervios y grasa no aprovechable,sintetico
+2026-10-25,INS-01,141,g,Recorte de nervios y grasa no aprovechable,sintetico
+2026-10-31,INS-01,144,g,Recorte de nervios y grasa no aprovechable,sintetico
+2026-11-01,INS-01,147,g,Recorte de nervios y grasa no aprovechable,sintetico
+2026-11-09,INS-01,119,g,Recorte de nervios y grasa no aprovechable,sintetico
+2026-11-14,INS-01,260,g,Recorte de nervios y grasa no aprovechable,sintetico
+2026-11-21,INS-01,148,g,Recorte de nervios y grasa no aprovechable,sintetico
+2026-11-23,INS-01,256,g,Recorte de nervios y grasa no aprovechable,sintetico
