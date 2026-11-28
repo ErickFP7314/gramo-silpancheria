@@ -30,6 +30,15 @@ test('escenario oficial de punta a punta contra la API real', async ({ browser }
   await admin.goto('/admin')
   await expect(admin.getByTestId('alerta-INS-01')).toBeVisible({ timeout: 15_000 })
   await expect(admin.getByTestId('alerta-INS-11')).toBeVisible()
+  // Compras e IA con la forma real de la API (antes la pestaña se caía: regla/ia/precios en otro nivel).
+  const errores: string[] = []
+  admin.on('pageerror', (e) => errores.push(String(e)))
+  await admin.goto('/admin?pestana=compras')
+  await admin.getByRole('button', { name: /Generar recomendación|Generate recommendation/ }).click()
+  await expect(admin.getByTestId('estado-recomendacion').first()).toBeVisible({ timeout: 45_000 })
+  expect(errores).toEqual([])
+  await admin.screenshot({ path: 'test-results/integracion-compras.png', fullPage: true })
+  await admin.goto('/admin')
   await admin.screenshot({ path: 'test-results/integracion-admin.png', fullPage: true })
   await cocina.screenshot({ path: 'test-results/integracion-cocina.png' })
 })

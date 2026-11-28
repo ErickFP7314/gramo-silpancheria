@@ -192,6 +192,88 @@ export interface Recomendacion {
   resultado?: { cantidad: Decimal; costo: Decimal } | null
 }
 
+// ---- Normalización de la compra sugerida (F09) ----
+// La API real entrega la compra en dos formas: en la recomendación, con la forma de la web en el nivel
+// superior (regla, ia, precios) y la cruda en `compra`; y en /ia/compra-sugerida, solo la cruda
+// (tradicional, stock_actual, opciones_precio). El simulador ya usa la forma de la web. Todo pasa por
+// aquí para que la pantalla reciba siempre CompraSugerida (sin esto, Compras e IA se caía con la API real).
+interface OpcionPrecioCruda {
+  producto_id?: string
+  precio: Decimal
+  margen?: Decimal
+  margen_pct?: Decimal
+  etiqueta?: string
+  opcion?: string
+}
+interface CompraCruda {
+  insumo?: string | { id: string; nombre?: string; unidad?: string }
+  insumo_id?: string
+  nombre?: string
+  unidad?: string
+  stock?: Decimal
+  stock_actual?: Decimal
+  minimo?: Decimal
+  stock_minimo?: Decimal
+  regla?: { cantidad: Decimal; costo: Decimal; explicacion_corta: string }
+  tradicional?: { cantidad: Decimal; costo_bs: Decimal; regla: string }
+  ia?: {
+    cantidad: Decimal
+    costo?: Decimal
+    costo_bs?: Decimal
+    pronostico?: Decimal | { fecha: string; cantidad: Decimal }[]
+    demanda_horizonte?: Decimal
+    vida_util_dias?: number
+  }
+  precios?: OpcionPrecioCruda[]
+  opciones_precio?: { producto_id: string; opciones: OpcionPrecioCruda[] }[]
+  origen?: string
+  origen_datos?: string
+}
+type RecomendacionCruda = Omit<Recomendacion, 'compra'> & CompraCruda & { compra?: CompraCruda }
+
+const ETIQUETA_OPCION: Record<string, string> = { mantener: 'actual', intermedio: 'intermedio', recuperar_margen: 'recupera_margen' }
+
+export function aCompra(x: CompraCruda | null | undefined): CompraSugerida | undefined {
+  if (!x?.ia) return undefined
+  const regla =
+    x.regla ?? (x.tradicional ? { cantidad: x.tradicional.cantidad, costo: x.tradicional.costo_bs, explicacion_corta: x.tradicional.regla } : undefined)
+  if (!regla) return undefined
+  const insumo = typeof x.insumo === 'object' ? x.insumo : undefined
+  const crudas = x.precios ?? x.opciones_precio?.[0]?.opciones.map((o) => ({ ...o, producto_id: x.opciones_precio?.[0]?.producto_id })) ?? []
+  // Las opciones vienen por plato; la pantalla muestra las del primer plato (el que más pesa en el insumo).
+  const primero = crudas[0]?.producto_id
+  const precios = crudas
+    .filter((o) => !primero || o.producto_id === primero)
+    .map((o) => ({
+      precio: o.precio,
+      margen: o.margen ?? o.margen_pct ?? '0',
+      etiqueta: o.etiqueta ?? ETIQUETA_OPCION[o.opcion ?? ''] ?? o.opcion ?? '',
+    }))
+  const pron = x.ia.pronostico
+  return {
+    insumo: typeof x.insumo === 'string' ? x.insumo : (insumo?.id ?? x.insumo_id ?? ''),
+    nombre: x.nombre ?? insumo?.nombre,
+    unidad: x.unidad ?? insumo?.unidad,
+    stock: x.stock ?? x.stock_actual ?? '0',
+    minimo: x.minimo ?? x.stock_minimo ?? '0',
+    regla,
+    ia: {
+      cantidad: x.ia.cantidad,
+      costo: x.ia.costo ?? x.ia.costo_bs ?? '0',
+      pronostico: (Array.isArray(pron) || pron === undefined ? x.ia.demanda_horizonte : pron) ?? '0',
+      vida_util_dias: x.ia.vida_util_dias ?? 0,
+    },
+    precios,
+    origen: x.origen ?? x.origen_datos ?? 'sintetico',
+  }
+}
+
+function aRecomendacion(r: RecomendacionCruda): Recomendacion {
+  // Primero la forma de la web del nivel superior; si no está, la cruda de `compra`.
+  const compra = aCompra(r.regla ? r : r.compra) ?? aCompra(r.compra)
+  return { ...(r as unknown as Recomendacion), compra }
+}
+
 export interface Evaluacion {
   generado_en: string
   origen: string
@@ -317,10 +399,12 @@ export const api = {
   saldos: () => pedir<Saldo[]>('GET', '/inventario/saldos'),
   kardex: (insumo: string) => pedir<Movimiento[]>('GET', `/inventario/kardex?insumo=${encodeURIComponent(insumo)}`),
   alertasAbiertas: () => pedir<Alerta[]>('GET', '/alertas?abiertas=true'),
-  compraSugerida: (insumo: string) => pedir<CompraSugerida>('GET', `/ia/compra-sugerida?insumo=${encodeURIComponent(insumo)}`),
-  recomendaciones: () => pedir<Recomendacion[]>('GET', '/recomendaciones'),
-  recomendar: (motivo: 'cambio_precio' | 'alerta' | 'manual') => pedir<Recomendacion>('POST', '/ia/recomendar', { motivo }),
+  compraSugerida: (insumo: string) =>
+    pedir<CompraCruda>('GET', `/ia/compra-sugerida?insumo=${encodeURIComponent(insumo)}`).then((c) => aCompra(c) as CompraSugerida),
+  recomendaciones: () => pedir<RecomendacionCruda[]>('GET', '/recomendaciones').then((l) => l.map(aRecomendacion)),
+  recomendar: (motivo: 'cambio_precio' | 'alerta' | 'manual') =>
+    pedir<RecomendacionCruda>('POST', '/ia/recomendar', { motivo }).then(aRecomendacion),
   decidir: (id: number, accion: AccionDecision, cambios?: { cantidad: Decimal }) =>
-    pedir<Recomendacion>('POST', `/recomendaciones/${id}/decision`, { accion, ...(cambios ? { cambios } : {}) }),
+    pedir<RecomendacionCruda>('POST', `/recomendaciones/${id}/decision`, { accion, ...(cambios ? { cambios } : {}) }).then(aRecomendacion),
   evaluacion: () => pedir<Evaluacion>('GET', '/ia/evaluacion'),
 }
