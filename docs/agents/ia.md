@@ -15,7 +15,7 @@ Detalle, alternativas y fuentes: `docs/plan/06-ia-y-ml.md`.
 6. Se guarda como `recomendacion` estado `propuesta`. El admin aprueba, edita o rechaza. Nada se ejecuta solo.
 
 ## Proveedores de LLM (puerto `LlmClient`)
-- `WorkersAiLlm` (`@cf/zai-org/glm-4.7-flash` vía REST de Cloudflare Workers AI; `CF_ACCOUNT_ID` y `CF_API_TOKEN` en `.env`): demo en línea, plan gratuito.
+- `WorkersAiLlm` (`@cf/zai-org/glm-4.7-flash` vía REST de Cloudflare Workers AI; `CF_ACCOUNT_ID` y `CF_API_TOKEN` en `.env`): demo en línea, plan gratuito. **Enviar siempre `"chat_template_kwargs": {"enable_thinking": false}`**: sin eso GLM-4.7-Flash gasta los `max_tokens` razonando y devuelve `content: null`. Medido el 28/11: 1,1 s y 1,8 neuronas por explicación corta (unas 5 600 por día en el plan gratuito). La respuesta viene en `result.choices[0].message.content` (formato OpenAI).
 - `AnthropicLlm` (`claude-haiku-5-5`): alternativa opcional si GLM responde mal en español.
 - `OllamaLlm` (`qwen3.5:4b` en la laptop de la demo): modo sin internet (bono Edge). Verificar tamaño del tag antes de bajarlo.
 - `FakeLlm`: pruebas deterministas. Las pruebas NUNCA llaman a un LLM real.

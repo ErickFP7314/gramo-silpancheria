@@ -11,6 +11,7 @@
 | Túnel rápido sin SSE | Alta si no hay dominio | Medio | Túnel con nombre | Plan B por consulta cada 2 s ya implementado |
 | Se acaba el plan gratuito de Workers AI | Baja | Bajo | Pre-generar explicaciones | Ollama local o plantilla |
 | IoT | — | — | Descartado del MVP el 28/11 | — |
+| Batería de la laptop de demo al 0 % y «Not charging» (HP i5-8265U, 7,6 GiB, Omarchy) | Alta | Muy alto | Demo siempre enchufada; llevar el cargador y una zapatilla | Segunda laptop con el mismo `docker compose` y el video de respaldo |
 | Agente genera código que nadie entiende | Media | Alto (preguntas) | Revisión humana antes de cada commit, verificador, 5 min de "explícame" en cada integración | — |
 | Historia de commits pobre | Baja | Medio | Commits cada 20-40 min; recordatorio en cada integración | — |
 | Clave de API filtrada en el repo público | Baja | Alto | `.env` ignorado + `check_arch.py` busca secretos | Revocar de inmediato |
