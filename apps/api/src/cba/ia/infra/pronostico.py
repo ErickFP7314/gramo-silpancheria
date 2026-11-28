@@ -110,6 +110,20 @@ def backtest_origen_movil(
     return cv
 
 
+def tabla_por_corte(
+    cv: pd.DataFrame, modelo: str
+) -> dict[tuple[date, str], list[Decimal]]:
+    """(fecha de corte, producto) -> pronóstico de los días siguientes, en orden."""
+    out: dict[tuple[date, str], list[Decimal]] = {}
+    for (corte, uid), g in cv.groupby(["cutoff", "unique_id"]):
+        out[(corte.date(), str(uid))] = [_dec(v) for v in g.sort_values("ds")[modelo]]
+    return out
+
+
+def solo_horizonte_1(cv: pd.DataFrame) -> pd.DataFrame:
+    return cv[cv["ds"] == cv["cutoff"] + pd.Timedelta(days=1)].reset_index(drop=True)
+
+
 def fin_historia(df: pd.DataFrame) -> date:
     return df["ds"].max().date()
 

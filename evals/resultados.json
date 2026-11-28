@@ -1,0 +1,268 @@
+{
+  "fecha": "2026-11-28",
+  "semilla": 20261128,
+  "origen_datos": "sintetico",
+  "nota": "Historia SINTÉTICA: no se afirma mejora sobre datos reales.",
+  "historia": {
+    "semanas": 12,
+    "hasta": "2026-11-27",
+    "filas_ventas": 420
+  },
+  "pronostico": {
+    "casos": 140,
+    "ventanas": 4,
+    "horizonte_dias": 7,
+    "h1": {
+      "AutoETS": {
+        "wape": "48.3",
+        "mase": "1.63"
+      },
+      "SeasonalNaive": {
+        "wape": "45.5",
+        "mase": "1.58"
+      },
+      "PromedioMovil": {
+        "wape": "41.2",
+        "mase": "1.37"
+      }
+    },
+    "h1_7": {
+      "AutoETS": {
+        "wape": "36.3",
+        "mase": "0.82",
+        "por_producto": {
+          "PROD-01": {
+            "wape": "30.1",
+            "mase": "0.57"
+          },
+          "PROD-02": {
+            "wape": "64.7",
+            "mase": "0.90"
+          },
+          "PROD-03": {
+            "wape": "43.3",
+            "mase": "0.86"
+          },
+          "PROD-04": {
+            "wape": "27.3",
+            "mase": "0.86"
+          },
+          "PROD-05": {
+            "wape": "45.2",
+            "mase": "0.90"
+          }
+        }
+      },
+      "SeasonalNaive": {
+        "wape": "41.2",
+        "mase": "0.93",
+        "por_producto": {
+          "PROD-01": {
+            "wape": "35.9",
+            "mase": "0.68"
+          },
+          "PROD-02": {
+            "wape": "77.0",
+            "mase": "1.07"
+          },
+          "PROD-03": {
+            "wape": "41.1",
+            "mase": "0.82"
+          },
+          "PROD-04": {
+            "wape": "30.3",
+            "mase": "0.95"
+          },
+          "PROD-05": {
+            "wape": "57.2",
+            "mase": "1.13"
+          }
+        }
+      },
+      "PromedioMovil": {
+        "wape": "34.5",
+        "mase": "0.78",
+        "por_producto": {
+          "PROD-01": {
+            "wape": "29.6",
+            "mase": "0.56"
+          },
+          "PROD-02": {
+            "wape": "67.2",
+            "mase": "0.93"
+          },
+          "PROD-03": {
+            "wape": "34.5",
+            "mase": "0.69"
+          },
+          "PROD-04": {
+            "wape": "26.3",
+            "mase": "0.83"
+          },
+          "PROD-05": {
+            "wape": "45.7",
+            "mase": "0.91"
+          }
+        }
+      }
+    }
+  },
+  "compras": {
+    "dias_simulados": 28,
+    "desde": "2026-10-27",
+    "hasta": "2026-11-23",
+    "insumos": [
+      "INS-01",
+      "INS-02",
+      "INS-03",
+      "INS-04",
+      "INS-05",
+      "INS-06",
+      "INS-07",
+      "INS-08",
+      "INS-09",
+      "INS-10",
+      "INS-11",
+      "INS-12"
+    ],
+    "agregado": {
+      "tradicional": {
+        "quiebres": "92.00",
+        "faltante_bs": "2127.46",
+        "merma_bs": "0.00",
+        "capital_promedio_bs": "181.66",
+        "costo_compras_bs": "8314.88",
+        "pedidos": "213.00"
+      },
+      "promedio_movil": {
+        "quiebres": "1.00",
+        "faltante_bs": "10.80",
+        "merma_bs": "749.66",
+        "capital_promedio_bs": "1012.10",
+        "costo_compras_bs": "11942.03",
+        "pedidos": "323.00"
+      },
+      "ia": {
+        "quiebres": "1.00",
+        "faltante_bs": "10.80",
+        "merma_bs": "669.47",
+        "capital_promedio_bs": "977.15",
+        "costo_compras_bs": "11795.85",
+        "pedidos": "324.00"
+      }
+    },
+    "por_insumo": {
+      "INS-01": {
+        "tradicional": {
+          "quiebres": 22,
+          "faltante": "25060.0",
+          "merma": "0.0",
+          "merma_bs": "0.00",
+          "capital_promedio_bs": "5.38",
+          "costo_compras_bs": "3779.40",
+          "faltante_bs": "1169.92"
+        },
+        "promedio_movil": {
+          "quiebres": 0,
+          "faltante": "0.0",
+          "merma": "15770.0",
+          "merma_bs": "748.20",
+          "capital_promedio_bs": "393.38",
+          "costo_compras_bs": "6057.08",
+          "faltante_bs": "0.00"
+        },
+        "ia": {
+          "quiebres": 0,
+          "faltante": "0.0",
+          "merma": "14169.0",
+          "merma_bs": "669.47",
+          "capital_promedio_bs": "375.81",
+          "costo_compras_bs": "5939.31",
+          "faltante_bs": "0.00"
+        }
+      },
+      "INS-07": {
+        "tradicional": {
+          "quiebres": 4,
+          "faltante": "2090.0",
+          "merma": "0.0",
+          "merma_bs": "0.00",
+          "capital_promedio_bs": "5.16",
+          "costo_compras_bs": "239.68",
+          "faltante_bs": "16.72"
+        },
+        "promedio_movil": {
+          "quiebres": 0,
+          "faltante": "0.0",
+          "merma": "182.5",
+          "merma_bs": "1.46",
+          "capital_promedio_bs": "27.16",
+          "costo_compras_bs": "277.74",
+          "faltante_bs": "0.00"
+        },
+        "ia": {
+          "quiebres": 0,
+          "faltante": "0.0",
+          "merma": "0.0",
+          "merma_bs": "0.00",
+          "capital_promedio_bs": "26.04",
+          "costo_compras_bs": "274.38",
+          "faltante_bs": "0.00"
+        }
+      },
+      "INS-11": {
+        "tradicional": {
+          "quiebres": 20,
+          "faltante": "75000.0",
+          "merma": "0.0",
+          "merma_bs": "0.00",
+          "capital_promedio_bs": "2.96",
+          "costo_compras_bs": "702.00",
+          "faltante_bs": "540.00"
+        },
+        "promedio_movil": {
+          "quiebres": 1,
+          "faltante": "1500.0",
+          "merma": "0.0",
+          "merma_bs": "0.00",
+          "capital_promedio_bs": "95.01",
+          "costo_compras_bs": "1321.20",
+          "faltante_bs": "10.80"
+        },
+        "ia": {
+          "quiebres": 1,
+          "faltante": "1500.0",
+          "merma": "0.0",
+          "merma_bs": "0.00",
+          "capital_promedio_bs": "92.08",
+          "costo_compras_bs": "1313.93",
+          "faltante_bs": "10.80"
+        }
+      }
+    }
+  },
+  "escenario_oficial": {
+    "INS-01": {
+      "nombre": "Carne de res (filete para apanar)",
+      "stock": "440",
+      "ia_cantidad": "10866.2",
+      "ia_costo_bs": "521.58",
+      "tradicional_cantidad": "2560.0",
+      "tradicional_costo_bs": "122.88",
+      "horizonte_dias": 3,
+      "demanda_horizonte": "9806.2",
+      "limitada_por_vida_util": false
+    },
+    "INS-11": {
+      "nombre": "Naranja fresca para jugo",
+      "stock": "500",
+      "ia_cantidad": "19304.5",
+      "ia_costo_bs": "138.99",
+      "tradicional_cantidad": "3500.0",
+      "tradicional_costo_bs": "25.20",
+      "horizonte_dias": 3,
+      "demanda_horizonte": "17804.5",
+      "limitada_por_vida_util": false
+    }
+  }
+}
