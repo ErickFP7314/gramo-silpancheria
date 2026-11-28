@@ -1,0 +1,27 @@
+# Secretos y datos privados
+.env
+.env.*
+!.env.example
+data/private/*
+!data/private/.gitkeep
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+# Node
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+# Modelos y artefactos pesados
+*.gguf
+*.safetensors
+models/
+# Sistema
+.DS_Store
+# Impeccable: caché local
+.impeccable/hook.cache.json
+.impeccable/live/

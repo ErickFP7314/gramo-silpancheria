@@ -1,0 +1,50 @@
+# Servicios de soporte. La API y la web corren con `make dev` en desarrollo
+# y con el perfil "app" en el servidor de demo (los Dockerfile se crean en F00/F12).
+name: silpancheria
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: cba
+      POSTGRES_PASSWORD: cba_local
+      POSTGRES_DB: cba
+    ports:
+      - "127.0.0.1:${CBA_DB_PORT:-5432}:5432"
+    volumes:
+      - cba-pgdata:/var/lib/postgresql/data
+    command: ["postgres", "-c", "shared_buffers=256MB", "-c", "max_connections=50"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cba -d cba"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: 1g
+
+  mqtt:
+    image: eclipse-mosquitto:2
+    ports:
+      - "127.0.0.1:${CBA_MQTT_PORT:-1883}:1883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    mem_limit: 128m
+
+  # LLM local para modo sin internet (bono offline/Edge). Activar con:
+  #   docker compose -f infra/docker-compose.yml --profile ia-local up -d
+  #   docker compose -f infra/docker-compose.yml exec ollama ollama pull qwen3.5:4b
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ia-local"]
+    ports:
+      - "127.0.0.1:11434:11434"
+    environment:
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_KEEP_ALIVE: "30m"
+    volumes:
+      - cba-ollama:/root/.ollama
+    mem_limit: 5g
+
+volumes:
+  cba-pgdata:
+  cba-ollama:

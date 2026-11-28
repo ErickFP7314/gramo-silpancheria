@@ -1,0 +1,277 @@
+{
+  "_lee_esto": "Lista de features del MVP. Solo el líder técnico edita este archivo. El estado NO va aquí: lo maneja harness/feature.py en harness/state/. Una feature está terminada solo cuando su 'verification' sale con código 0.",
+  "owners": {
+    "A": "Dominio, base de datos, inventario/costeo, IA numérica (pronóstico, compras, evaluación), despliegue",
+    "B": "Frontend de los 3 perfiles, tiempo real, importación de datos, recomendación explicada por LLM, inglés, modo demo, tema oscuro"
+  },
+  "features": [
+    {
+      "id": "F00",
+      "priority": "must",
+      "owner": "A",
+      "title": "Esqueleto y entorno",
+      "behavior": "Monorepo con apps/api (FastAPI) y apps/web (React+Vite). 'make up' levanta Postgres; 'make dev' levanta API y web; GET /health responde 200 con estado de la base; 'make check' corre lint, tipos, pruebas y harness/check_arch.py.",
+      "verification": "make check && curl -fsS http://localhost:8000/health",
+      "exclusions": "Sin lógica de negocio. Sin autenticación.",
+      "depends_on": []
+    },
+    {
+      "id": "F01",
+      "priority": "must",
+      "owner": "B",
+      "title": "Importación y validación de datos oficiales",
+      "behavior": "'make seed' carga data/oficial/*.csv (menú, recetas, insumos, proveedores, historial de precios, saldo inicial, pedidos históricos, mermas). El saldo inicial es la apertura; la historia no se descuenta. Genera un informe de validación (unidades, recetas sin insumo, inconsistencias del paquete). Es idempotente.",
+      "verification": "cd apps/api && uv run pytest tests/test_f01_importacion.py -q",
+      "exclusions": "Sin UI de importación. Sin Excel (solo CSV).",
+      "depends_on": [
+        "F00"
+      ]
+    },
+    {
+      "id": "F02",
+      "priority": "must",
+      "owner": "A",
+      "title": "Motor de costeo y márgenes",
+      "behavior": "Costo de receta = suma(cantidad x precio vigente) en Decimal, redondeo HALF_UP a 2 decimales solo al presentar. Registrar un precio nuevo de proveedor lo vuelve vigente y recalcula costos y márgenes de todos los productos afectados, guardando el antes y el después. Con carne a 0.0560 Bs/g: PROD-01 12.52 (55.3%), PROD-02 17.00 (51.4%), PROD-03 10.43 (52.6%).",
+      "verification": "cd apps/api && uv run pytest tests/test_f02_costeo.py -q",
+      "exclusions": "Sin costos indirectos (gas, luz, sueldos). Sin impuestos (eso es F14).",
+      "depends_on": [
+        "F01"
+      ]
+    },
+    {
+      "id": "F03",
+      "priority": "must",
+      "owner": "B",
+      "title": "Toma de pedidos (Mesero/Caja)",
+      "behavior": "En el celular el mesero elige modalidad (mesa N o para llevar), agrega productos del menú oficial, ve el total a cobrar y confirma. El POST /pedidos acepta Idempotency-Key: reenviar el mismo pedido no lo duplica.",
+      "verification": "cd apps/web && npx playwright test e2e/f03-pedidos.spec.ts --project=mobile",
+      "exclusions": "Sin cobro real, sin factura SIAT, sin división de cuentas, sin modificadores.",
+      "depends_on": [
+        "F01"
+      ]
+    },
+    {
+      "id": "F04",
+      "priority": "must",
+      "owner": "A",
+      "title": "Descuento automático de inventario y alertas",
+      "behavior": "Al confirmar un pedido, en una sola transacción: explota recetas, suma 1 envase INS-13 por plato para llevar, bloquea saldos en orden de id, inserta movimientos de kardex (append-only) y actualiza saldos. Si un saldo cruza su mínimo, crea UNA alerta abierta por insumo (sin duplicados). Cancelar un pedido crea movimientos de reverso. El escenario oficial con los 3 pedidos en paralelo deja carne en 440 g y naranja en 500 g, con 2 alertas exactas.",
+      "verification": "cd apps/api && uv run pytest tests/test_f04_inventario.py tests/test_escenario_oficial.py -q",
+      "exclusions": "No bloquea ventas por stock negativo (lo permite y alerta). Sin lotes ni vencimientos.",
+      "depends_on": [
+        "F02"
+      ]
+    },
+    {
+      "id": "F05",
+      "priority": "must",
+      "owner": "B",
+      "title": "Comandas en Cocina y Barra en tiempo real",
+      "behavior": "Cada pedido genera comandas separadas por área (platos a Cocina, bebidas a Barra). Las pantalla /cocina y /barra reciben comandas por SSE sin recargar y cambian el estado Pendiente -> En preparación -> Listo. El mesero ve el estado de su pedido. Si el SSE se corta (por ejemplo, detrás de un túnel rápido de Cloudflare, que no soporta SSE), el cliente pasa solo a consultar cada 2 s sin perder comandas.",
+      "verification": "cd apps/web && npx playwright test e2e/f05-comandas.spec.ts",
+      "exclusions": "Sin impresora térmica. Sin tiempos objetivo por plato.",
+      "depends_on": [
+        "F03",
+        "F04"
+      ]
+    },
+    {
+      "id": "F06",
+      "priority": "must",
+      "owner": "B",
+      "title": "Panel del Administrador",
+      "behavior": "/admin muestra ventas del día, alertas de stock abiertas, tabla de márgenes con antes/después del último cambio de precio, historial de precios por insumo, kardex por insumo y la bandeja de recomendaciones.",
+      "verification": "cd apps/web && npx playwright test e2e/f06-admin.spec.ts",
+      "exclusions": "Sin reportes exportables. Sin gráficos complejos (máximo 2).",
+      "depends_on": [
+        "F02",
+        "F04"
+      ]
+    },
+    {
+      "id": "F07",
+      "priority": "must",
+      "owner": "A",
+      "title": "Historia sintética etiquetada y regla tradicional",
+      "behavior": "'make sintetico' genera 12 semanas de ventas, mermas y precios con semilla fija, marcadas origen='sintetico' y con supuestos documentados en data/sintetico/SUPUESTOS.md. La regla tradicional (sin IA) implementa: reponer hasta 2x el mínimo cuando el stock cae bajo el mínimo y mantener el precio hasta la revisión mensual.",
+      "verification": "cd apps/api && uv run pytest tests/test_f07_sintetico_y_regla.py -q",
+      "exclusions": "No se presenta lo sintético como real en ninguna pantalla.",
+      "depends_on": [
+        "F01"
+      ]
+    },
+    {
+      "id": "F08",
+      "priority": "must",
+      "owner": "A",
+      "title": "Pronóstico de demanda y compra recomendada",
+      "behavior": "Pronostica platos y bebidas para la siguiente jornada y el fin de semana (statsforecast, estacionalidad semanal, intervalos). Convierte el pronóstico en necesidades por insumo con las recetas y calcula cuánto y cuándo comprar con stock de seguridad, tiempo de entrega, vida útil (carne <= 3 días) y tendencia de precio. Todo número sale de código determinista.",
+      "verification": "cd apps/api && uv run pytest tests/test_f08_pronostico_compras.py -q",
+      "exclusions": "Sin optimización multi-proveedor. Sin elasticidad precio-demanda estimada (se presentan escenarios).",
+      "depends_on": [
+        "F07"
+      ]
+    },
+    {
+      "id": "F09",
+      "priority": "must",
+      "owner": "B",
+      "title": "Recomendación explicada con aprobación humana",
+      "behavior": "Tras un cambio de precio o una alerta, el sistema arma una recomendación (compra y precio) con los números de F08/F02 y un LLM (en línea: GLM-4.7-Flash en Cloudflare Workers AI; sin internet: Qwen3.5 4B en Ollama; último recurso: plantilla) redacta la explicación y ordena las opciones en JSON validado. Se muestra junto a la regla tradicional. El administrador aprueba, edita o rechaza; queda auditado. Si el LLM falla o contradice un número, se muestra la versión determinista con aviso.",
+      "verification": "cd apps/api && uv run pytest tests/test_f09_recomendacion.py -q",
+      "exclusions": "La IA nunca ejecuta compras ni cambia precios por sí sola.",
+      "depends_on": [
+        "F08"
+      ]
+    },
+    {
+      "id": "F10",
+      "priority": "must",
+      "owner": "A",
+      "title": "Evaluación IA vs método tradicional",
+      "behavior": "'make eval' corre un backtest sobre las mismas semanas y el escenario oficial: compara regla tradicional vs IA en quiebres de stock, merma por vencimiento, capital inmovilizado y costo; y el pronóstico vs promedio móvil (WAPE, MASE). Escribe evals/resultados.md con fecha, semilla y datos usados.",
+      "verification": "make eval && test -s evals/resultados.md",
+      "exclusions": "No se afirma mejora en datos reales: se declara que la historia es sintética.",
+      "depends_on": [
+        "F08"
+      ]
+    },
+    {
+      "id": "F11",
+      "priority": "must",
+      "owner": "B",
+      "title": "Modo demo del escenario oficial",
+      "behavior": "Botón y comando 'make demo-reset' dejan la base en el estado inicial oficial. 'make demo-run' ejecuta el escenario (precio + 3 pedidos simultáneos) contra la API para ensayar; en vivo se hace desde la UI.",
+      "verification": "make demo-reset && make demo-run && cd apps/api && uv run pytest tests/test_escenario_oficial.py -q",
+      "exclusions": "No reemplaza la demo en vivo por la UI.",
+      "depends_on": [
+        "F05",
+        "F06"
+      ]
+    },
+    {
+      "id": "F12",
+      "priority": "must",
+      "owner": "A",
+      "title": "Despliegue local-first, túnel y respaldo de demo",
+      "behavior": "La demo corre en la laptop de 8 GB dentro del CBA con docker compose (Postgres, API, web compilada y Ollama) y los celulares por hotspot/LAN, sin depender de internet. El servidor de casa publica la URL con un túnel de Cloudflare con nombre (SSE soportado); sin dominio, túnel rápido + plan B por consulta. Apagar el Wi-Fi no rompe la demo (bono offline). Existe video de respaldo y capturas en docs/pitch/. README explica instalación y ejecución en menos de 5 comandos.",
+      "verification": "curl -fsS $DEMO_URL/health && test -s docs/pitch/video-respaldo.md",
+      "exclusions": "Sin alta disponibilidad.",
+      "depends_on": [
+        "F11"
+      ]
+    },
+    {
+      "id": "F13",
+      "priority": "must",
+      "owner": "B",
+      "title": "Interfaz completa en inglés (bono)",
+      "behavior": "Selector ES/EN en todas las pantallas (mesero, cocina, barra, admin, recomendación); ningún texto escrito directo en componentes, todo en archivos i18n; números y fechas con formato del idioma; la explicación del LLM sale en el idioma elegido.",
+      "verification": "cd apps/web && npx playwright test e2e/f13-ingles.spec.ts",
+      "exclusions": "Datos del menú no se traducen automáticamente.",
+      "depends_on": [
+        "F06"
+      ]
+    },
+    {
+      "id": "F14",
+      "priority": "should",
+      "owner": "A",
+      "title": "Margen real con impuestos bolivianos",
+      "behavior": "Muestra por producto el margen bruto (el del jurado) y el margen después de IVA 13% (débito), IT 3% y crédito fiscal según % de compras con factura (configurable). Supuestos visibles.",
+      "verification": "cd apps/api && uv run pytest tests/test_f14_margen_tributario.py -q",
+      "exclusions": "No calcula IUE anual ni genera declaraciones.",
+      "depends_on": [
+        "F02"
+      ]
+    },
+    {
+      "id": "F16",
+      "priority": "should",
+      "owner": "A",
+      "title": "Detección de anomalías de consumo",
+      "behavior": "Compara consumo teórico (recetas x ventas) + mermas registradas contra existencia real (conteo o IoT). Marca diferencias fuera de la banda esperada (MAD robusto) con posibles causas; el admin confirma o descarta.",
+      "verification": "cd apps/api && uv run pytest tests/test_f16_anomalias.py -q",
+      "exclusions": "Sin acusar a personas: solo diferencias por insumo y turno.",
+      "depends_on": [
+        "F15"
+      ]
+    },
+    {
+      "id": "F17",
+      "priority": "could",
+      "owner": "B",
+      "title": "Pedidos sin conexión (PWA)",
+      "behavior": "Si el celular del mesero pierde red, el pedido se guarda en una cola local y se envía al volver con su Idempotency-Key; la UI muestra 'pendiente de enviar'.",
+      "verification": "cd apps/web && npx playwright test e2e/f17-offline.spec.ts",
+      "exclusions": "Sin resolución de conflictos de menú (el menú se cachea al abrir).",
+      "depends_on": [
+        "F03"
+      ]
+    },
+    {
+      "id": "F18",
+      "priority": "could",
+      "owner": "A",
+      "title": "Costo contable promedio ponderado",
+      "behavior": "El kardex valoriza existencias y consumos al costo promedio ponderado móvil; el panel muestra la diferencia entre costo de reposición y costo contable (resultado por tenencia).",
+      "verification": "cd apps/api && uv run pytest tests/test_f18_cpp.py -q",
+      "exclusions": "Sin PEPS por lotes.",
+      "depends_on": [
+        "F04"
+      ]
+    },
+    {
+      "id": "F19",
+      "priority": "could",
+      "owner": "A",
+      "title": "Asientos contables automáticos",
+      "behavior": "Ventas, compras, consumos y mermas generan asientos de partida doble (libro diario) que cuadran; exportables a CSV para el contador.",
+      "verification": "cd apps/api && uv run pytest tests/test_f19_asientos.py -q",
+      "exclusions": "Sin plan de cuentas completo ni estados financieros.",
+      "depends_on": [
+        "F18"
+      ]
+    },
+    {
+      "id": "F20",
+      "priority": "must",
+      "owner": "B",
+      "title": "Tema oscuro del diseño A (Afiche)",
+      "behavior": "Selector claro/oscuro/sistema en todas las pantallas, recordado por dispositivo. Todos los colores salen de tokens (índigo, papel, tintas fluo) con valores para claro y oscuro; contraste AA en ambos. Las tintas conservan su función: rosa = bajo mínimo, amarillo = pasa ahora, verde = listo.",
+      "verification": "cd apps/web && npx playwright test e2e/f20-tema-oscuro.spec.ts",
+      "exclusions": "Sin temas personalizados por local.",
+      "depends_on": [
+        "F00"
+      ]
+    },
+    {
+      "id": "F21",
+      "priority": "could",
+      "owner": "B",
+      "title": "Pre-cuenta SIN VALOR FISCAL",
+      "behavior": "Desde un pedido confirmado se genera una pre-cuenta imprimible/compartible con detalle, total, envases y la leyenda visible 'Pre-cuenta · SIN VALOR FISCAL · no es factura'. Nunca imita una factura del SIN (sin QR, CUF ni leyendas fiscales).",
+      "verification": "cd apps/api && uv run pytest tests/test_f21_precuenta.py -q",
+      "exclusions": "No emite facturas ni se conecta al SIN.",
+      "depends_on": [
+        "F03"
+      ]
+    }
+  ],
+  "_descartadas": [
+    {
+      "id": "F15",
+      "priority": "should",
+      "owner": "A",
+      "title": "IoT: ingesta MQTT, simulador y conciliación",
+      "behavior": "Lecturas de balanzas/sensores llegan por MQTT (topic cba/<local>/<dispositivo>/<metrica>, JSON con seq) y se guardan sin duplicados. Un simulador publica lecturas creíbles. Las lecturas NO cambian el kardex: generan conteos físicos que el admin concilia.",
+      "verification": "cd apps/api && uv run pytest tests/test_f15_iot.py -q",
+      "exclusions": "Sin firmware en producción ni OTA.",
+      "depends_on": [
+        "F04"
+      ],
+      "motivo": "Descartado del MVP el 28/11: el IoT no está en la rúbrica y el Arduino Uno no tiene red (requiere HX711, celda de carga y puente serial). Queda como futuro."
+    }
+  ]
+}
