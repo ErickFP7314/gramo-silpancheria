@@ -1,15 +1,30 @@
 """Punto de entrada de la API."""
 import logging
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 
+from cba.costeo import router as costeo_router
 from cba.shared.db import get_engine
+from cba.shared.errores import ErrorDeDominio
 
 logger = logging.getLogger(__name__)
 
 app = FastAPI(title="Gramo API", version="0.1.0")
+
+
+@app.exception_handler(ErrorDeDominio)
+def _error_de_dominio(_: Request, exc: ErrorDeDominio) -> JSONResponse:
+    return JSONResponse(
+        status_code=exc.status,
+        content={"error": {"codigo": exc.codigo, "mensaje": exc.mensaje, "detalle": exc.detalle}},
+    )
+
+
+# Mismas rutas con y sin prefijo /api (el contrato de docs/agents/api-y-contratos.md usa /api).
+app.include_router(costeo_router)
+app.include_router(costeo_router, prefix="/api", include_in_schema=False)
 
 
 @app.get("/health")

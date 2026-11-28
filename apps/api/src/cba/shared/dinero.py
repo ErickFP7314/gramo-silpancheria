@@ -26,3 +26,8 @@ def q4(x: Decimal | int | str) -> Decimal:
 def bs_kg_a_bs_g(precio_bs_kg: Decimal | int | str) -> Decimal:
     """Convierte Bs/kg a Bs/g sin redondear (el dominio trabaja en gramos)."""
     return a_decimal(precio_bs_kg) / GRAMOS_POR_KG
+
+
+def q1(x: Decimal | int | str) -> Decimal:
+    """Presenta con 1 decimal, HALF_UP (margen % de 59.2857 -> 59.3)."""
+    return a_decimal(x).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
