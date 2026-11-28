@@ -164,6 +164,42 @@
         ],
         "createdAt": "2026-11-28T06:57:53.989Z",
         "reason": "Claude: b-peltre.html es la vitrina de referencia; marcos de dispositivo, ilustración del plato y tipografía del hero son material de presentación documentado como tal en DESIGN.md, no componentes de la app"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "Unbounded",
+        "files": [
+          "docs/diseno/propuestas/b-peltre.html"
+        ],
+        "createdAt": "2026-11-28T13:58:47.000Z",
+        "reason": "Claude: b-peltre.html es la propuesta histórica de la elección del 28/11; la app pasó a Baloo 2 + Nunito (D21) y la propuesta se conserva tal cual como registro"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "unbounded",
+        "files": [
+          "docs/diseno/propuestas/b-peltre.html"
+        ],
+        "createdAt": "2026-11-28T13:58:47.000Z",
+        "reason": "Claude: b-peltre.html es la propuesta histórica de la elección del 28/11; la app pasó a Baloo 2 + Nunito (D21) y la propuesta se conserva tal cual como registro"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "Figtree",
+        "files": [
+          "docs/diseno/propuestas/b-peltre.html"
+        ],
+        "createdAt": "2026-11-28T13:58:47.000Z",
+        "reason": "Claude: b-peltre.html es la propuesta histórica de la elección del 28/11; la app pasó a Baloo 2 + Nunito (D21) y la propuesta se conserva tal cual como registro"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "figtree",
+        "files": [
+          "docs/diseno/propuestas/b-peltre.html"
+        ],
+        "createdAt": "2026-11-28T13:58:47.000Z",
+        "reason": "Claude: b-peltre.html es la propuesta histórica de la elección del 28/11; la app pasó a Baloo 2 + Nunito (D21) y la propuesta se conserva tal cual como registro"
       }
     ]
   }
