@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gramo · Cuadrícula</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..800&display=swap">
+<style>
+/* Cuadrícula: retícula de construcción visible; cada celda es una cantidad. Papel blanco, pelo azul, tinta negra, un plano naranja para "bajo mínimo". */
+:root{
+  --papel:#ffffff; --reticula:#bcd0ef; --reticula-2:#e7eefa; --tinta:#0c0f14; --tinta-2:#4e5663; --tinta-3:#8a93a3;
+  --senal:#ff4f00; --senal-texto:#b83800; --senal-cl:#ffe7dc;
+  --azul:#2457d6; --azul-cl:#e3ebfb;
+  --f:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --gutter:max(16px,env(safe-area-inset-left,0px));
+  --gutter-r:max(16px,env(safe-area-inset-right,0px));
+  --head:60px; --u:24px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-color:var(--reticula) var(--papel)}
+body{margin:0;color:var(--tinta);font:400 17px/1.55 var(--f);padding-top:env(safe-area-inset-top,0px);
+  background-color:var(--papel);
+  background-image:linear-gradient(var(--reticula-2) 1px,transparent 1px),linear-gradient(90deg,var(--reticula-2) 1px,transparent 1px);
+  background-size:var(--u) var(--u)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--papel);z-index:60}
+::selection{background:var(--tinta);color:var(--papel)}
+:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+a{color:inherit}
+.num{font-variant-numeric:tabular-nums}
+main{overflow-x:clip}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:square;stroke-linejoin:miter;flex:none}
+
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--papel);height:var(--head);border-bottom:1.5px solid var(--tinta)}
+.top-in{height:100%;display:flex;align-items:center;gap:24px;padding-inline:var(--gutter) var(--gutter-r);max-width:1344px;margin:0 auto}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.marca .cubo{display:grid;grid-template-columns:repeat(3,7px);gap:2px}
+.marca .cubo i{width:7px;height:7px;background:var(--tinta)}
+.marca .cubo i:nth-child(5){background:var(--senal)}
+.marca .cubo i:nth-child(odd){background:var(--tinta)}
+.marca .cubo i:nth-child(2),.marca .cubo i:nth-child(8){background:transparent;box-shadow:0 0 0 1px var(--reticula) inset}
+.marca b{font:800 19px/1 var(--f);letter-spacing:-.02em}
+.marca span{font-size:13px;color:var(--tinta-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top nav{margin-left:auto;display:flex;height:100%}
+.top nav a{display:flex;align-items:center;font:600 14px/1 var(--f);text-decoration:none;padding:0 14px;border-left:1px solid var(--reticula);transition:background-color .15s}
+.top nav a:hover{background:var(--azul-cl)}
+.volver{font:700 13.5px/1 var(--f);color:var(--papel);background:var(--tinta);text-decoration:none;padding:12px 16px;white-space:nowrap}
+.volver:hover{background:#2a2f38}
+@media (max-width:900px){.top nav{display:none}.volver{margin-left:auto}}
+
+/* Hero: kardex de la carne en celdas */
+.hero{height:260vh;position:relative}
+.hero-in{position:sticky;top:calc(var(--head) + env(safe-area-inset-top,0px));min-height:calc(100vh - var(--head));padding:calc(var(--u)*1.5) var(--gutter-r) var(--u) var(--gutter);max-width:1344px;margin:0 auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--u);align-content:center;row-gap:calc(var(--u)*1.5)}
+.hero h1{grid-column:1 / span 7;font:800 clamp(34px,4.6vw,64px)/1 var(--f);letter-spacing:-.04em;margin:0;text-wrap:balance}
+.hero .lead{grid-column:8 / span 5;align-self:end;margin:0;color:var(--tinta-2);font-size:clamp(16px,1.3vw,18px)}
+.cifra{grid-column:1 / span 8;display:flex;align-items:flex-end;gap:calc(var(--c)*1.2);--c:clamp(9px,1.25vw,17px);perspective:900px}
+.glifo{display:grid;grid-template-columns:repeat(5,var(--c));grid-template-rows:repeat(7,var(--c));gap:2px}
+.glifo.chico{--c:clamp(6px,.8vw,11px)}
+.cel{background:transparent;box-shadow:0 0 0 1px var(--reticula-2) inset;transform:rotateY(180deg);transition:transform .55s cubic-bezier(.16,1,.3,1),background-color 0s .2s}
+.cel.on{background:var(--tinta);transform:rotateY(0deg);box-shadow:none}
+.cifra.alerta .cel.on{background:var(--senal-texto)}
+.libro{grid-column:9 / span 4;align-self:end;border-top:1.5px solid var(--tinta)}
+.libro .fila{display:grid;grid-template-columns:12px 1fr auto auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--reticula);font-size:14.5px;color:var(--tinta-2)}
+.libro .fila::before{content:"";width:10px;height:10px;box-shadow:0 0 0 1.5px var(--tinta-2) inset;transition:background-color .3s}
+.libro .fila.hecha{color:var(--tinta)}
+.libro .fila.hecha::before{background:var(--tinta);box-shadow:none}
+.libro .fila b{font-weight:700}
+.libro .fila .d{font-weight:700}
+.libro .fila .s{min-width:5ch;text-align:right;font-weight:800}
+.reglon{grid-column:1 / -1;display:grid;grid-template-columns:repeat(50,minmax(0,1fr));gap:3px;position:relative;padding-top:22px}
+.reglon i{aspect-ratio:1;box-shadow:0 0 0 1px var(--reticula) inset;background:transparent;transform:rotateX(180deg);transition:transform .5s cubic-bezier(.16,1,.3,1),background-color 0s .18s}
+.reglon i.on{background:var(--tinta);box-shadow:none;transform:rotateX(0)}
+.reglon.alerta i.on{background:var(--senal)}
+.reglon .min{position:absolute;top:0;bottom:-6px;left:calc(60% - 1px);border-left:2px solid var(--tinta);padding-left:6px;font:700 12px/1 var(--f);white-space:nowrap}
+.reglon .eje{position:absolute;top:2px;left:0;font:700 12px/1 var(--f);color:var(--tinta-2)}
+.plano{grid-column:1 / -1;display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:14.5px}
+.plano .bajo{background:var(--senal);color:var(--tinta);font:800 13px/1 var(--f);padding:10px 12px;letter-spacing:.02em;transform:scaleX(var(--a,0));transform-origin:left;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.plano > span:not(.bajo){color:var(--tinta-2)}
+@media (max-width:860px){
+  .hero{height:230vh}
+  .hero-in{grid-template-columns:1fr;row-gap:16px;align-content:start;padding-top:20px}
+  .hero h1,.hero .lead,.cifra,.libro,.reglon,.plano{grid-column:1}
+  .cifra{--c:clamp(7px,2.1vw,11px)}
+  .glifo.chico{--c:6px}
+  .reglon{grid-template-columns:repeat(25,minmax(0,1fr));gap:2px}
+  .reglon .min{left:calc(60% - 1px)}
+  .libro .fila{font-size:13.5px;padding:6px 0}
+}
+
+/* Escenas */
+.escena{position:relative;height:var(--alto,230vh);border-top:1.5px solid var(--tinta)}
+.escena-in{position:sticky;top:calc(var(--head) + env(safe-area-inset-top,0px));min-height:calc(100vh - var(--head));display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--u);align-items:center;padding:calc(var(--u)*1.5) var(--gutter-r) calc(var(--u)*1.5) var(--gutter);max-width:1344px;margin:0 auto}
+.copia{grid-column:1 / span 4;align-self:center}
+.escenario{grid-column:5 / span 8;position:relative}
+.escena.ancha .copia{grid-column:1 / span 3}
+.escena.ancha .escenario{grid-column:4 / span 9}
+.indice{display:flex;align-items:baseline;gap:12px;font:700 13px/1 var(--f);text-transform:uppercase;letter-spacing:.08em;color:var(--tinta-2);margin-bottom:var(--u);padding-bottom:10px;border-bottom:1px solid var(--reticula)}
+.indice b{font:800 13px/1 var(--f);color:var(--tinta)}
+.copia h2{font:800 clamp(28px,3vw,44px)/1.02 var(--f);letter-spacing:-.035em;margin:0 0 16px;text-wrap:balance}
+.copia p{margin:0 0 14px;color:var(--tinta-2);max-width:38ch}
+.notas{list-style:none;padding:0;margin:var(--u) 0 0;border-top:1px solid var(--reticula)}
+.notas li{display:grid;grid-template-columns:28px 1fr;gap:6px;padding:10px 0;border-bottom:1px solid var(--reticula);font-size:15px;line-height:1.45}
+.scaler{position:absolute;left:50%;top:0;transform-origin:top center;transform:translateX(-50%) scale(var(--s,1));perspective:1500px}
+.dev{--q:clamp(0,calc(var(--p,1)*1.7),1);will-change:transform;background:var(--papel)}
+@media (max-width:860px){
+  .escena{height:auto}
+  .escena-in{position:static;grid-template-columns:1fr;min-height:0;padding-block:48px 32px;row-gap:28px}
+  .copia,.escenario,.escena.ancha .copia,.escena.ancha .escenario{grid-column:1}
+}
+
+/* Teléfono: gira un cuarto de vuelta hasta alinearse */
+.tel{width:330px;height:690px;border:1.5px solid var(--tinta);border-radius:34px;padding:10px;transform-origin:50% 50%;
+  transform:rotateZ(calc((1 - var(--q))*-90deg)) translateX(calc((1 - var(--q))*-40px))}
+.pant{width:100%;height:100%;border:1px solid var(--reticula);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;font-size:14px;background:var(--papel)}
+.st{display:flex;justify-content:space-between;padding:12px 22px 8px;font:700 13px/1 var(--f)}
+.ph{padding:6px 16px 12px;border-bottom:1.5px solid var(--tinta)}
+.ph-row{display:flex;align-items:baseline;justify-content:space-between}
+.ph h3{font:800 22px/1 var(--f);letter-spacing:-.03em;margin:0}
+.ph .mesa{font:700 13px/1 var(--f);color:var(--tinta-2)}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--tinta);margin-top:12px}
+.seg span{text-align:center;padding:10px 0;font-weight:700;font-size:13.5px}
+.seg .on{background:var(--tinta);color:var(--papel)}
+.lista{flex:1;overflow:hidden;padding:0 16px}
+.lista h4{font:800 12px/1 var(--f);letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-2);margin:14px 0 4px}
+.it{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--reticula)}
+.it b{font-weight:700;font-size:14.5px;line-height:1.2;display:block}
+.it small{color:var(--tinta-2);font-size:12.5px}
+.step{display:grid;grid-template-columns:repeat(3,40px);border:1.5px solid var(--tinta)}
+.step.solo{grid-template-columns:40px}
+.step i{display:grid;place-items:center;height:40px;font-style:normal}
+.step em{display:grid;place-items:center;font:800 17px/1 var(--f);font-style:normal;border-inline:1.5px solid var(--tinta);background:var(--azul-cl)}
+.it.sel b{text-decoration:underline;text-decoration-color:var(--azul);text-decoration-thickness:2px;text-underline-offset:3px}
+.pie{border-top:1.5px solid var(--tinta);padding:12px 16px 16px}
+.ruta{display:flex;justify-content:space-between;font:700 12.5px/1 var(--f);color:var(--tinta-2);margin-bottom:8px}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.total span{font-weight:700}
+.total b{font:800 30px/1 var(--f);letter-spacing:-.03em}
+.total small{font:700 14px/1 var(--f);margin-left:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border:1.5px solid var(--tinta);font:700 15px/1 var(--f);cursor:pointer;background:var(--papel);color:var(--tinta);transition:background-color .15s,color .15s}
+.btn.pri{background:var(--tinta);color:var(--papel);width:100%}
+.btn.pri:hover{background:#2a2f38}
+.btn:hover{background:var(--azul-cl)}
+
+/* Tablet: se levanta de la mesa */
+.tab{width:920px;height:600px;border:1.5px solid var(--tinta);border-radius:22px;padding:12px;transform-origin:50% 100%;
+  transform:rotateX(calc((1 - var(--q))*72deg)) translateY(calc((1 - var(--q))*20px))}
+.kds{width:100%;height:100%;border:1px solid var(--reticula);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:var(--papel)}
+.kh{display:flex;align-items:stretch;border-bottom:1.5px solid var(--tinta);height:56px}
+.kh h3{margin:0;font:800 22px/56px var(--f);letter-spacing:-.03em;padding:0 18px;border-right:1.5px solid var(--tinta)}
+.kh .tabs{display:flex}
+.kh .tabs span{display:flex;align-items:center;padding:0 16px;font:700 14px/1 var(--f);border-right:1px solid var(--reticula);color:var(--tinta-2)}
+.kh .tabs .on{color:var(--tinta);box-shadow:0 -3px 0 var(--tinta) inset}
+.kh .hora{margin-left:auto;display:flex;align-items:center;padding:0 18px;font:800 18px/1 var(--f);border-left:1.5px solid var(--tinta)}
+.cols{flex:1;display:grid;grid-template-columns:repeat(3,1fr)}
+.col{border-right:1px solid var(--reticula);padding:14px;display:flex;flex-direction:column;gap:12px;background-image:linear-gradient(var(--reticula-2) 1px,transparent 1px),linear-gradient(90deg,var(--reticula-2) 1px,transparent 1px);background-size:20px 20px}
+.col:last-child{border-right:0}
+.col h4{margin:0;font:800 12px/1 var(--f);letter-spacing:.1em;text-transform:uppercase;display:flex;justify-content:space-between}
+.tk{border:1.5px solid var(--tinta);background:var(--papel)}
+.tk-h{display:flex;justify-content:space-between;align-items:baseline;padding:10px 12px;border-bottom:1.5px solid var(--tinta)}
+.tk-h b{font:800 24px/1 var(--f);letter-spacing:-.03em}
+.tk-h span{font:700 13px/1 var(--f)}
+.tk.prep .tk-h{background:repeating-linear-gradient(135deg,var(--papel) 0 6px,var(--reticula-2) 6px 8px)}
+.tk.listo .tk-h{background:var(--tinta);color:var(--papel)}
+.tk .cuerpo{padding:8px 12px 12px;display:grid;gap:4px}
+.tk .modo{font:700 13px/1.2 var(--f);color:var(--tinta-2)}
+.pl{display:grid;grid-template-columns:44px 1fr;align-items:baseline;font-weight:700;font-size:17px}
+.pl b{font:800 30px/1.1 var(--f);letter-spacing:-.03em}
+.tk .acc{border-top:1.5px solid var(--tinta);min-height:46px;display:flex;align-items:center;justify-content:center;font:700 15px/1 var(--f)}
+.tk .acc.neg{background:var(--tinta);color:var(--papel)}
+.env{font:700 13px/1.2 var(--f);display:flex;align-items:center;gap:8px;margin-top:4px}
+.env .cels{display:flex;gap:2px}
+.env .cels i{width:9px;height:9px;background:var(--tinta)}
+.barra{position:absolute;right:-26px;bottom:-60px;width:330px;border:1.5px solid var(--tinta);border-radius:18px;padding:8px;background:var(--papel);transform-origin:50% 100%;
+  transform:rotateX(calc((1 - var(--q))*-60deg)) translateY(calc((1 - var(--q))*30px))}
+.barra .kds{border-radius:10px}
+.barra .kh{height:44px}.barra .kh h3{font-size:17px;line-height:44px;padding:0 12px}.barra .kh .hora{font-size:14px;padding:0 12px}
+.bm div{display:flex;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--reticula);font-weight:700;font-size:14px}
+.bm div:last-child{border-bottom:0}
+.bm b{font-weight:800}
+
+/* Admin: inventario primero, maestro y detalle */
+.win{width:1140px;height:740px;border:1.5px solid var(--tinta);border-radius:14px;overflow:hidden;display:grid;grid-template-rows:52px 1fr;transform-origin:50% 50%;
+  transform:rotateY(calc((1 - var(--q))*-34deg)) translateZ(calc((1 - var(--q))*-160px))}
+.ancha.izq .win{transform-origin:50% 100%;transform:rotateX(calc((1 - var(--q))*30deg)) translateZ(calc((1 - var(--q))*-120px))}
+.wb{display:flex;align-items:stretch;border-bottom:1.5px solid var(--tinta)}
+.wb .marca{padding:0 16px;border-right:1.5px solid var(--tinta)}
+.wb .marca b{font-size:16px}
+.wb nav{display:flex}
+.wb nav a{display:flex;align-items:center;gap:8px;padding:0 14px;font:600 14px/1 var(--f);border-right:1px solid var(--reticula);text-decoration:none;color:var(--tinta-2)}
+.wb nav a.on{color:var(--tinta);box-shadow:0 -3px 0 var(--tinta) inset}
+.wb nav a .bd{background:var(--senal);color:var(--tinta);font:800 11px/1 var(--f);padding:4px 6px}
+.wb .busca{margin-left:auto;display:flex;align-items:center;gap:8px;padding:0 16px;color:var(--tinta-2);font-size:13.5px;border-left:1.5px solid var(--tinta);min-width:260px}
+.wb .busca kbd{margin-left:auto;font:700 12px/1 var(--f);border:1px solid var(--reticula);padding:4px 6px}
+.md{display:grid;grid-template-columns:360px 1fr;min-height:0}
+.maestro{border-right:1.5px solid var(--tinta);overflow:hidden;display:flex;flex-direction:column}
+.maestro .filtro{display:flex;border-bottom:1px solid var(--reticula)}
+.maestro .filtro span{flex:1;text-align:center;padding:10px 0;font:700 13px/1 var(--f);color:var(--tinta-2);border-right:1px solid var(--reticula)}
+.maestro .filtro span:last-child{border-right:0}
+.maestro .filtro .on{color:var(--tinta);box-shadow:0 -2px 0 var(--tinta) inset}
+.ins{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:9px 14px;border-bottom:1px solid var(--reticula);font-size:14px;align-items:center}
+.ins b{font-weight:700}
+.ins .q{font-weight:800;text-align:right}
+.ins .q small{font-weight:600;color:var(--tinta-2)}
+.ins .mini{grid-column:1 / -1;display:grid;grid-template-columns:repeat(30,1fr);gap:1.5px}
+.ins .mini i{height:6px;box-shadow:0 0 0 1px var(--reticula-2) inset}
+.ins .mini i.on{background:var(--tinta);box-shadow:none}
+.ins.alerta .mini i.on{background:var(--senal)}
+.ins.sel{background:var(--azul-cl);box-shadow:3px 0 0 var(--azul) inset}
+.ins .tag{font:800 10.5px/1 var(--f);background:var(--senal);color:var(--tinta);padding:3px 5px;margin-left:6px;letter-spacing:.02em}
+.detalle{padding:16px 20px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto 1fr;align-content:start;gap:14px 20px;min-width:0}
+.bloque.ancho{grid-column:1 / -1}
+.salidas{display:grid;gap:8px}
+.sl{display:grid;grid-template-columns:250px 1fr 64px;gap:12px;align-items:center;font-size:13.5px}
+.sl b{font-weight:700}
+.sl .q{text-align:right;font-weight:800}
+.sl .cels{display:grid;grid-template-columns:repeat(50,1fr);gap:2px}
+.sl .cels i{height:12px;background:repeating-linear-gradient(135deg,var(--papel) 0 3px,var(--tinta-3) 3px 4px)}
+.sl .cels i.v{background:none;box-shadow:0 0 0 1px var(--reticula-2) inset}
+.dt-h{grid-column:1 / -1;display:flex;align-items:baseline;gap:14px;border-bottom:1.5px solid var(--tinta);padding-bottom:10px}
+.dt-h h3{margin:0;font:800 26px/1 var(--f);letter-spacing:-.03em}
+.dt-h span{color:var(--tinta-2);font-size:14px}
+.dt-h .bajo{margin-left:auto;color:var(--tinta);background:var(--senal);font:800 13px/1 var(--f);padding:8px 10px}
+.mapa{grid-column:1 / -1;display:grid;grid-template-columns:repeat(50,1fr);gap:3px;position:relative;padding-top:18px}
+.mapa i{aspect-ratio:1;box-shadow:0 0 0 1px var(--reticula) inset}
+.mapa i.on{background:var(--senal);box-shadow:none}
+.mapa i.ant{background:repeating-linear-gradient(135deg,var(--papel) 0 3px,var(--tinta-3) 3px 4px);box-shadow:none}
+.mapa .min{position:absolute;top:0;bottom:-4px;left:calc(60% - 1px);border-left:2px solid var(--tinta);padding-left:6px;font:700 12px/1 var(--f)}
+.mapa .eje{position:absolute;top:0;left:0;font:700 12px/1 var(--f);color:var(--tinta-2)}
+.leyenda{grid-column:1 / -1;display:flex;gap:18px;font-size:12.5px;color:var(--tinta-2);font-weight:600}
+.leyenda i{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px}
+.bloque h4{margin:0 0 8px;font:800 12px/1 var(--f);letter-spacing:.1em;text-transform:uppercase}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font:700 12px/1.2 var(--f);color:var(--tinta-2);text-align:right;padding:6px 6px;border-bottom:1.5px solid var(--tinta)}
+th:first-child,td:first-child{text-align:left}
+td{padding:7px 6px;border-bottom:1px solid var(--reticula);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td:first-child{white-space:normal}
+td.neg{font-weight:800}
+td.sal{color:var(--senal-texto);font-weight:800}
+
+/* IA en celdas */
+.ia{padding:16px 20px;display:grid;grid-template-columns:1fr 340px;grid-template-rows:auto 1fr;gap:16px 24px;min-height:0}
+.ia-h{grid-column:1 / -1;display:flex;align-items:baseline;gap:12px;border-bottom:1.5px solid var(--tinta);padding-bottom:10px}
+.ia-h h3{margin:0;font:800 24px/1 var(--f);letter-spacing:-.03em}
+.chip{font:700 12px/1 var(--f);padding:6px 8px;border:1.5px solid var(--tinta)}
+.chip.sint{border-style:dashed;color:var(--tinta-2);border-color:var(--tinta-3)}
+.barras{display:grid;gap:10px}
+.br{display:grid;grid-template-columns:190px 1fr 90px;gap:12px;align-items:center;font-size:14px}
+.br b{font-weight:700}
+.br .q{text-align:right;font-weight:800}
+.br .cels{display:grid;grid-template-columns:repeat(50,1fr);gap:2px}
+.br .cels i{height:14px;box-shadow:0 0 0 1px var(--reticula-2) inset}
+.br .cels i.on{background:var(--tinta);box-shadow:none}
+.br .cels i.az{background:var(--azul);box-shadow:none}
+.br .cels i.sn{background:var(--senal);box-shadow:none}
+.br .cels i.ra{background:repeating-linear-gradient(135deg,var(--papel) 0 3px,var(--tinta) 3px 4px);box-shadow:none}
+.br.sep{border-top:1.5px solid var(--tinta);padding-top:10px}
+.veredicto{font-size:14px;line-height:1.5;color:var(--tinta-2);margin:0}
+.veredicto b{color:var(--tinta)}
+.lado{border-left:1.5px solid var(--tinta);padding-left:20px;display:flex;flex-direction:column;gap:12px}
+.lado h4{margin:0;font:800 12px/1 var(--f);letter-spacing:.1em;text-transform:uppercase}
+.opc{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;padding:10px 12px;border:1.5px solid var(--reticula)}
+.opc.sug{border-color:var(--tinta)}
+.opc b{font:800 22px/1 var(--f);letter-spacing:-.03em;grid-row:span 2;align-self:center}
+.opc span{font-size:13px;color:var(--tinta-2);font-weight:600}
+.acciones{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;margin-top:auto}
+.acciones .btn{border-right-width:0}
+.acciones .btn:last-child{border-right-width:1.5px;color:var(--senal-texto)}
+.acciones .btn.ok{background:var(--tinta);color:var(--papel)}
+
+/* Sistema */
+.sistema{border-top:1.5px solid var(--tinta);padding:calc(var(--u)*4) var(--gutter-r) calc(var(--u)*3) var(--gutter);max-width:1344px;margin:0 auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--u);row-gap:calc(var(--u)*1.5)}
+.sistema h2{grid-column:1 / span 6;font:800 clamp(28px,3.2vw,46px)/1.02 var(--f);letter-spacing:-.035em;margin:0}
+.sistema > p{grid-column:7 / span 6;margin:0;color:var(--tinta-2);align-self:end}
+.muestras{grid-column:1 / span 7;display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid var(--tinta);border-left:1px solid var(--reticula)}
+.mu{border-right:1px solid var(--reticula);border-bottom:1px solid var(--reticula);padding:12px;display:grid;gap:8px;font-size:13px;color:var(--tinta-2);background:var(--papel)}
+.mu i{height:72px;background:var(--c)}
+.mu b{color:var(--tinta);font:800 14px/1 var(--f)}
+.tipo{grid-column:8 / span 5;display:grid;gap:16px;align-content:start}
+.tipo .gl{display:flex;gap:10px;flex-wrap:wrap}
+.tipo p{margin:0;color:var(--tinta-2)}
+.estados{display:flex;flex-wrap:wrap;gap:8px}
+.e{font:700 13px/1 var(--f);padding:9px 11px;border:1.5px solid var(--tinta)}
+.e.ap{background:var(--tinta);color:var(--papel)}
+.e.ed{background:repeating-linear-gradient(135deg,var(--papel) 0 5px,var(--reticula-2) 5px 7px)}
+.e.re{border-color:var(--senal);color:var(--senal-texto)}
+.comp{display:flex;gap:0;flex-wrap:wrap}
+.comp .btn{border-right-width:0}.comp .btn:last-child{border-right-width:1.5px}
+@media (max-width:860px){.sistema{grid-template-columns:1fr}.sistema h2,.sistema > p,.muestras,.tipo{grid-column:1}.muestras{grid-template-columns:repeat(2,1fr)}}
+
+.cierre{border-top:1.5px solid var(--tinta);background:var(--papel);padding:28px var(--gutter-r) calc(28px + env(safe-area-inset-bottom,0px)) var(--gutter)}
+.cierre-in{max-width:1344px;margin:0 auto;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;font-size:14px;color:var(--tinta-2)}
+.otras{display:flex;flex-wrap:wrap}
+.otras a{text-decoration:none;color:var(--tinta);font-weight:700;border:1.5px solid var(--tinta);border-right-width:0;padding:10px 14px}
+.otras a:last-child{border-right-width:1.5px}
+.otras a:hover{background:var(--azul-cl)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cel,.reglon i,.plano .bajo{transition:none}}
+.escenario.pan{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+.escenario.pan .scaler{left:0;transform-origin:0 0;transform:scale(var(--s,1))}
+.desliza{margin:10px 0 0;font-size:13.5px;line-height:1.4;color:var(--tinta-2)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="top-in">
+    <a class="marca" href="#inicio"><span class="cubo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>Gramo</b><span>Silpanchería El Valle</span></a>
+    <nav aria-label="Escenas"><a href="#mesero">Mesero</a><a href="#cocina">Cocina y barra</a><a href="#admin">Inventario</a><a href="#ia">Recomendación</a><a href="#sistema">Sistema</a></nav>
+    <a class="volver" href="index.html">Las 4 propuestas</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio" data-scene data-kardex>
+  <div class="hero-in">
+    <h1>Cada celda, una cantidad. Nada de adivinar.</h1>
+    <p class="lead">El stock de carne, armado con celdas de 50 g. Baje la página: entran los pedidos 101, 102 y 103 y cada gramo que sale gira y se vacía.</p>
+    <div class="cifra" data-cifra role="img" aria-label="Stock de carne de res en gramos"></div>
+    <div class="libro" aria-label="Kardex de carne de res">
+      <div class="fila hecha"><b>Apertura</b><span class="d"></span><span class="s num">2 500</span></div>
+      <div class="fila" data-paso="1"><b>#101 · 6 Clásicos</b><span class="d num">−840</span><span class="s num">1 660</span></div>
+      <div class="fila" data-paso="2"><b>#102 · 4 Clásicos + 4 Trancapechos</b><span class="d num">−1 000</span><span class="s num">660</span></div>
+      <div class="fila" data-paso="3"><b>#103 · 2 Trancapechos</b><span class="d num">−220</span><span class="s num">440</span></div>
+    </div>
+    <div class="reglon" data-reglon aria-hidden="true"><span class="eje">1 celda = 50 g</span><span class="min">mínimo 1 500 g</span></div>
+    <div class="plano"><span class="bajo" data-bajo>CARNE BAJO MÍNIMO · 440 g de 1 500 g</span><span>Faltan 1 060 g para el mínimo. Gramo ya preparó una propuesta de compra.</span></div>
+  </div>
+</section>
+
+<section class="escena" id="mesero" data-scene style="--alto:230vh">
+  <div class="escena-in">
+    <div class="copia">
+      <h2>Toca, cuenta, envía.</h2>
+      <p>Cantidades en su propia celda y el total abajo, siempre visible. Mesa o para llevar se elige primero.</p>
+      <ul class="notas">
+        <li><svg class="i"><use href="#i-bag"/></svg>Para llevar suma un envase por plato.</li>
+        <li><svg class="i"><use href="#i-grid"/></svg>Al confirmar, cada receta se descuenta en gramos.</li>
+      </ul>
+    </div>
+    <div class="escenario" data-fit="330" data-focus="0" data-h="700">
+      <div class="scaler" style="width:330px">
+        <div class="dev tel">
+          <div class="pant">
+            <div class="st"><span class="num">12:15</span><span>LTE</span></div>
+            <div class="ph">
+              <div class="ph-row"><h3>Pedido 101</h3><span class="mesa">Mesa 3</span></div>
+              <div class="seg"><span class="on">Mesa</span><span>Para llevar</span></div>
+            </div>
+            <div class="lista">
+              <h4>Platos</h4>
+              <div class="it sel"><div><b>Silpancho Clásico</b><small class="num">28,00 Bs</small></div><div class="step"><i><svg class="i"><use href="#i-minus"/></svg></i><em class="num">6</em><i><svg class="i"><use href="#i-plus"/></svg></i></div></div>
+              <div class="it"><div><b>Silpancho Especial</b><small class="num">35,00 Bs</small></div><div class="step solo"><i><svg class="i"><use href="#i-plus"/></svg></i></div></div>
+              <div class="it"><div><b>Trancapecho</b><small class="num">22,00 Bs</small></div><div class="step solo"><i><svg class="i"><use href="#i-plus"/></svg></i></div></div>
+              <h4>Bebidas</h4>
+              <div class="it sel"><div><b>Jugo de Naranja</b><small class="num">10,00 Bs · 400 ml</small></div><div class="step"><i><svg class="i"><use href="#i-minus"/></svg></i><em class="num">4</em><i><svg class="i"><use href="#i-plus"/></svg></i></div></div>
+              <div class="it"><div><b>Soda personal</b><small class="num">8,00 Bs · 500 ml</small></div><div class="step solo"><i><svg class="i"><use href="#i-plus"/></svg></i></div></div>
+            </div>
+            <div class="pie">
+              <div class="ruta"><span>6 platos · cocina</span><span>4 bebidas · barra</span></div>
+              <div class="total"><span>Total</span><b class="num">208,00<small>Bs</small></b></div>
+              <span class="btn pri">Enviar pedido</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="escena" id="cocina" data-scene style="--alto:230vh">
+  <div class="escena-in">
+    <div class="copia">
+      <h2>Tres estados, tres rellenos.</h2>
+      <p>Pendiente va en contorno, En preparación rayado y Listo en negro sólido. Se distinguen a dos metros y sin depender del color.</p>
+      <ul class="notas">
+        <li><svg class="i"><use href="#i-grid"/></svg>Cocina recibe solo platos; barra, solo bebidas.</li>
+        <li><svg class="i"><use href="#i-bag"/></svg>El pedido para llevar muestra sus 8 envases.</li>
+      </ul>
+    </div>
+    <div class="escenario" data-fit="940" data-focus="0" data-h="700">
+      <div class="scaler" style="width:940px">
+        <div class="dev tab">
+          <div class="kds">
+            <div class="kh"><h3>Cocina</h3><div class="tabs"><span class="on">Activos 3</span><span>Entregados 4</span></div><span class="hora num">12:26</span></div>
+            <div class="cols">
+              <div class="col"><h4>Pendiente <span class="num">1</span></h4>
+                <div class="tk"><div class="tk-h"><b>101</b><span class="num">1 min</span></div><div class="cuerpo"><span class="modo">Mesa 3</span><div class="pl"><b class="num">6</b>Silpancho Clásico</div></div><span class="acc neg">Empezar</span></div>
+              </div>
+              <div class="col"><h4>En preparación <span class="num">1</span></h4>
+                <div class="tk prep"><div class="tk-h"><b>102</b><span class="num">6 min</span></div><div class="cuerpo"><span class="modo">Para llevar</span><div class="pl"><b class="num">4</b>Silpancho Clásico</div><div class="pl"><b class="num">4</b>Trancapecho</div><span class="env"><span class="cels"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>8 envases</span></div><span class="acc">Marcar listo</span></div>
+              </div>
+              <div class="col"><h4>Listo <span class="num">1</span></h4>
+                <div class="tk listo"><div class="tk-h"><b>103</b><span class="num">11 min</span></div><div class="cuerpo"><span class="modo">Mesa 1</span><div class="pl"><b class="num">2</b>Trancapecho</div></div><span class="acc">Entregado</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="dev barra">
+          <div class="kds">
+            <div class="kh"><h3>Barra</h3><span class="hora num">3</span></div>
+            <div class="bm"><div><span>101 · Jugo de naranja</span><b class="num">4</b></div><div><span>102 · Soda personal</span><b class="num">2</b></div><div><span>103 · Jugo / Soda</span><b class="num">2 / 2</b></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="escena ancha" id="admin" data-scene style="--alto:240vh">
+  <div class="escena-in">
+    <div class="copia">
+      <h2>El inventario se cuenta como en el cuaderno.</h2>
+      <p>A la izquierda, los 13 insumos con su barra de celdas. A la derecha, el detalle: cada celda rayada es lo que salió hoy y cada línea del kardex lo explica.</p>
+    </div>
+    <div class="escenario" data-fit="1140" data-focus="0" data-h="760">
+      <div class="scaler" style="width:1140px">
+        <div class="dev win" role="img" aria-label="Inventario: lista de insumos y detalle de la carne con su kardex">
+          <div class="wb">
+            <span class="marca"><span class="cubo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>Gramo</b></span>
+            <nav><a>Pedidos</a><a class="on">Inventario <span class="bd">2</span></a><a>Costos</a><a>Compras <span class="bd">2</span></a><a>Kardex</a></nav>
+            <span class="busca"><svg class="i" style="width:16px;height:16px"><use href="#i-search"/></svg>Buscar insumo o pedido<kbd>Ctrl K</kbd></span>
+          </div>
+          <div class="md">
+            <div class="maestro" data-maestro>
+              <div class="filtro"><span class="on">Todos 13</span><span>Bajo mínimo 2</span><span>Por proveedor</span></div>
+            </div>
+            <div class="detalle">
+              <div class="dt-h"><h3>Carne de res</h3><span>INS-01 · Frigorífico del Valle · 56,00 Bs/kg</span><span class="bajo num">440 / 1 500 g</span></div>
+              <div class="mapa" data-mapa><span class="eje">1 celda = 50 g · 2 500 g al abrir</span><span class="min">mínimo</span></div>
+              <div class="leyenda"><span><i style="background:var(--senal)"></i>Queda 440 g</span><span><i style="background:repeating-linear-gradient(135deg,#fff 0 3px,#8a93a3 3px 4px)"></i>Salió hoy 2 060 g</span><span><i style="box-shadow:0 0 0 1px var(--reticula) inset"></i>Vacío</span></div>
+              <div class="bloque">
+                <h4>Kardex de hoy</h4>
+                <table><thead><tr><th>Movimiento</th><th>Gramos</th><th>Saldo</th></tr></thead><tbody>
+                  <tr><td>Apertura</td><td></td><td>2 500</td></tr>
+                  <tr><td>12:15 · #101</td><td class="neg">−840</td><td>1 660</td></tr>
+                  <tr><td>12:20 · #102</td><td class="neg">−1 000</td><td>660</td></tr>
+                  <tr><td>12:25 · #103</td><td class="neg">−220</td><td class="sal">440</td></tr>
+                </tbody></table>
+              </div>
+              <div class="bloque">
+                <h4>Costo en los platos</h4>
+                <table><thead><tr><th>Plato</th><th>g carne</th><th>Costo</th><th>Margen</th></tr></thead><tbody>
+                  <tr><td>Silpancho Clásico</td><td>140</td><td>12,52</td><td>55,3 %</td></tr>
+                  <tr><td>Silpancho Especial</td><td>200</td><td>17,00</td><td>51,4 %</td></tr>
+                  <tr><td>Trancapecho</td><td>110</td><td>10,43</td><td>52,6 %</td></tr>
+                </tbody></table>
+              </div>
+              <div class="bloque ancho">
+                <h4>Salidas por pedido · 1 celda = 20 g</h4>
+                <div class="salidas" data-salidas>
+                  <div class="sl" data-g="840"><b>#101 · 6 Clásicos</b><span class="cels"></span><span class="q num">840 g</span></div>
+                  <div class="sl" data-g="1000"><b>#102 · 4 Clásicos + 4 Trancapechos</b><span class="cels"></span><span class="q num">1 000 g</span></div>
+                  <div class="sl" data-g="220"><b>#103 · 2 Trancapechos</b><span class="cels"></span><span class="q num">220 g</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="escena ancha izq" id="ia" data-scene style="--alto:240vh">
+  <div class="escena-in">
+    <div class="copia">
+      <h2>Las dos compras, una al lado de la otra.</h2>
+      <p>Las mismas celdas comparan la regla de siempre con la propuesta de Gramo. Se ve sin leer: la regla no llega al pronóstico más el mínimo.</p>
+    </div>
+    <div class="escenario" data-fit="1140" data-focus="0" data-h="760">
+      <div class="scaler" style="width:1140px">
+        <div class="dev win" role="img" aria-label="Comparación en celdas de la compra de carne: regla tradicional frente a la propuesta de Gramo">
+          <div class="wb">
+            <span class="marca"><span class="cubo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>Gramo</b></span>
+            <nav><a>Pedidos</a><a>Inventario <span class="bd">2</span></a><a>Costos</a><a class="on">Compras <span class="bd">2</span></a><a>Kardex</a></nav>
+            <span class="busca"><svg class="i" style="width:16px;height:16px"><use href="#i-search"/></svg>Buscar insumo o pedido<kbd>Ctrl K</kbd></span>
+          </div>
+          <div class="ia">
+            <div class="ia-h"><h3>Compra de carne de res</h3><span class="chip">Propuesta</span><span class="chip sint">Ejemplo sintético</span></div>
+            <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+              <div class="barras" data-barras>
+                <div class="br" data-g="440" data-k="on"><b>Hay hoy</b><span class="cels"></span><span class="q num">440 g</span></div>
+                <div class="br" data-g="4660" data-k="ra"><b>Mañana + mínimo</b><span class="cels"></span><span class="q num">4 660 g</span></div>
+                <div class="br sep" data-g="440,2560" data-k="on,sn"><b>Regla: hasta 2× mín.</b><span class="cels"></span><span class="q num">+2 560 g</span></div>
+                <div class="br" data-g="440,4220" data-k="on,az"><b>Gramo</b><span class="cels"></span><span class="q num">+4 220 g</span></div>
+              </div>
+              <p class="veredicto">1 celda = 100 g. Mañana se esperan 12 Clásicos, 3 Especiales y 8 Trancapechos: <b>3 160 g</b>, más el mínimo de 1 500 g. La regla llega a 3 000 g y se queda corta; Gramo propone <b>4 220 g a 56 Bs/kg = 236,32 Bs</b>, dentro de los 3 días de vida útil.</p>
+              <p class="veredicto" style="font-size:12.5px">Gramo calculó cada cifra; el texto solo la explica. Pronóstico: ejemplo sintético.</p>
+              <div class="bloque">
+                <h4>Precio de la carne · PROV-01</h4>
+                <table><thead><tr><th>Fecha</th><th>Bs/kg</th><th>Cambio</th></tr></thead><tbody>
+                  <tr><td>06 nov</td><td>46,00</td><td></td></tr>
+                  <tr><td>13 nov</td><td>48,00</td><td>+4,3 %</td></tr>
+                  <tr><td>20 nov</td><td>48,00</td><td>0,0 %</td></tr>
+                  <tr><td>Hoy 12:05</td><td class="sal">56,00</td><td class="neg">+16,7 %</td></tr>
+                </tbody></table>
+              </div>
+            </div>
+            <div class="lado">
+              <h4>Precio del Silpancho Clásico</h4>
+              <div class="opc"><b class="num">28,00</b><span>Mantener</span><span class="num">margen 55,3 %</span></div>
+              <div class="opc"><b class="num">30,00</b><span>Subir 2 Bs</span><span class="num">margen 58,3 %</span></div>
+              <div class="opc sug"><b class="num">31,00</b><span>Recupera el margen anterior</span><span class="num">margen 59,6 %</span></div>
+              <div class="acciones"><span class="btn ok">Aprobar</span><span class="btn">Editar</span><span class="btn">Rechazar</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sistema" id="sistema">
+  <h2>El sistema detrás</h2>
+  <p>Una retícula de 24 px que se ve. Tinta para todo lo que se opera, azul para lo seleccionado y un solo plano naranja: bajo mínimo. Los estados también se distinguen por relleno, no solo por color.</p>
+  <div class="muestras">
+    <span class="mu" style="--c:var(--tinta)"><i></i><b>Tinta</b>Texto, botones, Listo</span>
+    <span class="mu" style="--c:var(--senal)"><i></i><b>Naranja señal</b>Solo bajo mínimo</span>
+    <span class="mu" style="--c:var(--azul)"><i></i><b>Azul</b>Selección, propuesta</span>
+    <span class="mu" style="--c:var(--reticula)"><i></i><b>Retícula</b>Construcción, vacío</span>
+    <span class="mu" style="--c:repeating-linear-gradient(135deg,#fff 0 5px,#0c0f14 5px 6px)"><i></i><b>Rayado</b>En preparación, salió</span>
+    <span class="mu" style="--c:var(--papel);"><i style="box-shadow:0 0 0 1px var(--reticula) inset"></i><b>Papel</b>Fondo</span>
+  </div>
+  <div class="tipo">
+    <div class="gl" data-especimen aria-hidden="true"></div>
+    <p>Hanken Grotesk para leer, en dos pesos. Las cifras grandes se arman con celdas de la misma retícula.</p>
+    <div class="comp"><span class="btn" style="background:var(--tinta);color:#fff">Enviar pedido</span><span class="btn">Editar</span><span class="btn" style="color:var(--senal-texto)">Rechazar</span></div>
+    <div class="estados"><span class="e">Propuesta</span><span class="e ap">Aprobada</span><span class="e ed">Editada</span><span class="e re">Rechazada</span></div>
+  </div>
+</section>
+</main>
+
+<footer class="cierre">
+  <div class="cierre-in">
+    <span>Propuesta C de 4 · Cuadrícula. Datos del paquete oficial; pronóstico y recomendación son ejemplo sintético.</span>
+    <div class="otras"><a href="a-afiche.html">A · Afiche</a><a href="b-peltre.html">B · Peltre</a><a href="d-monocromo.html">D · Monocromo</a></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  // Fuente de celdas 5×7
+  const F = {
+    '0':['01110','10001','10001','10001','10001','10001','01110'], '1':['00100','01100','00100','00100','00100','00100','01110'],
+    '2':['01110','10001','00001','00010','00100','01000','11111'], '3':['11110','00001','00001','01110','00001','00001','11110'],
+    '4':['00010','00110','01010','10010','11111','00010','00010'], '5':['11111','10000','11110','00001','00001','10001','01110'],
+    '6':['00110','01000','10000','11110','10001','10001','01110'], '7':['11111','00001','00010','00100','01000','01000','01000'],
+    '8':['01110','10001','10001','01110','10001','10001','01110'], '9':['01110','10001','10001','01111','00001','00010','01100'],
+    ' ':['00000','00000','00000','00000','00000','00000','00000'], 'g':['00000','01111','10001','10001','01111','00001','01110'],
+    'B':['11110','10001','10001','11110','10001','10001','11110'], 's':['00000','00000','01111','10000','01110','00001','11110'],
+    ',':['00000','00000','00000','00000','00000','00100','01000']
+  };
+  const glifo = (ch, chico) => {
+    const g = document.createElement('span'); g.className = 'glifo' + (chico ? ' chico' : '');
+    for (let i = 0; i < 35; i++) { const c = document.createElement('i'); c.className = 'cel'; g.appendChild(c); }
+    g.dataset.ch = ''; pinta(g, ch); return g;
+  };
+  const pinta = (g, ch) => {
+    if (g.dataset.ch === ch) return; g.dataset.ch = ch;
+    const rows = F[ch] || F[' '];
+    [...g.children].forEach((c, i) => c.classList.toggle('on', rows[Math.floor(i / 5)][i % 5] === '1'));
+  };
+  // Cifra del hero: 4 dígitos + g
+  const cifra = document.querySelector('[data-cifra]');
+  const slots = [0, 1, 2, 3].map(() => cifra.appendChild(glifo(' ')));
+  cifra.appendChild(glifo('g', true));
+  const reglon = document.querySelector('[data-reglon]');
+  const celdas = Array.from({ length: 50 }, () => reglon.appendChild(document.createElement('i')));
+  const pasos = [2500, 1660, 660, 440];
+  const filas = document.querySelectorAll('.libro [data-paso]');
+  const bajo = document.querySelector('[data-bajo]');
+  let ultimo = -1;
+  const kardex = p => {
+    const k = p < .18 ? 0 : p < .4 ? 1 : p < .62 ? 2 : 3;
+    if (k === ultimo) return; ultimo = k;
+    const v = String(pasos[k]).padStart(4, ' ');
+    slots.forEach((g, i) => pinta(g, v[i]));
+    const n = Math.round(pasos[k] / 50);
+    celdas.forEach((c, i) => c.classList.toggle('on', i < n));
+    const alerta = pasos[k] < 1500;
+    cifra.classList.toggle('alerta', alerta); reglon.classList.toggle('alerta', alerta);
+    bajo.style.setProperty('--a', alerta ? 1 : 0);
+    filas.forEach(f => f.classList.toggle('hecha', +f.dataset.paso <= k));
+  };
+  // Especimen del sistema
+  const esp = document.querySelector('[data-especimen]');
+  '12,52'.split('').forEach(ch => esp.appendChild(glifo(ch)));
+  esp.querySelectorAll('.glifo').forEach(g => g.style.setProperty('--c', innerWidth < 600 ? '7px' : '12px'));
+  // Maestro de insumos
+  const ins = [['Carne de res',440,1500,'g',2500,1],['Naranja para jugo',500,2000,'g',3500,1],['Arroz blanco',3440,2000,'g',5000],['Papa blanca',3720,2500,'g',6000],['Huevo',44,24,'u',60],['Pan molido',1550,800,'g',2000],['Pan marraqueta',24,12,'u',30],['Tomate',1820,1000,'g',2500],['Cebolla roja',1580,800,'g',2000],['Locoto',470,200,'g',600],['Aceite de fritura',3500,1500,'ml',4000],['Soda 500 ml',44,20,'u',48],['Envases',92,30,'u',100]];
+  const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  const maestro = document.querySelector('[data-maestro]');
+  ins.forEach(([n, q, m, u, max, al], idx) => {
+    const d = document.createElement('div'); d.className = 'ins' + (al ? ' alerta' : '') + (idx === 0 ? ' sel' : '');
+    const on = Math.round(q / max * 30);
+    d.innerHTML = `<b>${n}${al ? '<span class="tag">BAJO</span>' : ''}</b><span class="q num">${fmt(q)} <small>${u}</small></span><span class="mini">${Array.from({ length: 30 }, (_, i) => `<i class="${i < on ? 'on' : ''}"></i>`).join('')}</span>`;
+    maestro.appendChild(d);
+  });
+  // Mapa de la carne: 50 celdas de 50 g
+  const mapa = document.querySelector('[data-mapa]');
+  for (let i = 0; i < 50; i++) { const c = document.createElement('i'); if (i < 9) c.className = 'on'; else if (i < 50) c.className = 'ant'; mapa.appendChild(c); }
+  // Salidas por pedido: 1 celda = 20 g
+  document.querySelectorAll('[data-salidas] .sl').forEach(sl => {
+    const n = Math.round(+sl.dataset.g / 20), c = sl.querySelector('.cels');
+    for (let i = 0; i < 50; i++) { const e = document.createElement('i'); if (i >= n) e.className = 'v'; c.appendChild(e); }
+  });
+  // Barras de compra: 1 celda = 100 g
+  document.querySelectorAll('[data-barras] .br').forEach(br => {
+    const gs = br.dataset.g.split(',').map(Number), ks = br.dataset.k.split(',');
+    const cels = br.querySelector('.cels'); let i = 0;
+    gs.forEach((g, j) => { const n = Math.round(g / 100); for (let k = 0; k < n && i < 50; k++, i++) { const c = document.createElement('i'); c.className = ks[j]; cels.appendChild(c); } });
+    for (; i < 50; i++) cels.appendChild(document.createElement('i'));
+  });
+
+  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  const scenes = [...document.querySelectorAll('[data-scene]')];
+  const stages = [...document.querySelectorAll('[data-fit]')];
+  const fit = () => stages.forEach(st => {
+    const W = +st.dataset.fit, H = +st.dataset.h, movil = innerWidth <= 600 && W > 600;
+    let s = Math.min(1, st.clientWidth / W);
+    if (st.dataset.maxh && innerWidth > 860) s = Math.min(s, innerHeight * +st.dataset.maxh / H);
+    if (movil) s = 0.84;
+    st.classList.toggle('pan', movil);
+    st.style.setProperty('--s', s.toFixed(4));
+    st.style.height = Math.round(H * s) + 'px';
+    if (movil && !st.dataset.ok) {
+      st.dataset.ok = 1;
+      st.scrollLeft = Math.max(0, (+st.dataset.focus || 0) * s - 12);
+      const n = document.createElement('p'); n.className = 'desliza';
+      n.textContent = (W > 1000 ? 'Pantalla de laptop' : 'Pantalla de tablet') + ' a tamaño legible: deslice de lado para recorrerla.';
+      st.after(n);
+    }
+  });
+  const tick = () => {
+    const vh = innerHeight;
+    for (const s of scenes) {
+      const r = s.getBoundingClientRect();
+      const total = r.height - vh;
+      let p = total > vh * 0.15 ? -r.top / total : (vh - r.top) / (vh * 0.85);
+      p = Math.min(1, Math.max(0, p));
+      if (s.hasAttribute('data-kardex')) kardex(p);
+      if (rm.matches && !s.hasAttribute('data-kardex')) p = 1;
+      s.style.setProperty('--p', p.toFixed(4));
+    }
+  };
+  let q = false;
+  addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(() => { q = false; tick(); }); } }, { passive: true });
+  addEventListener('resize', () => { fit(); tick(); });
+  fit(); tick();
+})();
+</script>
+</body>
+</html>

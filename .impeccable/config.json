@@ -1,0 +1,98 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/diseno/propuestas/c-cuadricula.html"
+        ],
+        "createdAt": "2026-11-28T05:06:03.503Z",
+        "reason": "Claude: propuesta C es un mundo de retícula suiza; reglas a ras, rayado como estado y retícula visible son la gramática elegida en su contrato de dirección"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "docs/diseno/propuestas/c-cuadricula.html"
+        ],
+        "createdAt": "2026-11-28T05:06:03.507Z",
+        "reason": "Claude: propuesta C es un mundo de retícula suiza; reglas a ras, rayado como estado y retícula visible son la gramática elegida en su contrato de dirección"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "docs/diseno/propuestas/c-cuadricula.html"
+        ],
+        "createdAt": "2026-11-28T05:06:03.511Z",
+        "reason": "Claude: propuesta C es un mundo de retícula suiza; reglas a ras, rayado como estado y retícula visible son la gramática elegida en su contrato de dirección"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "docs/diseno/propuestas/a-afiche.html"
+        ],
+        "createdAt": "2026-11-28T05:14:05.881Z",
+        "reason": "Claude: anidación por marcos de dispositivo (teléfono, tablet, ventana) que contienen la pantalla simulada; la UI interna no anida tarjetas"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "docs/diseno/propuestas/b-peltre.html"
+        ],
+        "createdAt": "2026-11-28T05:14:31.142Z",
+        "reason": "Claude: anidación por marcos de dispositivo que contienen la pantalla simulada"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/diseno/propuestas/b-peltre.html"
+        ],
+        "createdAt": "2026-11-28T05:14:31.146Z",
+        "reason": "Claude: pestañas de la barra superior ocupan toda la altura a propósito (indicador inferior)"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "docs/diseno/propuestas/b-peltre.html"
+        ],
+        "createdAt": "2026-11-28T05:14:31.151Z",
+        "reason": "Claude: degradados radiales dibujan las rodajas de papa y el huevo de la ilustración del plato, no un halo"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/diseno/propuestas/d-monocromo.html"
+        ],
+        "createdAt": "2026-11-28T05:14:31.155Z",
+        "reason": "Claude: marcos de dispositivo con la pantalla a ras del bisel"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/diseno/propuestas/index.html"
+        ],
+        "createdAt": "2026-11-28T05:14:31.160Z",
+        "reason": "Claude: contenedor de tabla con celdas que sí tienen padding"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "docs/diseno/propuestas/index.html"
+        ],
+        "createdAt": "2026-11-28T05:14:40.133Z",
+        "reason": "Claude: falso positivo por mezcla de tokens claro/oscuro sin el esqueleto del artifact; verificado con capturas en ambos temas"
+      }
+    ]
+  }
+}

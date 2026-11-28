@@ -1,0 +1,157 @@
+<title>Cuatro caras de Gramo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap">
+<style>
+/* Galería sobria: las cuatro propuestas son las protagonistas; la página solo ordena y compara. */
+:root{
+  --bg:#f6f7f8; --s0:#ffffff; --s1:#eef0f2; --borde:#dde1e5; --t1:#14171a; --t2:#4f5760; --t3:#6b737c; --acc:#1d4ed8; --acc-bg:#e6edfd;
+  --a:#d4095f; --b:#1c4fa3; --c:#0c0f14; --d:#0f7b5f; --on-k:#ffffff;
+  --f:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1113;--s0:#171a1d;--s1:#1f2327;--borde:#2c3136;--t1:#eef0f2;--t2:#aab2ba;--t3:#8e979f;--acc:#8fb0ff;--acc-bg:#1b2643;--a:#ff5aa5;--b:#7ea5ea;--c:#e9ecef;--d:#4cc9a0;--on-k:#0f1113;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1113;--s0:#171a1d;--s1:#1f2327;--borde:#2c3136;--t1:#eef0f2;--t2:#aab2ba;--t3:#8e979f;--acc:#8fb0ff;--acc-bg:#1b2643;--a:#ff5aa5;--b:#7ea5ea;--c:#e9ecef;--d:#4cc9a0;--on-k:#0f1113;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--t1);font:400 16px/1.6 var(--f);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+::selection{background:var(--acc-bg)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding-block:48px 64px}
+header h1{font:800 clamp(34px,5vw,58px)/1.02 var(--f);letter-spacing:-.04em;margin:0 0 16px;text-wrap:balance}
+header p{color:var(--t2);max-width:62ch;margin:0 0 10px;font-size:17px}
+.datos{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.datos span{font-size:13px;color:var(--t2);background:var(--s0);border:1px solid var(--borde);border-radius:999px;padding:6px 11px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:40px}
+.prop{background:var(--s0);border:1px solid var(--borde);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.prop .fotos{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--borde)}
+.prop .fotos img{display:block;width:100%;height:auto;aspect-ratio:1200/750;object-fit:cover;background:var(--s1)}
+.prop .fotos img:first-child{grid-column:1 / -1}
+.cuerpo{padding:20px 22px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.nombre{display:flex;align-items:baseline;gap:10px}
+.nombre b{font:800 24px/1.1 var(--f);letter-spacing:-.03em}
+.nombre .l{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;font:800 15px/1 var(--f);flex:none;transform:translateY(4px)}
+.nombre .orig{margin-left:auto;font-size:12.5px;color:var(--t3);white-space:nowrap}
+.tesis{margin:0;color:var(--t2)}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14.5px}
+dt{color:var(--t3);font-weight:600}
+dd{margin:0}
+.chips{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.chips i{width:22px;height:22px;border-radius:6px;outline:1px solid var(--borde);outline-offset:-1px}
+.chips small{color:var(--t3);font-size:13px;margin-left:4px}
+.abrir{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:11px;font:700 15px/1 var(--f);text-decoration:none;color:var(--on-k);background:var(--k);transition:filter .2s}
+.abrir:hover{filter:brightness(1.12)}
+.abrir svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.c-card .abrir{color:var(--bg)}
+.nombre .l{color:var(--on-k)}
+h2{font:800 clamp(24px,3vw,34px)/1.1 var(--f);letter-spacing:-.03em;margin:64px 0 14px}
+.tabla{overflow-x:auto;border:1px solid var(--borde);border-radius:14px;background:var(--s0)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:14.5px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--borde);vertical-align:top}
+thead th{font-weight:800;font-size:14px;background:var(--s1)}
+tbody th{font-weight:600;color:var(--t2);width:180px}
+tr:last-child td,tr:last-child th{border-bottom:0}
+.nivel{display:inline-flex;gap:3px;vertical-align:-1px;margin-right:6px}
+.nivel i{width:8px;height:8px;border-radius:2px;background:var(--borde)}
+.nivel i.on{background:var(--t1)}
+.lectura{display:grid;grid-template-columns:1.2fr 1fr;gap:22px}
+.lectura .caja{background:var(--s0);border:1px solid var(--borde);border-radius:14px;padding:20px 22px}
+.lectura h3{margin:0 0 8px;font:800 18px/1.25 var(--f);letter-spacing:-.02em}
+.lectura p,.lectura li{color:var(--t2);margin:0 0 10px}
+.lectura ul{margin:0;padding-left:18px}
+.nota{margin-top:48px;padding-top:20px;border-top:1px solid var(--borde);font-size:14px;color:var(--t3);max-width:80ch}
+.nota p{margin:0 0 8px}
+@media (max-width:820px){.grid,.lectura{grid-template-columns:1fr}.wrap{padding-top:28px}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Cuatro caras de Gramo</h1>
+    <p>Cuatro direcciones visuales para la app de la Silpanchería El Valle: mesero, cocina y barra, panel del dueño y recomendación de la IA. Son mockups sin funcionalidad, con los números del paquete oficial.</p>
+    <p>Abran cada una en el celular y en la laptop y bajen despacio: cada página tiene animaciones de scroll con rotación. En el celular, las pantallas de tablet y laptop se ven a tamaño legible y se recorren deslizando de lado. Después elijan una; esa será el sistema de diseño de la app.</p>
+    <div class="datos"><span>Carne 48 → 56 Bs/kg</span><span>Pedidos #101, #102, #103</span><span>Carne 440 g · naranja 500 g</span><span>Márgenes 55,3 / 51,4 / 52,6 %</span></div>
+  </header>
+
+  <div class="grid">
+    <article class="prop" style="--k:var(--a)">
+      <div class="fotos"><img src="img/a0.webp" alt="Propuesta Afiche: cartel rosa de la carne a 56 Bs/kg y márgenes que bajan" width="1200" height="750"><img src="img/a1.webp" alt="Afiche: teléfono del mesero con el pedido 101" width="1200" height="750" loading="lazy"><img src="img/a2.webp" alt="Afiche: panel del administrador con alertas en rosa" width="1200" height="750" loading="lazy"></div>
+      <div class="cuerpo">
+        <div class="nombre"><span class="l" style="background:var(--a)">A</span><b>Afiche</b><span class="orig">sorteada por Impeccable</span></div>
+        <p class="tesis">El cartel fluorescente de fiesta popular: índigo de serigrafía, rosa, amarillo y verde fluo, cada tinta con un solo trabajo.</p>
+        <dl><dt>Firma</dt><dd>Al bajar la página, el precio de la carne sube de 48 a 56 y cada margen se recalcula en vivo. Un sello "APROBADA" cae al final.</dd><dt>Riesgo</dt><dd>Mucha energía para una pantalla de uso diario; el fluo pierde fuerza en proyector.</dd></dl>
+        <div class="chips"><i style="background:#1d1958"></i><i style="background:#ff2d87"></i><i style="background:#ffe512"></i><i style="background:#18c964"></i><small>Bungee + Archivo</small></div>
+        <a class="abrir" href="a-afiche.html">Abrir propuesta A<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </article>
+
+    <article class="prop" style="--k:var(--b)">
+      <div class="fotos"><img src="img/b0.webp" alt="Propuesta Peltre: silpancho separado en capas con gramos y costo" width="1200" height="750"><img src="img/b1.webp" alt="Peltre: teléfono del mesero con borde cobalto" width="1200" height="750" loading="lazy"><img src="img/b2.webp" alt="Peltre: panel de costos con márgenes como platos" width="1200" height="750" loading="lazy"></div>
+      <div class="cuerpo">
+        <div class="nombre"><span class="l" style="background:var(--b)">B</span><b>Peltre</b><span class="orig">favorita de Impeccable</span></div>
+        <p class="tesis">El plato enlozado del mercado: esmalte blanco azulado, borde cobalto y los colores de la comida para insumos y productos.</p>
+        <dl><dt>Firma</dt><dd>El silpancho gira y se separa en capas con su peso y costo. En el panel, cada producto es un plato: el borde azul es su margen.</dd><dt>Riesgo</dt><dd>Puede leerse como una app de delivery si se abusa de la comida.</dd></dl>
+        <div class="chips"><i style="background:#1c4fa3"></i><i style="background:#c98a2b"></i><i style="background:#f2a516"></i><i style="background:#c62d1d"></i><i style="background:#f6f8fc"></i><small>Unbounded + Figtree</small></div>
+        <a class="abrir" href="b-peltre.html">Abrir propuesta B<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </article>
+
+    <article class="prop c-card" style="--k:var(--c)">
+      <div class="fotos"><img src="img/c0.webp" alt="Propuesta Cuadrícula: 440 g armado con celdas naranjas y el kardex de la carne" width="1200" height="750"><img src="img/c1.webp" alt="Cuadrícula: teléfono del mesero en blanco y negro" width="1200" height="750" loading="lazy"><img src="img/c2.webp" alt="Cuadrícula: inventario con barras de celdas y detalle de la carne" width="1200" height="750" loading="lazy"></div>
+      <div class="cuerpo">
+        <div class="nombre"><span class="l" style="background:var(--c);color:var(--bg)">C</span><b>Cuadrícula</b><span class="orig">retadora competitiva</span></div>
+        <p class="tesis">La retícula de construcción a la vista, como el cuaderno cuadriculado: tinta negra, pelo azul y un solo naranja para "bajo mínimo".</p>
+        <dl><dt>Firma</dt><dd>Celdas de 50 g que giran y se vacían mientras entran los pedidos: 2 500 g → 440 g. Los estados se distinguen por relleno, no solo por color.</dd><dt>Riesgo</dt><dd>Puede sentirse fría o técnica para un dueño de restaurante.</dd></dl>
+        <div class="chips"><i style="background:#0c0f14"></i><i style="background:#ff4f00"></i><i style="background:#2457d6"></i><i style="background:#bcd0ef"></i><i style="background:#ffffff"></i><small>Hanken Grotesk + cifras de celdas</small></div>
+        <a class="abrir" href="c-cuadricula.html">Abrir propuesta C<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </article>
+
+    <article class="prop" style="--k:var(--d)">
+      <div class="fotos"><img src="img/d0.webp" alt="Propuesta Monocromo: pantalla del panel que se endereza bajo el titular" width="1200" height="750"><img src="img/d1.webp" alt="Monocromo: tablet de cocina" width="1200" height="750" loading="lazy"><img src="img/d2.webp" alt="Monocromo: recomendación de compra con aprobar, editar y rechazar" width="1200" height="750" loading="lazy"></div>
+      <div class="cuerpo">
+        <div class="nombre"><span class="l" style="background:var(--d)">D</span><b>Monocromo</b><span class="orig">retadora competitiva</span></div>
+        <p class="tesis">El estándar de producto bien hecho: escala neutra fina, un verde que solo marca lo que cambió y cada afirmación seguida de su pantalla.</p>
+        <dl><dt>Firma</dt><dd>Las pantallas inclinadas se enderezan con el scroll. Es la única con modo oscuro.</dd><dt>Riesgo</dt><dd>Es la más segura y la que menos se recuerda: se parece a cualquier SaaS.</dd></dl>
+        <div class="chips"><i style="background:#141715"></i><i style="background:#535a56"></i><i style="background:#eaedeb"></i><i style="background:#0f7b5f"></i><small>Manrope</small></div>
+        <a class="abrir" href="d-monocromo.html">Abrir propuesta D<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </article>
+  </div>
+
+  <h2>Lado a lado</h2>
+  <div class="tabla">
+    <table>
+      <thead><tr><th></th><th>A · Afiche</th><th>B · Peltre</th><th>C · Cuadrícula</th><th>D · Monocromo</th></tr></thead>
+      <tbody>
+        <tr><th>De dónde viene</th><td>Carteles fluorescentes de fiestas y conciertos</td><td>Platos enlozados del mercado y el silpancho</td><td>Cuaderno cuadriculado y diseño suizo</td><td>Productos de software actuales</td></tr>
+        <tr><th>Cómo cuenta el gramo</th><td>Barras de tinta degradada</td><td>Capas del plato con peso y costo</td><td>Cada celda es 50 g</td><td>Tablas y barras finas</td></tr>
+        <tr><th>Lectura en cocina a 2 m</th><td><span class="nivel"><i class="on"></i><i class="on"></i><i class="on"></i></span>Muy alta</td><td><span class="nivel"><i class="on"></i><i class="on"></i><i></i></span>Alta</td><td><span class="nivel"><i class="on"></i><i class="on"></i><i class="on"></i></span>Muy alta, sin depender del color</td><td><span class="nivel"><i class="on"></i><i class="on"></i><i></i></span>Alta</td></tr>
+        <tr><th>Recordación en el pitch</th><td><span class="nivel"><i class="on"></i><i class="on"></i><i class="on"></i></span>Muy alta</td><td><span class="nivel"><i class="on"></i><i class="on"></i><i class="on"></i></span>Muy alta</td><td><span class="nivel"><i class="on"></i><i class="on"></i><i></i></span>Alta</td><td><span class="nivel"><i class="on"></i><i></i><i></i></span>Media</td></tr>
+        <tr><th>Esfuerzo en React + Tailwind</th><td>Medio: degradados, sellos, fuente de cartel</td><td>Medio: gráficos de plato en SVG</td><td>Bajo: grillas y bordes</td><td>Muy bajo: casi componentes estándar</td></tr>
+        <tr><th>Modo oscuro</th><td>No</td><td>No</td><td>No</td><td>Sí</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Nuestra lectura</h2>
+  <div class="lectura">
+    <div class="caja">
+      <h3>Si hay que elegir ya: B, Peltre.</h3>
+      <p>Es la más nuestra y la que mejor explica el negocio a un dueño que no es técnico: el plato muestra de qué está hecho el costo y el borde muestra cuánto queda. En el pitch, el silpancho que se separa en capas abre la demo con una imagen que nadie más tendrá.</p>
+      <p>Si el equipo prefiere rigor y rapidez de construcción, C, Cuadrícula, es la segunda opción: cuenta el "al gramo" de forma literal y es la más fácil de construir bien en pocas horas.</p>
+    </div>
+    <div class="caja">
+      <h3>Antes de decidir, prueben esto</h3>
+      <ul>
+        <li>Abran la página en un celular y lean la pantalla de cocina a un brazo de distancia.</li>
+        <li>Proyecten el panel del dueño: ¿se leen los márgenes desde el fondo de la sala?</li>
+        <li>Pregúntense cuál querrían ver todos los días durante un mes, no solo el sábado.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="nota">
+    <p>Cómo salieron estas cuatro: Impeccable sorteó la dirección A entre siete ideas sacadas del mundo de Cochabamba. B es la que Impeccable habría elegido sin sorteo. C y D son dos de seis retadoras de su catálogo que compitieron bien; las otras cuatro perdieron, y tres de ellas dejaron una idea que mejoró a A: una sola variable que mueve todas las cifras, un color reservado para lo que pasa ahora y un sello distinto por estado.</p>
+    <p>Datos: paquete oficial del reto y precios de la carne en Cochabamba de WFP. Pronóstico, recomendación y tiempos de las comandas son ejemplo sintético y están marcados así en cada página.</p>
+  </div>
+</div>

@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gramo · Afiche</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Bungee&display=swap">
+<style>
+/* Afiche: gráfica popular fluorescente. Shell índigo de serigrafía, trabajo sobre papel blanco, tintas fluo con funciones fijas. */
+:root{
+  --indigo:#1d1958; --indigo-2:#2a2577; --indigo-3:#3b3594;
+  --papel:#ffffff; --papel-2:#f4f3fb; --linea:#dddbef;
+  --tinta:#16133f; --tinta-2:#4a4680;
+  --rosa:#ff2d87; --rosa-osc:#c80a5c; --rosa-tinta:#d4095f; --naranja:#ff7a1a; --lima:#b6ee2e; --verde:#18c964; --verde-osc:#0a7a3b;
+  --amarillo:#ffe512;
+  --f-cartel:"Bungee","Arial Black",system-ui,sans-serif;
+  --f-texto:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --gutter:max(16px,env(safe-area-inset-left,0px));
+  --gutter-r:max(16px,env(safe-area-inset-right,0px));
+  --head:64px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 17px/1.55 var(--f-texto);font-variation-settings:"wdth" 100;padding-top:env(safe-area-inset-top,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--indigo);z-index:60}
+::selection{background:var(--amarillo);color:var(--tinta)}
+:focus-visible{outline:3px solid var(--rosa);outline-offset:3px;border-radius:6px}
+a{color:inherit}
+html{scrollbar-color:var(--indigo-3) var(--papel-2)}
+.num{font-variant-numeric:tabular-nums}
+main{overflow-x:clip}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* Cabecera */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--indigo);color:#fff;height:var(--head)}
+.top-in{height:100%;display:flex;align-items:center;gap:20px;padding-inline:var(--gutter) var(--gutter-r);max-width:1320px;margin:0 auto}
+.marca{display:flex;align-items:baseline;gap:10px;text-decoration:none;min-width:0}
+.marca b{font:400 24px/1 var(--f-cartel);letter-spacing:.01em;color:var(--amarillo)}
+.marca span{font-size:13px;color:#c9c6f2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top nav{margin-left:auto;display:flex;gap:4px}
+.top nav a{font:600 14px/1 var(--f-texto);text-decoration:none;padding:10px 12px;border-radius:999px;color:#e4e2ff;transition:background-color .2s,color .2s}
+.top nav a:hover{background:var(--indigo-3);color:#fff}
+.volver{font:600 13px/1 var(--f-texto);color:#fff;text-decoration:none;padding:9px 14px;border:1.5px solid #6d67c9;border-radius:999px;white-space:nowrap}
+.volver:hover{border-color:#fff}
+@media (max-width:900px){.top nav{display:none}.volver{margin-left:auto}}
+
+/* Hero con precio que se arrastra */
+.hero{height:210vh;position:relative}
+.hero-in{position:sticky;top:calc(var(--head) + env(safe-area-inset-top,0px));min-height:calc(100vh - var(--head));display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(28px,5vh,64px) var(--gutter-r) 40px var(--gutter);max-width:1320px;margin:0 auto}
+.hero h1{font:400 clamp(44px,7.4vw,104px)/.92 var(--f-cartel);margin:0;letter-spacing:-.01em;text-wrap:balance}
+.hero h1 .r{color:var(--rosa-tinta)}
+.hero p.lead{font-size:clamp(18px,1.6vw,21px);max-width:34ch;color:var(--tinta-2);margin:22px 0 0}
+.leyenda{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;font:600 13px/1.2 var(--f-texto);color:var(--tinta-2)}
+.leyenda i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.cartel-zona{position:relative;display:grid;gap:22px;justify-items:center}
+.cartel{--q:clamp(0,calc(var(--p,1)*1.25),1);position:relative;width:min(420px,88vw);aspect-ratio:4/4.4;background:var(--rosa-tinta);color:#fff;border-radius:6px;padding:26px 26px 22px;display:flex;flex-direction:column;
+  transform:rotate(calc(-11deg + var(--q)*8deg)) scale(calc(.94 + var(--q)*.06));box-shadow:0 30px 60px -28px rgba(10,9,24,.55),0 6px 14px rgba(10,9,24,.18);
+  background-image:radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.4px);background-size:9px 9px}
+.cartel::before,.cartel::after{content:"";position:absolute;width:96px;height:28px;background:rgba(255,255,255,.62);top:-12px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.cartel::before{left:18px;transform:rotate(-8deg)}
+.cartel::after{right:18px;transform:rotate(7deg)}
+.cartel .prov{font:700 14px/1.2 var(--f-texto);letter-spacing:.06em;text-transform:uppercase;opacity:.92}
+.cartel .ins{font:400 clamp(34px,5vw,50px)/1 var(--f-cartel);margin-top:8px}
+.cartel .precio{display:flex;align-items:flex-end;gap:10px;margin-top:auto}
+.cartel .precio b{font:400 clamp(110px,15vw,168px)/.8 var(--f-cartel);letter-spacing:-.02em;color:var(--amarillo);-webkit-text-stroke:2px var(--indigo);paint-order:stroke fill}
+.cartel .precio span{font:800 22px/1 var(--f-texto);padding-bottom:10px}
+.cartel .antes{font:700 18px/1 var(--f-texto);margin-top:14px;display:flex;align-items:center;gap:8px}
+.cartel .antes s{text-decoration-thickness:3px;text-decoration-color:var(--indigo)}
+.sello{position:absolute;right:-18px;bottom:22%;width:118px;height:118px;border-radius:50%;border:4px solid var(--indigo);color:var(--indigo);background:var(--amarillo);display:grid;place-items:center;text-align:center;font:400 17px/1.05 var(--f-cartel);
+  --t:clamp(0,calc((var(--p,1) - .55)*4),1);transform:rotate(calc(40deg - var(--t)*52deg)) scale(calc(1.5 - var(--t)*.5));opacity:calc(.18 + var(--t)*.82)}
+.sello small{display:block;font:800 12px/1 var(--f-texto);letter-spacing:.04em;margin-top:4px}
+.margenes{width:min(420px,88vw);display:grid;gap:10px}
+.mg{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1.5px solid var(--linea)}
+.mg span{font-weight:600;font-size:15px}
+.mg small{display:block;font-size:13px;color:var(--tinta-2);font-weight:500}
+.mg b{font:400 28px/1 var(--f-cartel);min-width:4.4ch;text-align:right}
+.mg em{font:700 13px/1 var(--f-texto);font-style:normal;color:var(--rosa-osc);min-width:6ch;text-align:right}
+@media (max-width:860px){
+  .hero{height:190vh}
+  .hero-in{grid-template-columns:1fr;gap:18px;padding-top:20px;align-content:start}
+  .hero p.lead{margin-top:12px;font-size:17px}
+  .leyenda{display:none}
+  .cartel{width:min(300px,74vw);padding:18px}
+  .cartel .precio b{font-size:96px}
+  .sello{width:88px;height:88px;font-size:13px;right:-8px}
+  .margenes{width:100%}
+  .mg{padding:6px 0}.mg b{font-size:22px}
+}
+
+/* Escenas */
+.escena{position:relative;height:var(--alto,230vh)}
+.escena-in{position:sticky;top:calc(var(--head) + env(safe-area-inset-top,0px));min-height:calc(100vh - var(--head));display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(24px,4vw,64px);align-items:center;padding:40px var(--gutter-r) 40px var(--gutter);max-width:1320px;margin:0 auto}
+.escena.inv .escena-in{grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr)}
+.escena-in.ancha{grid-template-columns:minmax(0,.62fr) minmax(0,1.6fr)}
+.escena.inv .escena-in.ancha{grid-template-columns:minmax(0,1.6fr) minmax(0,.62fr)}
+.escena.inv .copia{order:2}
+.copia h2{font:400 clamp(34px,4.4vw,60px)/.95 var(--f-cartel);margin:0 0 16px;text-wrap:balance}
+.copia p{margin:0 0 14px;max-width:40ch;color:var(--tinta-2)}
+.paso{display:inline-flex;align-items:center;gap:10px;font:800 14px/1 var(--f-texto);margin-bottom:18px;color:var(--tinta)}
+.paso b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--indigo);color:var(--amarillo);font:400 16px/1 var(--f-cartel)}
+.notas{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.notas li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45}
+.notas li svg{color:var(--rosa);margin-top:2px}
+.escenario{position:relative;width:100%}
+.scaler{position:absolute;left:50%;top:0;transform-origin:top center;transform:translateX(-50%) scale(var(--s,1));perspective:1600px}
+.dev{--q:clamp(0,calc(var(--p,1)*1.7),1);transform-origin:50% 60%;transition:none;will-change:transform}
+@media (max-width:860px){
+  .escena{height:auto}
+  .escena-in,.escena.inv .escena-in,.escena-in.ancha,.escena.inv .escena-in.ancha{position:static;grid-template-columns:1fr;min-height:0;padding-block:56px 32px}
+  .escena.inv .copia{order:0}
+}
+
+/* Teléfono del mesero */
+.tel{width:330px;height:690px;border-radius:48px;background:#0f0d33;padding:12px;border:2px solid #2c2870;box-shadow:0 50px 80px -40px rgba(10,9,24,.45);
+  transform:rotateY(calc((1 - var(--q))*-34deg)) rotateZ(calc((1 - var(--q))*7deg)) translateY(calc((1 - var(--q))*30px))}
+.pant{width:100%;height:100%;border-radius:37px;background:var(--papel);overflow:hidden;display:flex;flex-direction:column;font-size:14px}
+.st{display:flex;justify-content:space-between;padding:12px 26px 6px;font:700 13px/1 var(--f-texto)}
+.ph{background:var(--indigo);color:#fff;padding:12px 16px 14px}
+.ph-row{display:flex;align-items:center;gap:10px}
+.ph h3{font:400 20px/1 var(--f-cartel);margin:0}
+.ph .mesa{margin-left:auto;font:700 13px/1 var(--f-texto);background:var(--amarillo);color:var(--tinta);padding:7px 10px;border-radius:999px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--indigo-2);border-radius:12px;padding:4px;margin-top:12px}
+.seg span{text-align:center;padding:9px 0;border-radius:9px;font-weight:700;font-size:13px;color:#cfccf6}
+.seg .on{background:#fff;color:var(--tinta)}
+.lista{flex:1;overflow:hidden;padding:4px 16px}
+.lista h4{font:800 11px/1 var(--f-texto);letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-2);margin:14px 0 6px}
+.it{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--linea)}
+.it b{font-weight:700;font-size:14px;line-height:1.25;display:block}
+.it small{color:var(--tinta-2);font-size:12.5px}
+.step{display:flex;align-items:center;gap:6px}
+.step i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--papel-2);color:var(--tinta);font-style:normal}
+.step i.mas{background:var(--indigo);color:#fff}
+.step em{font:400 18px/1 var(--f-cartel);font-style:normal;min-width:22px;text-align:center}
+.it.sel{background:linear-gradient(90deg,rgba(255,229,18,.28),rgba(255,229,18,0));margin-inline:-16px;padding-inline:16px}
+.pie{border-top:1.5px solid var(--linea);padding:12px 16px 18px;background:#fff}
+.ruta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.ruta span{font:700 11.5px/1 var(--f-texto);padding:6px 8px;border-radius:7px;background:var(--papel-2);display:inline-flex;gap:5px;align-items:center}
+.ruta svg{width:14px;height:14px}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.total span{font-weight:700;color:var(--tinta-2)}
+.total b{font:400 30px/1 var(--f-cartel)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:14px;border:0;font:800 15px/1 var(--f-texto);cursor:pointer;transition:background-color .2s,transform .15s}
+.btn.pri{background:var(--rosa-tinta);color:#fff;width:100%}
+.btn.pri:hover{background:var(--rosa-osc)}
+
+/* Tablet de cocina */
+.tab{width:900px;height:600px;border-radius:30px;background:#0f0d33;padding:14px;box-shadow:0 60px 90px -50px rgba(10,9,24,.65);
+  transform:rotateX(calc((1 - var(--q))*42deg)) rotateZ(calc((1 - var(--q))*-6deg)) translateY(calc((1 - var(--q))*40px))}
+.kds{width:100%;height:100%;border-radius:18px;background:var(--papel-2);overflow:hidden;display:flex;flex-direction:column}
+.kh{display:flex;align-items:center;gap:14px;background:var(--indigo);color:#fff;padding:14px 20px}
+.kh h3{margin:0;font:400 24px/1 var(--f-cartel)}
+.kh .tabs{display:flex;gap:6px;margin-left:16px}
+.kh .tabs span{padding:9px 14px;border-radius:999px;font:700 14px/1 var(--f-texto);color:#cfccf6}
+.kh .tabs .on{background:#fff;color:var(--tinta)}
+.vivo{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font:800 13px/1 var(--f-texto);letter-spacing:.04em}
+.vivo i{width:10px;height:10px;border-radius:50%;background:var(--amarillo)}
+.cols{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:16px}
+.col h4{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:800 13px/1 var(--f-texto);letter-spacing:.06em;text-transform:uppercase}
+.col h4 i{width:10px;height:10px;border-radius:50%}
+.tk{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 2px 0 var(--linea),0 10px 20px -16px rgba(10,9,24,.4);display:grid;gap:10px}
+.tk.ahora{outline:3px solid var(--amarillo);outline-offset:0}
+.tk-h{display:flex;justify-content:space-between;align-items:baseline}
+.tk-h b{font:400 22px/1 var(--f-cartel)}
+.tk-h span{font:700 13px/1 var(--f-texto);color:var(--tinta-2)}
+.tk .modo{font:800 12px/1 var(--f-texto);display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border-radius:8px;background:var(--papel-2);width:max-content}
+.tk .modo.llevar{background:var(--indigo);color:#fff}
+.pl{display:flex;align-items:baseline;gap:10px;font-weight:700;font-size:17px}
+.pl b{font:400 30px/1 var(--f-cartel);min-width:42px}
+.tk .acc{min-height:46px;border-radius:12px;font:800 15px/1 var(--f-texto);display:flex;align-items:center;justify-content:center;gap:8px}
+.acc.empezar{background:var(--indigo);color:#fff}
+.acc.listo{background:var(--verde);color:#062a15}
+.acc.entregar{background:var(--papel-2);color:var(--tinta)}
+.env{font:700 13px/1.2 var(--f-texto);color:var(--tinta-2);display:flex;gap:6px;align-items:center}
+.barra-mini{position:absolute;right:-40px;bottom:-56px;width:330px;border-radius:22px;background:#0f0d33;padding:10px;box-shadow:0 40px 60px -30px rgba(10,9,24,.7);
+  transform:rotateX(calc((1 - var(--q))*-30deg)) rotateZ(calc((1 - var(--q))*9deg + 3deg)) translateY(calc((1 - var(--q))*60px))}
+.barra-mini .kds{border-radius:14px}
+.barra-mini .kh{padding:10px 14px}.barra-mini .kh h3{font-size:18px}
+.bm{padding:10px 12px;display:grid;gap:8px}
+.bm div{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:12px;padding:10px 12px;font-weight:700;font-size:14px}
+.bm div b{font:400 16px/1 var(--f-cartel)}
+
+/* Admin */
+.win{width:1120px;height:720px;border-radius:18px;background:#fff;overflow:hidden;box-shadow:0 70px 100px -60px rgba(10,9,24,.7),0 0 0 1px var(--linea);display:grid;grid-template-columns:212px 1fr;
+  transform:rotateY(calc((1 - var(--q))*24deg)) rotateX(calc((1 - var(--q))*8deg)) translateX(calc((1 - var(--q))*40px))}
+.inv .win{transform:rotateY(calc((1 - var(--q))*-24deg)) rotateX(calc((1 - var(--q))*8deg)) translateX(calc((1 - var(--q))*-40px))}
+.rail{background:var(--indigo);color:#d8d6fa;padding:20px 14px;display:flex;flex-direction:column;gap:4px}
+.rail .marca{padding:4px 8px 18px}
+.rail .marca b{font-size:22px}
+.rail a{display:flex;align-items:center;gap:10px;padding:10px 10px;border-radius:10px;text-decoration:none;font:600 14px/1 var(--f-texto)}
+.rail a.on{background:#fff;color:var(--tinta)}
+.rail a .bd{margin-left:auto;background:var(--rosa-tinta);color:#fff;font:800 11px/1 var(--f-texto);padding:4px 7px;border-radius:999px}
+.rail .loc{margin-top:auto;font-size:12px;line-height:1.4;color:#a9a5e6;padding:8px 10px}
+.main{background:var(--papel-2);padding:18px 22px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.mh{display:flex;align-items:center;gap:12px}
+.mh h3{margin:0;font:400 26px/1 var(--f-cartel)}
+.mh .fecha{font:600 14px/1 var(--f-texto);color:var(--tinta-2)}
+.mh .vivo{color:var(--tinta)}
+.evento{display:flex;align-items:center;gap:14px;background:var(--amarillo);border-radius:14px;padding:12px 16px;font-weight:600;font-size:14.5px}
+.evento b.h{font:400 18px/1 var(--f-cartel)}
+.evento .ver{margin-left:auto;background:var(--tinta);color:#fff;border-radius:10px;padding:10px 14px;font:800 13px/1 var(--f-texto);white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;min-height:0;flex:1}
+.panel{background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 1px 0 var(--linea);min-width:0}
+.panel h4{margin:0 0 10px;font:800 13px/1 var(--f-texto);letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+.panel h4 small{font-weight:600;letter-spacing:0;text-transform:none;color:var(--tinta-2);font-size:12.5px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font:700 12px/1.2 var(--f-texto);color:var(--tinta-2);text-align:right;padding:6px 6px 8px;border-bottom:1.5px solid var(--linea)}
+th:first-child,td:first-child{text-align:left}
+td{padding:9px 6px;border-bottom:1px solid var(--linea);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td:first-child{white-space:normal}
+.u{font:700 .5em/1 var(--f-texto);letter-spacing:0;margin-left:.15em}
+td b{font-weight:800}
+.dl{font:800 12.5px/1 var(--f-texto);color:var(--rosa-osc)}
+.dl.cero{color:var(--tinta-2)}
+.al{display:grid;gap:12px}
+.al-it{display:grid;gap:6px}
+.al-top{display:flex;justify-content:space-between;align-items:baseline;font-size:14px}
+.al-top b{font-weight:800}
+.al-top span{font:400 16px/1 var(--f-cartel)}
+.al-top .u{font:700 12px/1 var(--f-texto);margin-left:3px}
+.al-top span small{font:600 12px/1 var(--f-texto);color:var(--tinta-2)}
+.fuente{position:relative;height:14px;border-radius:999px;background:#ebe9f6;overflow:hidden}
+.fuente i{position:absolute;inset:0 auto 0 0;width:var(--v);border-radius:999px;background:linear-gradient(90deg,var(--verde-osc),var(--verde) 55%,var(--lima))}
+.fuente.bajo i{background:linear-gradient(90deg,var(--rosa-tinta),var(--rosa) 65%,#ff7ab4)}
+.fuente::after{content:"";position:absolute;top:-3px;bottom:-3px;left:var(--m);width:2px;background:var(--tinta)}
+.al-top .bajo{font:800 11.5px/1 var(--f-texto);color:#fff;background:var(--rosa-tinta);border-radius:6px;padding:4px 7px;margin-left:8px;letter-spacing:.03em;white-space:nowrap}
+.mini{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 16px;margin-top:6px;padding-top:12px;border-top:1.5px solid var(--linea)}
+.mini .al-top{font-size:13px}.mini .al-top span{font-size:13px}
+.mini .fuente{height:8px}
+.kx{font-size:13px}
+.kx td{padding:6px}
+
+/* IA */
+.ia{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.estado{position:relative;display:flex;align-items:center;gap:12px}
+.chip{font:800 12px/1 var(--f-texto);padding:6px 9px;border-radius:7px;letter-spacing:.03em;display:inline-flex;align-items:center;gap:6px}
+.chip.sint{background:var(--papel-2);color:var(--tinta-2);border:1.5px dashed #a9a5e6}
+.chip.prop{border:2px solid var(--indigo);color:var(--indigo)}
+.cmp{border-radius:14px;padding:14px 16px;display:grid;gap:6px}
+.cmp.trad{background:var(--papel-2)}
+.cmp.ia{background:#fff;box-shadow:0 0 0 2px var(--indigo) inset}
+.cmp .h5{margin:0;font:800 12.5px/1.2 var(--f-texto);letter-spacing:.05em;text-transform:uppercase;color:var(--tinta-2)}
+.cmp .cant{font:400 40px/1 var(--f-cartel)}
+.cmp .cant small{font:700 16px/1 var(--f-texto)}
+.cmp p{margin:0;font-size:13.5px;line-height:1.45;color:var(--tinta-2)}
+.cmp .rk{font:800 13px/1.3 var(--f-texto);color:var(--rosa-osc)}
+.cmp .ok{font:800 13px/1.3 var(--f-texto);color:var(--verde-osc)}
+.expl{background:#fff;border-radius:14px;padding:14px 16px;font-size:14.5px;line-height:1.55}
+.expl small{display:block;margin-top:8px;color:var(--tinta-2);font-size:12.5px}
+.sub{margin:2px 0 8px;font:800 13px/1 var(--f-texto);letter-spacing:.06em;text-transform:uppercase;display:flex;gap:10px;align-items:baseline}
+.sub small{font-weight:600;letter-spacing:0;text-transform:none;color:var(--tinta-2);font-size:12.5px}
+.precios{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.op{border-radius:12px;padding:10px 12px;background:#fff;box-shadow:0 0 0 1.5px var(--linea) inset;display:grid;gap:3px}
+.op.sug{box-shadow:0 0 0 2.5px var(--verde) inset}
+.op b{font:400 22px/1 var(--f-cartel)}
+.op span{font-size:12.5px;color:var(--tinta-2);font-weight:600}
+.acciones{display:flex;gap:10px}
+.acciones .btn{flex:1}
+.btn.ok{background:var(--verde);color:#062a15}
+.btn.sec{background:#fff;color:var(--tinta);box-shadow:0 0 0 1.5px var(--linea) inset}
+.btn.no{background:#fff;color:var(--rosa-osc);box-shadow:0 0 0 1.5px #ffc0da inset}
+.aprob{position:absolute;right:26px;top:96px;border:5px solid var(--verde-osc);color:var(--verde-osc);font:400 34px/1 var(--f-cartel);padding:10px 16px;border-radius:12px;background:rgba(255,255,255,.7);
+  --t:clamp(0,calc((var(--p,1) - .62)*4),1);transform:rotate(calc(28deg - var(--t)*38deg)) scale(calc(1.7 - var(--t)*.7));opacity:calc(var(--t)*1);pointer-events:none}
+.aprob small{display:block;font:800 12px/1.2 var(--f-texto);letter-spacing:.04em;margin-top:4px}
+@media (prefers-reduced-motion:reduce){.aprob{opacity:0}}
+
+/* Sistema */
+.sistema{padding:96px var(--gutter-r) 72px var(--gutter);max-width:1320px;margin:0 auto}
+.sistema h2{font:400 clamp(34px,4.4vw,60px)/.95 var(--f-cartel);margin:0 0 12px}
+.sistema > p{color:var(--tinta-2);max-width:56ch;margin:0 0 36px}
+.sis{display:grid;grid-template-columns:1.2fr 1fr;gap:28px}
+.tintas{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tinta{border-radius:14px;min-height:132px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;font-size:13px;line-height:1.35}
+.tinta b{font:400 18px/1.1 var(--f-cartel);display:block;margin-bottom:4px}
+.tinta .franja{flex:1;min-height:56px;margin:-14px -14px 10px;border-radius:14px 14px 0 0;background:linear-gradient(90deg,var(--rosa-tinta),var(--rosa) 48%,var(--verde) 52%,var(--lima))}
+.tipo{display:grid;gap:18px;align-content:start}
+.tipo .esp{font:400 clamp(60px,8vw,110px)/.85 var(--f-cartel)}
+.tipo .esp2{font:400 22px/1.45 var(--f-texto);color:var(--tinta-2);max-width:32ch}
+.comp{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+.estados{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.st-s{font:400 15px/1 var(--f-cartel);padding:9px 12px;border-radius:9px}
+.st-s.p{border:2.5px solid var(--indigo);color:var(--indigo)}
+.st-s.a{border:2.5px solid var(--verde-osc);color:var(--verde-osc);transform:rotate(-4deg)}
+.st-s.e{border:2.5px solid var(--naranja);color:#b04f00}
+.st-s.e s{text-decoration-thickness:2px}
+.st-s.r{border:2.5px solid var(--rosa);color:var(--rosa-osc);transform:rotate(3deg)}
+@media (max-width:860px){.sis{grid-template-columns:1fr}.tintas{grid-template-columns:repeat(2,1fr)}}
+
+.cierre{background:var(--indigo);color:#d8d6fa;padding:40px var(--gutter-r) calc(40px + env(safe-area-inset-bottom,0px)) var(--gutter)}
+.cierre-in{max-width:1320px;margin:0 auto;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;font-size:14px}
+.cierre a{color:#fff;font-weight:700}
+.otras{display:flex;gap:8px;flex-wrap:wrap}
+.otras a{text-decoration:none;border:1.5px solid #6d67c9;border-radius:999px;padding:9px 14px}
+.otras a:hover{border-color:#fff}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.escenario.pan{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+.escenario.pan .scaler{left:0;transform-origin:0 0;transform:scale(var(--s,1))}
+.desliza{margin:10px 0 0;font-size:13.5px;line-height:1.4;color:var(--tinta-2)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="m6 8 1.8 12.3a2 2 0 0 0 2 1.7h4.4a2 2 0 0 0 2-1.7L18 8"/><path d="M5 8h14M7 15a6.5 6.5 0 0 1 5 0 6.5 6.5 0 0 0 5 0M12 8l1-6h2"/></symbol>
+  <symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M9.9 15.5a2 2 0 0 0-1.4-1.4l-6.1-1.6a.5.5 0 0 1 0-1l6.1-1.6a2 2 0 0 0 1.4-1.4l1.6-6.1a.5.5 0 0 1 1 0l1.6 6.1a2 2 0 0 0 1.4 1.4l6.1 1.6a.5.5 0 0 1 0 1l-6.1 1.6a2 2 0 0 0-1.4 1.4l-1.6 6.1a.5.5 0 0 1-1 0z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="top-in">
+    <a class="marca" href="#inicio"><b>GRAMO</b><span>Silpanchería El Valle</span></a>
+    <nav aria-label="Escenas">
+      <a href="#mesero">Mesero</a><a href="#cocina">Cocina y barra</a><a href="#admin">Admin</a><a href="#ia">Recomendación</a><a href="#sistema">Sistema</a>
+    </nav>
+    <a class="volver" href="index.html">Las 4 propuestas</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio" data-scene data-precio>
+  <div class="hero-in">
+    <div>
+      <h1>Al gramo<br>y al <span class="r">centavo.</span></h1>
+      <p class="lead">Cuando la carne sube, Gramo recalcula cada plato antes de que entre el siguiente pedido. Baja la página y mira cómo cambia el margen.</p>
+      <div class="leyenda" aria-label="Tintas con significado">
+        <span><i style="background:var(--rosa)"></i>Bajo mínimo</span>
+        <span><i style="background:var(--amarillo);box-shadow:0 0 0 1px #d9c400 inset"></i>Pasa ahora</span>
+        <span><i style="background:var(--verde)"></i>Listo</span>
+      </div>
+    </div>
+    <div class="cartel-zona">
+      <div class="cartel" role="img" aria-label="Precio de la carne de res: de 48 a 56 bolivianos por kilo">
+        <span class="prov">PROV-01 · Frigorífico del Valle</span>
+        <span class="ins">CARNE DE RES</span>
+        <div class="precio"><b class="num" data-v="precio">48</b><span>Bs/kg</span></div>
+        <span class="antes">Antes <s>48,00</s> · filete para apanar</span>
+        <div class="sello">SUBIÓ<small class="num">+16,7 %</small></div>
+      </div>
+      <div class="margenes" aria-live="off">
+        <div class="mg"><span>Silpancho Clásico<small class="num">28,00 Bs · costo <span data-v="c1">11,40</span></small></span><b class="num" data-v="m1">59,3</b><em class="num" data-v="d1">0,0 pts</em></div>
+        <div class="mg"><span>Silpancho Especial<small class="num">35,00 Bs · costo <span data-v="c2">15,40</span></small></span><b class="num" data-v="m2">56,0</b><em class="num" data-v="d2">0,0 pts</em></div>
+        <div class="mg"><span>Trancapecho<small class="num">22,00 Bs · costo <span data-v="c3">9,55</span></small></span><b class="num" data-v="m3">56,6</b><em class="num" data-v="d3">0,0 pts</em></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="escena" id="mesero" data-scene style="--alto:230vh">
+  <div class="escena-in">
+    <div class="copia">
+      <h2>El mesero toca, Gramo suma.</h2>
+      <p>Mesa o para llevar, productos grandes para el pulgar y el total siempre a la vista. Al enviar, los platos van a cocina y las bebidas a barra.</p>
+      <ul class="notas">
+        <li><svg class="i"><use href="#i-bag"/></svg>Para llevar suma un envase por plato, sin que nadie se acuerde.</li>
+        <li><svg class="i"><use href="#i-check"/></svg>El pedido descuenta el inventario al confirmarse, no antes.</li>
+      </ul>
+    </div>
+    <div class="escenario" data-fit="330" data-focus="0" data-h="690">
+      <div class="scaler" style="width:330px">
+        <div class="dev tel">
+          <div class="pant">
+            <div class="st"><span class="num">12:15</span><span>LTE</span></div>
+            <div class="ph">
+              <div class="ph-row"><h3>Pedido #101</h3><span class="mesa">Mesa 3</span></div>
+              <div class="seg"><span class="on">Mesa</span><span>Para llevar</span></div>
+            </div>
+            <div class="lista">
+              <h4>Platos</h4>
+              <div class="it sel"><div><b>Silpancho Clásico Cochabambino</b><small class="num">28,00 Bs</small></div><div class="step"><i><svg class="i"><use href="#i-minus"/></svg></i><em class="num">6</em><i class="mas"><svg class="i"><use href="#i-plus"/></svg></i></div></div>
+              <div class="it"><div><b>Silpancho Especial</b><small class="num">35,00 Bs · doble huevo</small></div><div class="step"><i class="mas"><svg class="i"><use href="#i-plus"/></svg></i></div></div>
+              <div class="it"><div><b>Trancapecho</b><small class="num">22,00 Bs · en pan</small></div><div class="step"><i class="mas"><svg class="i"><use href="#i-plus"/></svg></i></div></div>
+              <h4>Bebidas</h4>
+              <div class="it sel"><div><b>Jugo de Naranja Natural</b><small class="num">10,00 Bs · 400 ml</small></div><div class="step"><i><svg class="i"><use href="#i-minus"/></svg></i><em class="num">4</em><i class="mas"><svg class="i"><use href="#i-plus"/></svg></i></div></div>
+              <div class="it"><div><b>Soda personal</b><small class="num">8,00 Bs · 500 ml</small></div><div class="step"><i class="mas"><svg class="i"><use href="#i-plus"/></svg></i></div></div>
+            </div>
+            <div class="pie">
+              <div class="ruta"><span><svg class="i"><use href="#i-fire"/></svg>6 platos a cocina</span><span><svg class="i"><use href="#i-cup"/></svg>4 bebidas a barra</span></div>
+              <div class="total"><span>Total a cobrar</span><b class="num">208,00<span class="u">Bs</span></b></div>
+              <span class="btn pri">Enviar pedido</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="escena inv" id="cocina" data-scene style="--alto:230vh">
+  <div class="escena-in">
+    <div class="copia">
+      <h2>Cada estación ve solo lo suyo.</h2>
+      <p>Tres pedidos casi a la vez. Cocina recibe los platos, barra las bebidas, al instante y en letra que se lee a dos metros con las manos ocupadas.</p>
+      <ul class="notas">
+        <li><svg class="i"><use href="#i-fire"/></svg>Pendiente, En preparación, Listo: un toque por estado.</li>
+        <li><svg class="i"><use href="#i-bag"/></svg>El pedido para llevar avisa sus 8 envases.</li>
+      </ul>
+    </div>
+    <div class="escenario" data-fit="940" data-focus="14" data-h="690">
+      <div class="scaler" style="width:940px">
+        <div class="dev tab">
+          <div class="kds">
+            <div class="kh"><h3>Cocina</h3><div class="tabs"><span class="on">Activos 3</span><span>Entregados 4</span></div><span class="vivo"><i></i>EN VIVO</span></div>
+            <div class="cols">
+              <div class="col"><h4><i style="background:var(--amarillo);box-shadow:0 0 0 1px #c9b400 inset"></i>Pendiente</h4>
+                <div class="tk ahora"><div class="tk-h"><b>#101</b><span class="num">hace 1 min</span></div><span class="modo">Mesa 3</span><div class="pl"><b class="num">6</b>Silpancho Clásico</div><span class="acc empezar">Empezar</span></div>
+              </div>
+              <div class="col"><h4><i style="background:var(--naranja)"></i>En preparación</h4>
+                <div class="tk"><div class="tk-h"><b>#102</b><span class="num">hace 6 min</span></div><span class="modo llevar"><svg class="i" style="width:14px;height:14px"><use href="#i-bag"/></svg>Para llevar</span><div class="pl"><b class="num">4</b>Silpancho Clásico</div><div class="pl"><b class="num">4</b>Trancapecho</div><span class="env"><svg class="i" style="width:16px;height:16px"><use href="#i-box"/></svg>8 envases descontados</span><span class="acc listo">Marcar listo</span></div>
+              </div>
+              <div class="col"><h4><i style="background:var(--verde)"></i>Listo</h4>
+                <div class="tk"><div class="tk-h"><b>#103</b><span class="num">hace 11 min</span></div><span class="modo">Mesa 1</span><div class="pl"><b class="num">2</b>Trancapecho</div><span class="acc entregar">Entregado</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="dev barra-mini">
+          <div class="kds">
+            <div class="kh"><h3>Barra</h3><span class="vivo"><i></i>3</span></div>
+            <div class="bm">
+              <div><span>#101 · Jugo de naranja</span><b class="num">×4</b></div>
+              <div><span>#102 · Soda personal</span><b class="num">×2</b></div>
+              <div><span>#103 · Jugo + Soda</span><b class="num">×2 ×2</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="escena" id="admin" data-scene style="--alto:240vh">
+  <div class="escena-in ancha">
+    <div class="copia">
+      <h2>Lo que bajó, en rosa.</h2>
+      <p>Después de los tres pedidos quedan 440 g de carne y 500 g de naranja, ambos bajo su mínimo. Los demás 11 insumos están en orden.</p>
+      <ul class="notas">
+        <li><svg class="i"><use href="#i-book"/></svg>Cada gramo sale de un movimiento de kardex que se puede revisar.</li>
+        <li><svg class="i"><use href="#i-tag"/></svg>El margen usa el costo de reposición: el precio de hoy, no el de la compra vieja.</li>
+      </ul>
+    </div>
+    <div class="escenario" data-fit="1120" data-focus="228" data-h="760">
+      <div class="scaler" style="width:1120px">
+        <div class="dev win" role="img" aria-label="Panel del administrador con alertas de stock y márgenes">
+          <aside class="rail">
+            <span class="marca"><b>GRAMO</b></span>
+            <a class="on"><svg class="i"><use href="#i-dash"/></svg>Resumen</a>
+            <a><svg class="i"><use href="#i-list"/></svg>Pedidos</a>
+            <a><svg class="i"><use href="#i-box"/></svg>Inventario<span class="bd">2</span></a>
+            <a><svg class="i"><use href="#i-tag"/></svg>Costos y precios</a>
+            <a><svg class="i"><use href="#i-spark"/></svg>Compras e IA<span class="bd">2</span></a>
+            <a><svg class="i"><use href="#i-book"/></svg>Kardex</a>
+            <a><svg class="i"><use href="#i-chart"/></svg>Evaluación IA</a>
+            <span class="loc">Silpanchería El Valle<br>Cochabamba · Caja 1</span>
+          </aside>
+          <div class="main">
+            <div class="mh"><h3>Resumen</h3><span class="fecha">sábado 28 nov · 12:26</span><span class="vivo"><i></i>EN VIVO</span></div>
+            <div class="evento"><b class="h num">12:05</b><span>PROV-01 subió la carne de <b class="num">48,00</b> a <b class="num">56,00 Bs/kg</b> (+16,7 %). Se recalcularon 3 platos.</span><span class="ver">Ver impacto</span></div>
+            <div class="grid2">
+              <div class="panel">
+                <h4>Márgenes <small>costo de reposición</small></h4>
+                <table>
+                  <thead><tr><th>Producto</th><th>Precio</th><th>Costo antes</th><th>Costo ahora</th><th>Margen</th><th>Cambio</th></tr></thead>
+                  <tbody>
+                    <tr><td><b>Silpancho Clásico</b></td><td>28,00</td><td>11,40</td><td><b>12,52</b></td><td><b>55,3 %</b></td><td class="dl">−4,0</td></tr>
+                    <tr><td><b>Silpancho Especial</b></td><td>35,00</td><td>15,40</td><td><b>17,00</b></td><td><b>51,4 %</b></td><td class="dl">−4,6</td></tr>
+                    <tr><td><b>Trancapecho</b></td><td>22,00</td><td>9,55</td><td><b>10,43</b></td><td><b>52,6 %</b></td><td class="dl">−4,0</td></tr>
+                    <tr><td>Jugo de Naranja</td><td>10,00</td><td>3,60</td><td>3,60</td><td>64,0 %</td><td class="dl cero">0,0</td></tr>
+                    <tr><td>Soda personal</td><td>8,00</td><td>4,50</td><td>4,50</td><td>43,8 %</td><td class="dl cero">0,0</td></tr>
+                  </tbody>
+                </table>
+                <h4 style="margin-top:16px">Kardex · carne de res <small>INS-01, gramos</small></h4>
+                <table class="kx">
+                  <tbody>
+                    <tr><td>Saldo de apertura</td><td></td><td>2 500</td></tr>
+                    <tr><td>12:15 · #101 · 6 Clásicos</td><td class="dl">−840</td><td>1 660</td></tr>
+                    <tr><td>12:20 · #102 · 4 Clásicos + 4 Trancapechos</td><td class="dl">−1 000</td><td>660</td></tr>
+                    <tr><td>12:25 · #103 · 2 Trancapechos</td><td class="dl">−220</td><td><b>440</b></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="panel">
+                <h4>Stock <small>2 bajo mínimo</small></h4>
+                <div class="al">
+                  <div class="al-it"><div class="al-top"><b>Carne de res<span class="bajo">BAJO MÍNIMO</span></b><span class="num">440<span class="u">g</span> <small>/ mín 1 500 g</small></span></div><div class="fuente bajo" style="--v:17.6%;--m:60%"><i></i></div></div>
+                  <div class="al-it"><div class="al-top"><b>Naranja<span class="bajo">BAJO MÍNIMO</span></b><span class="num">500<span class="u">g</span> <small>/ mín 2 000 g</small></span></div><div class="fuente bajo" style="--v:14.3%;--m:57.1%"><i></i></div></div>
+                </div>
+                <div class="mini">
+                  <div class="al-it"><div class="al-top"><b>Arroz</b><span class="num">3 440<span class="u">g</span></span></div><div class="fuente" style="--v:68.8%;--m:40%"><i></i></div></div>
+                  <div class="al-it"><div class="al-top"><b>Papa</b><span class="num">3 720<span class="u">g</span></span></div><div class="fuente" style="--v:62%;--m:41.7%"><i></i></div></div>
+                  <div class="al-it"><div class="al-top"><b>Huevo</b><span class="num">44<span class="u">u</span></span></div><div class="fuente" style="--v:73.3%;--m:40%"><i></i></div></div>
+                  <div class="al-it"><div class="al-top"><b>Pan molido</b><span class="num">1 550<span class="u">g</span></span></div><div class="fuente" style="--v:77.5%;--m:40%"><i></i></div></div>
+                  <div class="al-it"><div class="al-top"><b>Aceite</b><span class="num">3 500<span class="u">ml</span></span></div><div class="fuente" style="--v:87.5%;--m:37.5%"><i></i></div></div>
+                  <div class="al-it"><div class="al-top"><b>Envases</b><span class="num">92<span class="u">u</span></span></div><div class="fuente" style="--v:92%;--m:30%"><i></i></div></div>
+                </div>
+                <p style="margin:14px 0 0;font-size:13px;color:var(--tinta-2)">Ventas de hoy <b class="num" style="color:var(--tinta)">504,00 Bs</b> · 3 pedidos</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="escena inv" id="ia" data-scene style="--alto:240vh">
+  <div class="escena-in ancha">
+    <div class="copia">
+      <h2>La IA propone. Usted sella.</h2>
+      <p>La regla de siempre compra hasta el doble del mínimo. La IA mira el pronóstico, la vida útil de la carne y el precio nuevo, y explica su propuesta en palabras simples.</p>
+      <ul class="notas">
+        <li><svg class="i"><use href="#i-check"/></svg>Nada se compra ni cambia de precio sin su aprobación.</li>
+        <li><svg class="i"><use href="#i-pen"/></svg>Cada estado lleva su sello: propuesta, aprobada, editada o rechazada.</li>
+      </ul>
+    </div>
+    <div class="escenario" data-fit="1120" data-focus="228" data-h="760">
+      <div class="scaler" style="width:1120px">
+        <div class="dev win" role="img" aria-label="Recomendación de compra de carne comparada con la regla tradicional">
+          <aside class="rail">
+            <span class="marca"><b>GRAMO</b></span>
+            <a><svg class="i"><use href="#i-dash"/></svg>Resumen</a>
+            <a><svg class="i"><use href="#i-list"/></svg>Pedidos</a>
+            <a><svg class="i"><use href="#i-box"/></svg>Inventario<span class="bd">2</span></a>
+            <a><svg class="i"><use href="#i-tag"/></svg>Costos y precios</a>
+            <a class="on"><svg class="i"><use href="#i-spark"/></svg>Compras e IA<span class="bd">2</span></a>
+            <a><svg class="i"><use href="#i-book"/></svg>Kardex</a>
+            <a><svg class="i"><use href="#i-chart"/></svg>Evaluación IA</a>
+            <span class="loc">Silpanchería El Valle<br>Cochabamba · Caja 1</span>
+          </aside>
+          <div class="main" style="position:relative">
+            <div class="mh"><h3>Compra sugerida · Carne de res</h3><span class="chip prop">PROPUESTA</span><span class="chip sint">Ejemplo sintético</span></div>
+            <div class="ia">
+              <div class="cmp trad"><h4 class="h5">Regla tradicional · hasta 2× el mínimo</h4><span class="cant num">2,56 <small>kg</small></span><p class="num">143,36 Bs · llega a 3 000 g en total</p><p class="rk">Con el pronóstico de mañana faltarían 160 g antes del cierre.</p></div>
+              <div class="cmp ia"><h4 class="h5">IA · pronóstico + vida útil</h4><span class="cant num">4,22 <small>kg</small></span><p class="num">236,32 Bs · pronóstico 3,16 kg + mínimo 1,50 kg</p><p class="ok">Alcanza hasta el lunes y no pasa los 3 días de vida útil.</p></div>
+            </div>
+            <div class="expl">La carne quedó en <b>440 g</b>, bajo el mínimo de 1 500 g. Para mañana el pronóstico es de 12 Clásicos, 3 Especiales y 8 Trancapechos, que usan <b>3,16 kg</b>. La regla de siempre compraría 2,56 kg y se quedaría corta a media tarde. Sugiero <b>4,22 kg</b> a 56 Bs/kg.<small>Gramo calculó cada cifra; el texto solo la explica. Cifras de pronóstico: ejemplo sintético.</small></div>
+            <div>
+              <h4 class="sub">Precio del Silpancho Clásico <small>costo nuevo 12,52 Bs</small></h4>
+              <div class="precios">
+                <div class="op"><b class="num">28,00</b><span class="num">Mantener · margen 55,3 %</span></div>
+                <div class="op"><b class="num">30,00</b><span class="num">Margen 58,3 %</span></div>
+                <div class="op sug"><b class="num">31,00</b><span class="num">Margen 59,6 % · recupera el anterior</span></div>
+              </div>
+            </div>
+            <div class="acciones"><span class="btn ok"><svg class="i"><use href="#i-check"/></svg>Aprobar compra</span><span class="btn sec"><svg class="i"><use href="#i-pen"/></svg>Editar cantidad</span><span class="btn no"><svg class="i"><use href="#i-x"/></svg>Rechazar</span></div>
+            <div class="aprob" aria-hidden="true">APROBADA<small class="num">Dueño · 12:31</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sistema" id="sistema">
+  <h2>El sistema detrás</h2>
+  <p>Cada tinta tiene un trabajo y solo uno. El cartel aparece en títulos y cifras grandes; todo lo demás va en Archivo, que se lee bien en pantallas chicas.</p>
+  <div class="sis">
+    <div class="tintas">
+      <div class="tinta" style="background:var(--indigo);color:#fff"><b>Índigo</b>Marco de la app, navegación</div>
+      <div class="tinta" style="background:var(--rosa);color:var(--tinta)"><b>Rosa fluo</b>Bajo mínimo, pérdida de margen</div>
+      <div class="tinta" style="background:var(--amarillo);color:var(--tinta)"><b>Amarillo</b>Solo lo que pasa ahora</div>
+      <div class="tinta" style="background:var(--verde);color:#062a15"><b>Verde</b>Listo, aprobado</div>
+      <div class="tinta" style="background:var(--papel-2);color:var(--tinta)"><i class="franja"></i><b>Fuente de tinta</b>Stock: rosa bajo mínimo, verde en orden</div>
+      <div class="tinta" style="background:var(--papel-2);color:var(--tinta)"><b>Papel</b>Zonas de trabajo</div>
+    </div>
+    <div class="tipo">
+      <div class="esp num">440<span class="u">g</span></div>
+      <div class="esp2">Archivo para leer: precios, recetas y kardex con números tabulares que no bailan.</div>
+      <div class="comp"><span class="btn pri" style="width:auto">Enviar pedido</span><span class="btn ok">Aprobar</span><span class="btn sec">Editar</span></div>
+      <div class="estados"><span class="st-s p">PROPUESTA</span><span class="st-s a">APROBADA</span><span class="st-s e"><s>2,56</s> 3,00 EDITADA</span><span class="st-s r">RECHAZADA</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="cierre">
+  <div class="cierre-in">
+    <span>Propuesta A de 4 · Afiche. Datos del paquete oficial; pronóstico y recomendación son ejemplo sintético.</span>
+    <div class="otras"><a href="b-peltre.html">B · Peltre</a><a href="c-cuadricula.html">C · Cuadrícula</a><a href="d-monocromo.html">D · Monocromo</a></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  const scenes = [...document.querySelectorAll('[data-scene]')];
+  const stages = [...document.querySelectorAll('[data-fit]')];
+  const fit = () => stages.forEach(st => {
+    const W = +st.dataset.fit, H = +st.dataset.h, movil = innerWidth <= 600 && W > 600;
+    let s = Math.min(1, st.clientWidth / W);
+    if (st.dataset.maxh && innerWidth > 860) s = Math.min(s, innerHeight * +st.dataset.maxh / H);
+    if (movil) s = 0.84;
+    st.classList.toggle('pan', movil);
+    st.style.setProperty('--s', s.toFixed(4));
+    st.style.height = Math.round(H * s) + 'px';
+    if (movil && !st.dataset.ok) {
+      st.dataset.ok = 1;
+      st.scrollLeft = Math.max(0, (+st.dataset.focus || 0) * s - 12);
+      const n = document.createElement('p'); n.className = 'desliza';
+      n.textContent = (W > 1000 ? 'Pantalla de laptop' : 'Pantalla de tablet') + ' a tamaño legible: deslice de lado para recorrerla.';
+      st.after(n);
+    }
+  });
+  // Precio de la carne arrastrado por el scroll: una sola variable mueve cada cifra.
+  const fmt = (n, d) => n.toFixed(d).replace('.', ',');
+  const halfUp = (x, d) => { const f = 10 ** d; return Math.floor(x * f + 0.5 + 1e-9) / f; };
+  const recetas = [ { p: 2800, g: 140, otro: 4680 }, { p: 3500, g: 200, otro: 5800 }, { p: 2200, g: 110, otro: 4265 } ]; // centavos y milésimas de Bs
+  const base = recetas.map(r => halfUp((r.p - halfUp((r.otro + r.g * 48) / 1000, 2) * 100) / r.p * 100, 1));
+  const out = {}; document.querySelectorAll('[data-v]').forEach(el => out[el.dataset.v] = el);
+  const precio = p => {
+    const kg = 48 + Math.round(p * 8 * 100) / 100;
+    out.precio.textContent = Math.round(kg);
+    recetas.forEach((r, i) => {
+      const costo = halfUp((r.otro + r.g * kg) / 1000, 2);
+      const m = halfUp((r.p / 100 - costo) / (r.p / 100) * 100, 1);
+      out['c' + (i + 1)].textContent = fmt(costo, 2);
+      out['m' + (i + 1)].textContent = fmt(m, 1);
+      const d = halfUp(m - base[i], 1);
+      out['d' + (i + 1)].textContent = (d < 0 ? '−' : '') + fmt(Math.abs(d), 1) + ' pts';
+    });
+  };
+  const tick = () => {
+    const vh = innerHeight;
+    for (const s of scenes) {
+      const r = s.getBoundingClientRect();
+      const total = r.height - vh;
+      let p = total > vh * 0.15 ? -r.top / total : (vh - r.top) / (vh * 0.85);
+      p = Math.min(1, Math.max(0, p));
+      if (rm.matches) p = s.hasAttribute('data-precio') ? p : 1;
+      s.style.setProperty('--p', p.toFixed(4));
+      if (s.hasAttribute('data-precio')) precio(Math.min(1, p * 1.25));
+    }
+  };
+  let q = false;
+  addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(() => { q = false; tick(); }); } }, { passive: true });
+  addEventListener('resize', () => { fit(); tick(); });
+  fit(); tick();
+})();
+</script>
+</body>
+</html>
