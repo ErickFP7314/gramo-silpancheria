@@ -21,13 +21,15 @@ test('F06: subir la carne de 48 a 56 recalcula los márgenes al instante (55,3 /
   await expect(page.getByTestId('margen-PROD-01').getByTestId('chip-delta')).toContainText('-4,0')
   await expect(page.getByTestId('margen-PROD-04').getByTestId('chip-delta')).toHaveCount(0)
 
-  // El resumen muestra el aviso y los mismos márgenes
+  // En Costos, un platito por producto, con título localizado
+  await expect(page.getByTestId('tabla-margenes').getByTestId('platito')).toHaveCount(5)
+  await expect(page.getByTestId('margen-PROD-01').locator('title')).toHaveText(/Margen 55,3/)
+
+  // El resumen muestra el aviso y los mismos márgenes, en lista compacta sin platitos (pedido del equipo)
   await page.getByTestId('pestana-resumen').click()
   await expect(page.getByTestId('aviso-precio')).toContainText('56,00')
   await expect(page.getByTestId('margen-valor-PROD-03')).toHaveText(/52,6/)
-  // Un platito por producto, con título localizado
-  await expect(page.getByTestId('tabla-margenes').getByTestId('platito')).toHaveCount(5)
-  await expect(page.getByTestId('margen-PROD-01').locator('title')).toHaveText(/Margen 55,3/)
+  await expect(page.getByTestId('tabla-margenes').getByTestId('platito')).toHaveCount(0)
 })
 
 test('F06: en inglés el margen y los decimales usan el formato del idioma', async ({ page }) => {

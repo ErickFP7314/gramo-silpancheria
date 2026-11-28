@@ -93,7 +93,7 @@ export default function Admin() {
           ) : (
             <ul data-testid="tabla-margenes" className="m-0 list-none p-0">
               {costos.data.map((p) => (
-                <FilaMargen key={p.producto_id} p={p} />
+                <FilaMargen key={p.producto_id} p={p} platito={false} />
               ))}
             </ul>
           )}

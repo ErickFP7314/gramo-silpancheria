@@ -67,15 +67,20 @@ export function ChipDelta({ antes, despues }: { antes: string; despues: string }
 }
 
 /** Fila de margen: platito + nombre y costos + margen + chip. */
-export function FilaMargen({ p, detalle = false }: { p: CostoProducto; detalle?: boolean }) {
+/** `platito`: el aro de margen. El Resumen lo oculta (lista compacta); Costos lo muestra. */
+export function FilaMargen({ p, detalle = false, platito = true }: { p: CostoProducto; detalle?: boolean; platito?: boolean }) {
   const { t } = useTranslation()
   const f = useFormato()
   const [abierta, setAbierta] = useState(false)
   const cambio = p.margen_antes !== undefined && p.costo_antes !== undefined && comparar(p.costo_antes, p.costo) !== 0
   return (
     <li data-testid={`margen-${p.producto_id}`} className="border-t border-linea first:border-t-0">
-      <div className="grid grid-cols-[54px_1fr_auto] items-center gap-x-3 gap-y-1 py-3 sm:grid-cols-[54px_1fr_auto_auto]">
-        <Platito margen={p.margen} insumos={p.insumos} />
+      <div
+        className={`grid items-center gap-x-3 gap-y-1 py-3 ${
+          platito ? 'grid-cols-[54px_1fr_auto] sm:grid-cols-[54px_1fr_auto_auto]' : 'grid-cols-[1fr_auto] sm:grid-cols-[1fr_auto_auto]'
+        }`}
+      >
+        {platito && <Platito margen={p.margen} insumos={p.insumos} />}
         <div className="flex min-w-0 items-center gap-2.5">
           <Foto id={p.producto_id} size={32} />
           <div className="min-w-0">
@@ -95,7 +100,7 @@ export function FilaMargen({ p, detalle = false }: { p: CostoProducto; detalle?:
         <b data-testid={`margen-valor-${p.producto_id}`} className="letrero text-[17px]">
           {f.pct(p.margen)}
         </b>
-        <span className="col-start-2 sm:col-start-auto">
+        <span className={`${platito ? 'col-start-2' : 'col-start-1'} sm:col-start-auto`}>
           {cambio && <ChipDelta antes={p.margen_antes!} despues={p.margen} />}
         </span>
       </div>
