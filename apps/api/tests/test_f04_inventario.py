@@ -186,24 +186,54 @@ def test_pedido_historico_no_se_cancela(db_sembrada):
 
 def test_endpoints_de_saldos_kardex_y_alertas(db_sembrada):
     cliente = TestClient(app)
+    cliente.post("/api/pedidos", json={"modalidad": "llevar",
+                                       "items": [{"producto_id": "PROD-04", "cantidad": 4},
+                                                 {"producto_id": "PROD-03", "cantidad": 1}]},
+                 headers={"Idempotency-Key": "f04-endpoints"})
+    saldos = {s["insumo_id"]: s for s in cliente.get("/api/inventario/saldos").json()}
+    assert saldos["INS-11"] == saldos["INS-11"] | {
+        "insumo_id": "INS-11", "nombre": "Naranja fresca para jugo", "unidad": "g",
+        "cantidad": "1500", "minimo": "2000", "bajo_minimo": True}
+    assert saldos["INS-01"]["bajo_minimo"] is False and len(saldos) == 13
+
+    k = cliente.get("/api/inventario/kardex", params={"insumo": "INS-11"}).json()
+    assert [(m["tipo"], m["cantidad"], m["saldo"], m["referencia"]) for m in k] == [
+        ("venta", "-2000", "1500", "PED-101"),  # más nuevo primero
+        ("saldo_inicial", "3500", "3500", None)]
+    assert k[0]["creado_en"].endswith("-04:00") and k[0]["tipo_kardex"] == "consumo_venta"
+    envase = cliente.get("/api/inventario/kardex", params={"insumo": "INS-13"}).json()[0]
+    assert (envase["tipo"], envase["cantidad"], envase["saldo"]) == ("envase", "-1", "99")
+
+    cliente.post("/api/pedidos/101/cancelar")
+    k = cliente.get("/api/inventario/kardex", params={"insumo": "INS-11"}).json()
+    assert [(m["tipo"], m["cantidad"], m["saldo"]) for m in k][0] == ("venta", "2000", "3500")
+    assert k[0]["tipo_kardex"] == "reverso_venta"
+
+    pagina = cliente.get("/api/inventario/kardex", params={"limite": 5}).json()
+    resto = cliente.get("/api/inventario/kardex",
+                        params={"limite": 500, "antes_de": pagina[-1]["id"]}).json()
+    ids = [m["id"] for m in pagina + resto]
+    assert ids == sorted(ids, reverse=True) and len(set(ids)) == len(ids)
+    assert cliente.get("/api/inventario/kardex?insumo=INS-99").status_code == 404
+
+
+def test_endpoint_de_alertas(db_sembrada):
+    cliente = TestClient(app)
     cliente.post("/api/pedidos", json={"modalidad": "mesa", "mesa": 2,
                                        "items": [{"producto_id": "PROD-04", "cantidad": 4}]},
-                 headers={"Idempotency-Key": "f04-endpoints"})
-    saldos = {s["insumo_id"]: s for s in cliente.get("/inventario/saldos").json()}
-    assert saldos["INS-11"] == saldos["INS-11"] | {
-        "cantidad": "1500", "stock_minimo": "2000", "bajo_minimo": True, "unidad": "g"}
-    assert saldos["INS-01"]["bajo_minimo"] is False
-    k = cliente.get("/api/inventario/kardex", params={"insumo": "INS-11"}).json()
-    assert [(m["tipo"], m["cantidad"], m["saldo"]) for m in k["movimientos"]] == [
-        ("saldo_inicial", "3500", "3500"), ("consumo_venta", "-2000", "1500")]
-    assert k["movimientos"][1]["creado_en"].endswith("-04:00")
-    pagina = cliente.get("/api/inventario/kardex", params={"limite": 5}).json()
-    assert len(pagina["movimientos"]) == 5 and pagina["siguiente"] is not None
-    assert cliente.get("/api/inventario/kardex?insumo=INS-99").status_code == 404
+                 headers={"Idempotency-Key": "f04-alertas"})
     abiertas = cliente.get("/api/alertas", params={"abiertas": "true"}).json()
-    assert [(a["insumo_id"], a["tipo"], a["abierta"]) for a in abiertas] == [
-        ("INS-11", "stock_minimo", True)]
+    assert len(abiertas) == 1
+    a = abiertas[0]
+    assert a == a | {"insumo_id": "INS-11", "nombre": "Naranja fresca para jugo",
+                     "unidad": "g", "cantidad": "1500", "minimo": "2000", "abierta": True,
+                     "tipo": "stock_minimo"}
+    assert a["creada_en"].endswith("-04:00") and isinstance(a["id"], int)
     assert cliente.get("/api/alertas", params={"abiertas": "false"}).json() == []
+    cliente.post("/api/pedidos/101/cancelar")
+    assert cliente.get("/api/alertas?abiertas=true").json() == []
+    cerrada = cliente.get("/api/alertas?abiertas=false").json()[0]
+    assert cerrada["abierta"] is False and cerrada["cerrada_en"] and cerrada["cantidad"] == "3500"
 
 
 # --- propiedad: el saldo siempre cuadra y cancelar todo vuelve al inicio -----------------

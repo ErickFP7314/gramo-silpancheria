@@ -81,7 +81,8 @@ def escenario(cliente):
 
 
 def _saldos(cliente) -> dict[str, Decimal]:
-    return {s["insumo_id"]: Decimal(s["cantidad"]) for s in cliente.get("/api/inventario/saldos").json()}
+    filas = cliente.get("/api/inventario/saldos").json()
+    return {s["insumo_id"]: Decimal(s["cantidad"]) for s in filas}
 
 
 def test_tres_pedidos_en_paralelo_dejan_el_stock_final(cliente, escenario, db_sembrada):
@@ -104,14 +105,15 @@ def test_alertas_de_stock_minimo_exactas(cliente, escenario):
     todas = cliente.get("/api/alertas").json()
     assert len(todas) == 2  # sin duplicados ni alertas que se abrieron y cerraron
     por_insumo = {a["insumo_id"]: a for a in abiertas}
-    assert por_insumo["INS-01"]["valor"] == "440" and por_insumo["INS-01"]["umbral"] == "1500"
-    assert por_insumo["INS-11"]["valor"] == "500" and por_insumo["INS-11"]["umbral"] == "2000"
+    assert por_insumo["INS-01"]["cantidad"] == "440" and por_insumo["INS-01"]["minimo"] == "1500"
+    assert por_insumo["INS-11"]["cantidad"] == "500" and por_insumo["INS-11"]["minimo"] == "2000"
 
 
 def test_envases_descontados_y_enrutamiento(cliente, escenario):
     # 8 envases: solo los 8 platos para llevar de PED-102 (las 2 sodas no llevan)
-    kardex = cliente.get("/api/inventario/kardex?insumo=INS-13").json()["movimientos"]
-    consumo_envases = sum(Decimal(m["cantidad"]) for m in kardex if m["tipo"] == "consumo_venta")
+    kardex = cliente.get("/api/inventario/kardex?insumo=INS-13").json()
+    consumo_envases = sum(Decimal(m["cantidad"]) for m in kardex if m["tipo"] == "envase")
+    assert [m["referencia"] for m in kardex if m["tipo"] == "envase"] == ["PED-102"]
     assert -consumo_envases == ESPERADO["envases_descontados"] == 8
     envases = {pid: r.json()["envases"] for pid, r in escenario.items()}
     assert envases == {"PED-101": 0, "PED-102": 8, "PED-103": 0}
@@ -120,12 +122,15 @@ def test_envases_descontados_y_enrutamiento(cliente, escenario):
     for area, esperado in ESPERADO["enrutamiento"].items():
         comandas = cliente.get(f"/api/comandas?area={area.lower()}").json()
         obtenido = {
-            numero_a_escenario[c["pedido_id"]]: {i["producto_id"]: i["cantidad"] for i in c["items"]}
+            numero_a_escenario[c["pedido_id"]]: {
+                i["producto_id"]: i["cantidad"] for i in c["items"]
+            }
             for c in comandas
         }
         assert obtenido == esperado, area
         for c in comandas:
-            debe = 8 if (area == "Cocina" and numero_a_escenario[c["pedido_id"]] == "PED-102") else 0
+            es_102 = numero_a_escenario[c["pedido_id"]] == "PED-102"
+            debe = 8 if (area == "Cocina" and es_102) else 0
             assert c["envases"] == debe
 
 
@@ -152,7 +157,7 @@ def _foto(cliente, respuestas) -> dict:
     return {
         "saldos": {k: str(v) for k, v in _saldos(cliente).items()},
         "alertas": sorted(
-            (a["insumo_id"], a["valor"]) for a in cliente.get("/api/alertas").json()
+            (a["insumo_id"], a["cantidad"]) for a in cliente.get("/api/alertas").json()
         ),
         "totales": {pid: r.json()["total"] for pid, r in respuestas.items()},
         "rutas": rutas,

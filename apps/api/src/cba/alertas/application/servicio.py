@@ -55,11 +55,11 @@ def serializar(v: AlertaVista) -> dict[str, Any]:
         "id": v.id,
         "tipo": v.tipo,
         "insumo_id": v.insumo_id,
-        "insumo_nombre": v.insumo_nombre,
+        "nombre": v.insumo_nombre,
         "unidad": v.unidad,
+        "cantidad": texto_exacto(v.valor),  # saldo actual mientras está abierta
+        "minimo": texto_exacto(v.umbral),
         "abierta": v.abierta,
-        "valor": texto_exacto(v.valor),
-        "umbral": texto_exacto(v.umbral),
         "creada_en": iso_bolivia(v.creada_en),
         "actualizada_en": iso_bolivia(v.actualizada_en),
         "cerrada_en": iso_bolivia(v.cerrada_en),
@@ -69,7 +69,7 @@ def serializar(v: AlertaVista) -> dict[str, Any]:
 def evaluar_stock_minimo(session: Session, saldos: Mapping[str, Decimal]) -> list[AlertaVista]:
     """Abre, actualiza o cierra alertas de stock mínimo para los saldos dados.
 
-    Devuelve las alertas que cambiaron y encola sus eventos (alerta.abierta,
+    Devuelve las alertas que cambiaron y encola sus eventos (alerta.creada,
     alerta.actualizada, alerta.cerrada) en el outbox de la misma transacción.
     """
     if not saldos:
@@ -106,7 +106,7 @@ def evaluar_stock_minimo(session: Session, saldos: Mapping[str, Decimal]) -> lis
                 .returning(Alerta.id)
             )
             if nueva is not None:  # None: ya estaba abierta (otra transacción la abrió)
-                cambios.append(("alerta.abierta", session.get_one(Alerta, nueva)))
+                cambios.append(("alerta.creada", session.get_one(Alerta, nueva)))
         elif accion is Accion.ACTUALIZAR and actual is not None:
             actual.valor = saldo
             actual.actualizada_en = ahora

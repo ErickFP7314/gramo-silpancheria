@@ -1,4 +1,4 @@
-"""GET /alertas y GET /alertas/stream (SSE: alerta.abierta, alerta.actualizada, alerta.cerrada)."""
+"""GET /alertas y GET /alertas/stream (SSE: alerta.creada, alerta.actualizada, alerta.cerrada)."""
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, Header, Query
