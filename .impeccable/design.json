@@ -1,0 +1,744 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T06:56:42.421Z",
+  "title": "Design System: Gramo",
+  "source": "docs/diseno/propuestas/b-peltre.html (proposal B Peltre, chosen 2026-11-28)",
+  "extensions": {
+    "colorMeta": {
+      "esmalte": {
+        "role": "neutral",
+        "displayName": "Enamel",
+        "canonical": "oklch(97.9% 0.006 264)",
+        "dark": "#0d1628",
+        "job": "Screen ground; inner tiles inside panels.",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#232426",
+          "#3f4042",
+          "#5c5e61",
+          "#7c7d81",
+          "#9d9ea1",
+          "#c3c4c6",
+          "#eeeef0"
+        ]
+      },
+      "esmalte-2": {
+        "role": "neutral",
+        "displayName": "Enamel Shadow",
+        "canonical": "oklch(94.5% 0.013 262)",
+        "dark": "#1b2a47",
+        "job": "Segmented track, quiet buttons, route chips, rail track, zero delta, synthetic chip.",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#222428",
+          "#3d4045",
+          "#5a5e65",
+          "#797d85",
+          "#9b9fa5",
+          "#c1c4c9",
+          "#eceef2"
+        ]
+      },
+      "blanco": {
+        "role": "neutral",
+        "displayName": "Raised Enamel",
+        "canonical": "oklch(100.0% 0.000 89)",
+        "dark": "#14213b",
+        "job": "Panels, tickets, order items, headers, footers. Navy in dark; not literal white.",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#7d7d7d",
+          "#9e9e9e",
+          "#c4c4c4",
+          "#eeeeee"
+        ]
+      },
+      "linea": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(89.8% 0.020 260)",
+        "dark": "#2a3c62",
+        "job": "1px dividers; 1.5px rings on secondary button and toggles.",
+        "tonalRamp": [
+          "#090b0f",
+          "#21242a",
+          "#3b4048",
+          "#585e68",
+          "#777e89",
+          "#999fa8",
+          "#c0c4cc",
+          "#ebeff4"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Enamel Ink",
+        "canonical": "oklch(25.8% 0.057 260)",
+        "dark": "#eef3ff",
+        "job": "Primary text; stock-rail minimum marker.",
+        "tonalRamp": [
+          "#060b15",
+          "#1b2434",
+          "#334056",
+          "#4d5e7b",
+          "#6b7e9e",
+          "#8f9fbb",
+          "#b8c5db",
+          "#e6efff"
+        ]
+      },
+      "tinta-2": {
+        "role": "neutral",
+        "displayName": "Faded Ink",
+        "canonical": "oklch(47.0% 0.051 262)",
+        "dark": "#a9b7d3",
+        "job": "Secondary text, captions, units, inactive filters.",
+        "tonalRamp": [
+          "#070b14",
+          "#1c2433",
+          "#354054",
+          "#4f5e78",
+          "#6e7e9b",
+          "#919fb8",
+          "#b9c5d9",
+          "#e7effd"
+        ]
+      },
+      "cobalto": {
+        "role": "primary",
+        "displayName": "Market Cobalt",
+        "canonical": "oklch(44.4% 0.147 260)",
+        "dark": "#2857b0",
+        "job": "Shell, navigation, primary action, margin arc, plate rim, focus ring.",
+        "tonalRamp": [
+          "#000924",
+          "#08224c",
+          "#1a3d78",
+          "#2e5ba7",
+          "#4a7cce",
+          "#749fe5",
+          "#a3c5fe",
+          "#d7f0ff"
+        ]
+      },
+      "cobalto-osc": {
+        "role": "primary",
+        "displayName": "Deep Cobalt",
+        "canonical": "oklch(36.3% 0.121 260)",
+        "dark": "#1f4790",
+        "job": "Hover/pressed for cobalt fills.",
+        "tonalRamp": [
+          "#010a20",
+          "#0e2345",
+          "#223f6e",
+          "#385d9a",
+          "#547dc1",
+          "#7c9fd9",
+          "#a9c5f4",
+          "#dbf0ff"
+        ]
+      },
+      "cobalto-cl": {
+        "role": "primary",
+        "displayName": "Cobalt Wash",
+        "canonical": "oklch(92.9% 0.023 260)",
+        "dark": "#1d3563",
+        "job": "Pendiente/Propuesta chips, table chip, hover wash, platito rim track.",
+        "tonalRamp": [
+          "#090b0f",
+          "#20242a",
+          "#3b4049",
+          "#575e69",
+          "#767e8a",
+          "#989faa",
+          "#bfc4cd",
+          "#ebeff5"
+        ]
+      },
+      "cobalto-hover": {
+        "role": "primary",
+        "displayName": "Cobalt Wash Hover",
+        "canonical": "oklch(88.2% 0.038 260)",
+        "dark": "#26437a",
+        "job": "Hover for elements already on cobalto-cl."
+      },
+      "cobalto-texto": {
+        "role": "primary",
+        "displayName": "Cobalt Text",
+        "canonical": "oklch(36.3% 0.121 260)",
+        "dark": "#a9c4f5",
+        "job": "Text on cobalto-cl."
+      },
+      "acento-texto": {
+        "role": "primary",
+        "displayName": "Accent Text",
+        "canonical": "oklch(44.4% 0.147 260)",
+        "dark": "#86abf0",
+        "job": "Accent text on enamel or surface."
+      },
+      "sobre-relleno": {
+        "role": "neutral",
+        "displayName": "On-Fill White",
+        "canonical": "oklch(100.0% 0.000 89)",
+        "dark": "#ffffff",
+        "job": "Text/icons on cobalto, verde, locoto fills."
+      },
+      "sobre-cobalto-2": {
+        "role": "neutral",
+        "displayName": "On-Cobalt Faded",
+        "canonical": "oklch(89.2% 0.036 262)",
+        "dark": "#cfdcf4",
+        "job": "Inactive tabs, user line and captions on cobalt."
+      },
+      "yema": {
+        "role": "secondary",
+        "displayName": "Egg Yolk",
+        "canonical": "oklch(77.8% 0.160 74)",
+        "dark": "#f2a516",
+        "job": "Happening now: active-tab bar, badges, live-notice ring, selection. Egg/Especial only inside a plate.",
+        "tonalRamp": [
+          "#1a0400",
+          "#3d1900",
+          "#633200",
+          "#8b4c00",
+          "#b06c00",
+          "#cc9237",
+          "#eabb7b",
+          "#ffe9bd"
+        ]
+      },
+      "yema-cl": {
+        "role": "secondary",
+        "displayName": "Yolk Wash",
+        "canonical": "oklch(94.8% 0.047 83)",
+        "dark": "#3a2a08",
+        "job": "En preparación/Editada chips, container notice."
+      },
+      "yema-texto": {
+        "role": "secondary",
+        "displayName": "Yolk Text",
+        "canonical": "oklch(45.6% 0.099 69)",
+        "dark": "#f7c766",
+        "job": "Text on yema-cl."
+      },
+      "sobre-yema": {
+        "role": "secondary",
+        "displayName": "On-Yolk Ink",
+        "canonical": "oklch(25.8% 0.057 260)",
+        "dark": "#13233f",
+        "job": "Text on a yema fill."
+      },
+      "locoto": {
+        "role": "secondary",
+        "displayName": "Locoto Red",
+        "canonical": "oklch(54.1% 0.192 30)",
+        "dark": "#c62d1d",
+        "job": "Below minimum, loss: solid chip, rail fill under minimum.",
+        "tonalRamp": [
+          "#240000",
+          "#4d0000",
+          "#790e05",
+          "#a92315",
+          "#d34634",
+          "#ed7664",
+          "#ffa797",
+          "#ffdbcf"
+        ]
+      },
+      "locoto-cl": {
+        "role": "secondary",
+        "displayName": "Locoto Wash",
+        "canonical": "oklch(93.4% 0.027 28)",
+        "dark": "#3d1612",
+        "job": "Negative delta, Rechazada chip."
+      },
+      "locoto-texto": {
+        "role": "secondary",
+        "displayName": "Locoto Text",
+        "canonical": "oklch(54.1% 0.192 30)",
+        "dark": "#ff8a7a",
+        "job": "Loss text, risk line, reject label."
+      },
+      "locoto-borde": {
+        "role": "secondary",
+        "displayName": "Locoto Ring",
+        "canonical": "oklch(85.4% 0.056 27)",
+        "dark": "#6a2a22",
+        "job": "Reject button ring."
+      },
+      "verde": {
+        "role": "secondary",
+        "displayName": "Ready Green",
+        "canonical": "oklch(51.3% 0.129 148)",
+        "dark": "#237a39",
+        "job": "Ready, approved: Marcar listo, Aprobar, suggested option ring.",
+        "tonalRamp": [
+          "#001101",
+          "#012d0d",
+          "#104d20",
+          "#246f36",
+          "#439152",
+          "#72b07b",
+          "#a2d3a8",
+          "#d7f9db"
+        ]
+      },
+      "verde-cl": {
+        "role": "secondary",
+        "displayName": "Green Wash",
+        "canonical": "oklch(93.7% 0.028 151)",
+        "dark": "#15361f",
+        "job": "Listo/Aprobada chips, suggested tag."
+      },
+      "verde-texto": {
+        "role": "secondary",
+        "displayName": "Green Text",
+        "canonical": "oklch(51.3% 0.129 148)",
+        "dark": "#6fd38a",
+        "job": "Text on verde-cl."
+      },
+      "pan": {
+        "role": "tertiary",
+        "displayName": "Breadcrumb Gold",
+        "canonical": "oklch(68.1% 0.130 72)",
+        "dark": "#c98a2b",
+        "job": "Breaded beef; Silpancho Clásico. Plate shapes only.",
+        "tonalRamp": [
+          "#180600",
+          "#391c00",
+          "#5e3500",
+          "#855000",
+          "#a9700d",
+          "#c59453",
+          "#e4bd8b",
+          "#ffeac7"
+        ]
+      },
+      "papa": {
+        "role": "tertiary",
+        "displayName": "Potato",
+        "canonical": "oklch(82.7% 0.098 85)",
+        "dark": "#e3c27a",
+        "job": "Potatoes, sides; Trancapecho. Plate shapes only.",
+        "tonalRamp": [
+          "#130900",
+          "#302100",
+          "#513c05",
+          "#745916",
+          "#967936",
+          "#b49b66",
+          "#d6c298",
+          "#fbedd0"
+        ]
+      },
+      "arroz": {
+        "role": "tertiary",
+        "displayName": "Rice White",
+        "canonical": "oklch(98.4% 0.009 99)",
+        "dark": "#fbfaf3",
+        "job": "Rice. Plate shapes only.",
+        "tonalRamp": [
+          "#0b0b09",
+          "#252421",
+          "#40403c",
+          "#5f5e58",
+          "#7e7d78",
+          "#9f9f99",
+          "#c5c4c0",
+          "#efeeec"
+        ]
+      },
+      "tomate": {
+        "role": "tertiary",
+        "displayName": "Tomato",
+        "canonical": "oklch(63.3% 0.181 32)",
+        "dark": "#e2553a",
+        "job": "Tomato in sarza. Plate shapes only.",
+        "tonalRamp": [
+          "#220000",
+          "#4b0200",
+          "#761603",
+          "#a52b13",
+          "#cf4c33",
+          "#e97a63",
+          "#ffaa96",
+          "#ffddce"
+        ]
+      },
+      "cebolla": {
+        "role": "tertiary",
+        "displayName": "Purple Onion",
+        "canonical": "oklch(43.5% 0.130 339)",
+        "dark": "#7d2e68",
+        "job": "Onion, sarza; drinks. Plate shapes only.",
+        "tonalRamp": [
+          "#190212",
+          "#3a1230",
+          "#5f2850",
+          "#874073",
+          "#ac5e95",
+          "#c985b3",
+          "#e8b1d5",
+          "#ffe1fb"
+        ]
+      },
+      "trazo-sintetico": {
+        "role": "neutral",
+        "displayName": "Synthetic Stroke",
+        "canonical": "oklch(76.3% 0.055 261)",
+        "dark": "#9fb3d6",
+        "job": "Dashed border of the synthetic-data chip."
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Largest app figure (forecast quantity 34px; phone total 26px). Unbounded."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Station titles, ticket numbers (22px); phone title 19px; price option 20px."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Admin panel headings with a Figtree caption qualifier."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Margins, stepper counts, stock quantities, clocks. Tabular; unit in Figtree at half size."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Explanations, notices, row text."
+      },
+      "body-strong": {
+        "displayName": "Body Strong",
+        "purpose": "Product and ingredient names in rows."
+      },
+      "station-line": {
+        "displayName": "Station Line",
+        "purpose": "Kitchen ticket lines read from 1-2 m."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Prices under names, ticket meta, units, qualifiers (tinta-2)."
+      },
+      "chip": {
+        "displayName": "Chip",
+        "purpose": "Status chips; badges use 800 11px."
+      }
+    },
+    "themes": {
+      "attribute": "data-theme on <html>",
+      "values": [
+        "light",
+        "dark"
+      ],
+      "system": "attribute absent; follows prefers-color-scheme",
+      "storageKey": "gramo-tema",
+      "cycle": [
+        "system",
+        "light",
+        "dark"
+      ],
+      "prePaintScript": true,
+      "darkName": "peltre azul marino (navy enamelware)"
+    },
+    "i18n": {
+      "languages": [
+        "es",
+        "en"
+      ],
+      "default": "es",
+      "storageKey": "gramo-idioma",
+      "library": "i18next",
+      "numberFormat": {
+        "es": "1 500,50 · 55,3 % (non-breaking space grouping; Intl es-BO alone gives 1.500,50)",
+        "en": "1,500.50 · 55.3%"
+      },
+      "untranslated": [
+        "Silpancho Clásico",
+        "Silpancho Especial",
+        "Trancapecho",
+        "Jugo de Naranja",
+        "Soda personal"
+      ],
+      "llmExplanation": "generated in the selected language; figures come from deterministic code"
+    },
+    "fonts": {
+      "letrero": "Unbounded, 'Arial Rounded MT Bold', system-ui, sans-serif",
+      "texto": "Figtree, system-ui, -apple-system, 'Segoe UI', sans-serif",
+      "weights": "400-800 both",
+      "numerals": "tabular-nums everywhere"
+    },
+    "shadows": [
+      {
+        "name": "ticket-lift",
+        "value": "0 1px 2px rgba(19,35,63,.08), 0 12px 24px -18px rgba(19,35,63,.35)",
+        "purpose": "Kitchen tickets only."
+      },
+      {
+        "name": "segment-knob",
+        "value": "0 1px 3px rgba(19,35,63,.14)",
+        "purpose": "On segment of a segmented control."
+      }
+    ],
+    "rings": [
+      {
+        "name": "plate-rim",
+        "value": "inset 0 0 0 4px var(--cobalto)",
+        "purpose": "Mini plates and ticket quantity discs."
+      },
+      {
+        "name": "selected",
+        "value": "inset 0 0 0 2px var(--cobalto)",
+        "purpose": "Order item with quantity."
+      },
+      {
+        "name": "live",
+        "value": "inset 0 0 0 2px var(--yema)",
+        "purpose": "Live notice."
+      },
+      {
+        "name": "suggested",
+        "value": "inset 0 0 0 2px var(--verde)",
+        "purpose": "Suggested price option."
+      },
+      {
+        "name": "quiet-border",
+        "value": "inset 0 0 0 1.5px var(--linea)",
+        "purpose": "Secondary button."
+      },
+      {
+        "name": "reject-border",
+        "value": "inset 0 0 0 1.5px var(--locoto-borde)",
+        "purpose": "Reject button."
+      }
+    ],
+    "focus": {
+      "value": "3px solid var(--cobalto), offset 3px",
+      "note": "Open defect: 2.65:1 on dark ground (#0d1628); must reach 3:1 in both themes. Not a rule."
+    },
+    "motion": [
+      {
+        "name": "color-transition",
+        "value": "background-color .2s, color .2s, border-color .2s",
+        "purpose": "Hover states."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Disable non-essential motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "≤430px (waiter)"
+      },
+      {
+        "name": "compact",
+        "value": "560px"
+      },
+      {
+        "name": "tablet",
+        "value": "860px"
+      },
+      {
+        "name": "nav",
+        "value": "900px"
+      },
+      {
+        "name": "laptop",
+        "value": "≥1024px (admin)"
+      }
+    ],
+    "platito": {
+      "size": "54x54, rotate(-90deg)",
+      "outer": "r=24 stroke 5: track cobalto-cl, arc cobalto = margin/price",
+      "inner": "r=14 stroke 10: arcs in ingredient food tints proportional to cost share",
+      "a11y": "localized <title>; margin figure printed beside"
+    },
+    "presentationOnly": [
+      "device frames (phone bezel, tablet/bar frames #1d2738, laptop window shadow)",
+      "scroll-driven 3D rotation (--p, --q)",
+      "exploded SVG silpancho hero with gram labels",
+      "sticky scene layout, scene copy, swatch grid",
+      "showcase header links and footer",
+      "swipe-sideways pan hint"
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Cobalt pill for the main action: Enviar pedido, Empezar.",
+      "html": "<button class=\"ds-btn-pri\">Enviar pedido</button>",
+      "css": ".ds-btn-pri{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border-radius:999px;border:0;font-family:Figtree,system-ui,sans-serif;font-weight:700;font-size:15px;line-height:1;cursor:pointer;transition:background-color .2s;background:var(--cobalto,#1c4fa3);color:var(--sobre-relleno,#fff)}.ds-btn-pri:hover{background:var(--cobalto-osc,#123a7c)}.ds-btn-pri:focus-visible{outline:3px solid var(--cobalto,#1c4fa3);outline-offset:3px;}"
+    },
+    {
+      "name": "Decision Row",
+      "kind": "button",
+      "refersTo": "button-approve",
+      "description": "Approve / Edit / Reject, equal widths, always in that order.",
+      "html": "<div class=\"ds-acc\"><button class=\"ds-b ds-ok\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>Aprobar</button><button class=\"ds-b ds-sec\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20h9\"/><path d=\"M16.4 3.6a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z\"/></svg>Editar</button><button class=\"ds-b ds-no\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 6 6 18M6 6l12 12\"/></svg>Rechazar</button></div>",
+      "css": ".ds-acc{display:flex;gap:10px;width:460px}.ds-b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border-radius:999px;border:0;font-family:Figtree,system-ui,sans-serif;font-weight:700;font-size:15px;line-height:1;cursor:pointer;transition:background-color .2s;flex:1}.ds-ok{background:var(--verde,#237a39);color:var(--sobre-relleno,#fff)}.ds-ok:hover{filter:brightness(.92)}.ds-sec{background:var(--blanco,#fff);color:var(--tinta,#13233f);box-shadow:0 0 0 1.5px var(--linea,#d6deeb) inset}.ds-sec:hover{background:var(--cobalto-cl,#dfe8f7)}.ds-no{background:var(--blanco,#fff);color:var(--locoto-texto,#c62d1d);box-shadow:0 0 0 1.5px var(--locoto-borde,#f2c2bb) inset}.ds-no:hover{background:var(--locoto-cl,#fbe3df)}.ds-b:focus-visible{outline:3px solid var(--cobalto,#1c4fa3);outline-offset:3px;}"
+    },
+    {
+      "name": "Status Chips",
+      "kind": "chip",
+      "refersTo": "chip-pending",
+      "description": "Ticket states and recommendation states, plus the synthetic marker.",
+      "html": "<div class=\"ds-chips\"><span class=\"ds-chip ds-pend\">Pendiente</span><span class=\"ds-chip ds-prep\">En preparación</span><span class=\"ds-chip ds-listo\">Listo</span><span class=\"ds-chip ds-pend\">Propuesta</span><span class=\"ds-chip ds-listo\">Aprobada</span><span class=\"ds-chip ds-prep\">Editada</span><span class=\"ds-chip ds-re\">Rechazada</span><span class=\"ds-chip ds-sint\">Ejemplo sintético</span><span class=\"ds-min\">BAJO MÍNIMO</span></div>",
+      "css": ".ds-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ds-chip{font-family:Figtree,system-ui,sans-serif;font-weight:700;font-size:12px;line-height:1;padding:7px 10px;border-radius:999px;display:inline-flex}.ds-pend{background:var(--cobalto-cl,#dfe8f7);color:var(--cobalto-texto,#123a7c)}.ds-prep{background:var(--yema-cl,#fdeccb);color:var(--yema-texto,#7a4b00)}.ds-listo{background:var(--verde-cl,#ddf0e1);color:var(--verde-texto,#237a39)}.ds-re{background:var(--locoto-cl,#fbe3df);color:var(--locoto-texto,#c62d1d)}.ds-sint{background:var(--esmalte-2,#e8edf6);color:var(--tinta-2,#4b5b78);border:1.5px dashed var(--trazo-sintetico,#9fb3d6)}.ds-min{font-family:Figtree,system-ui,sans-serif;font-weight:800;font-size:11px;line-height:1;letter-spacing:.02em;color:var(--sobre-relleno,#fff);background:var(--locoto,#c62d1d);padding:4px 7px;border-radius:999px}"
+    },
+    {
+      "name": "Admin Shell",
+      "kind": "nav",
+      "refersTo": "nav-shell",
+      "description": "60px cobalt bar; yolk indicator on the active tab; yolk count badges.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-logo\"><i></i></span><b class=\"ds-brand\">Gramo</b><a href=\"#\">Resumen</a><a href=\"#\">Pedidos</a><a href=\"#\" class=\"on\">Costos</a><a href=\"#\">Inventario <span class=\"ds-bd\">2</span></a><a href=\"#\">Compras <span class=\"ds-bd\">2</span></a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:6px;background:var(--cobalto,#1c4fa3);height:60px;padding:0 22px}.ds-logo{width:30px;height:30px;border-radius:50%;background:var(--cobalto,#1c4fa3);box-shadow:0 0 0 4px #fff inset;display:grid;place-items:center;flex:none}.ds-logo i{width:10px;height:10px;border-radius:50%;background:var(--yema,#f2a516)}.ds-brand{font-family:Unbounded,'Arial Rounded MT Bold',system-ui,sans-serif;font-weight:700;font-size:18px;color:#fff;margin:0 12px 0 6px}.ds-nav a{display:flex;align-items:center;gap:8px;height:100%;padding:0 14px;font-family:Figtree,system-ui,sans-serif;font-weight:600;font-size:14px;color:var(--sobre-cobalto-2,#cfdcf4);text-decoration:none;position:relative}.ds-nav a:hover{color:#fff}.ds-nav a.on{color:#fff}.ds-nav a.on::after{content:\"\";position:absolute;left:12px;right:12px;bottom:0;height:4px;border-radius:4px 4px 0 0;background:var(--yema,#f2a516)}.ds-nav a:focus-visible{outline:3px solid #fff;outline-offset:-3px}.ds-bd{background:var(--yema,#f2a516);color:var(--sobre-yema,#13233f);font-family:Figtree,system-ui,sans-serif;font-weight:800;font-size:11px;line-height:1;padding:4px 7px;border-radius:999px}"
+    },
+    {
+      "name": "Kitchen Ticket",
+      "kind": "card",
+      "refersTo": "ticket-card",
+      "description": "Order ticket with number, status chip, meta, lines in quantity plates, action at the bottom.",
+      "html": "<article class=\"ds-tk\"><header><b>102</b><span class=\"ds-est\">En preparación</span></header><span class=\"ds-meta\">Para llevar · hace 6 min</span><div class=\"ds-pl\"><b>4</b>Silpancho Clásico</div><div class=\"ds-pl\"><b>4</b>Trancapecho</div><span class=\"ds-env\">8 envases</span><button class=\"ds-acc-listo\">Marcar listo</button></article>",
+      "css": ".ds-tk{width:280px;background:var(--blanco,#fff);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 1px 2px rgba(19,35,63,.08),0 12px 24px -18px rgba(19,35,63,.35);color:var(--tinta,#13233f);font-family:Figtree,system-ui,sans-serif;}.ds-tk header{display:flex;justify-content:space-between;align-items:center}.ds-tk header b{font-family:Unbounded,'Arial Rounded MT Bold',system-ui,sans-serif;font-weight:700;font-size:22px;line-height:1;letter-spacing:-.02em}.ds-est{font-weight:700;font-size:12.5px;line-height:1;padding:7px 10px;border-radius:999px;background:var(--yema-cl,#fdeccb);color:var(--yema-texto,#7a4b00)}.ds-meta{font-size:13.5px;font-weight:600;color:var(--tinta-2,#4b5b78)}.ds-pl{display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px;padding:8px 0;border-top:1px solid var(--linea,#d6deeb)}.ds-pl b{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--esmalte,#f6f8fc);box-shadow:0 0 0 4px var(--cobalto,#1c4fa3) inset;font-family:Unbounded,'Arial Rounded MT Bold',system-ui,sans-serif;font-size:18px;font-variant-numeric:tabular-nums}.ds-env{font-weight:700;font-size:13px;color:var(--yema-texto,#7a4b00);background:var(--yema-cl,#fdeccb);border-radius:12px;padding:8px 10px}.ds-acc-listo{min-height:48px;border:0;border-radius:999px;background:var(--verde,#237a39);color:var(--sobre-relleno,#fff);font-family:Figtree,system-ui,sans-serif;font-weight:700;font-size:15px;cursor:pointer;transition:background-color .2s}.ds-acc-listo:hover{filter:brightness(.92)}.ds-acc-listo:focus-visible{outline:3px solid var(--cobalto,#1c4fa3);outline-offset:3px;}"
+    },
+    {
+      "name": "Order Item",
+      "kind": "custom",
+      "refersTo": "order-item",
+      "description": "Waiter row: mini plate in the product's food tint, name and price, stepper. Selected = cobalt inset ring.",
+      "html": "<div class=\"ds-it sel\" style=\"--c:var(--pan,#c98a2b)\"><span class=\"ds-min-pl\"></span><div><b>Silpancho Clásico</b><small>28,00 Bs</small></div><div class=\"ds-step\"><button aria-label=\"Quitar\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/></svg></button><em>6</em><button class=\"mas\" aria-label=\"Agregar\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M12 5v14\"/></svg></button></div></div>",
+      "css": ".ds-it{width:320px;display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:8px 10px;border-radius:18px;background:var(--blanco,#fff);color:var(--tinta,#13233f);font-family:Figtree,system-ui,sans-serif;}.ds-it.sel{box-shadow:0 0 0 2px var(--cobalto,#1c4fa3) inset}.ds-min-pl{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 4px var(--cobalto,#1c4fa3) inset;position:relative;background:var(--blanco,#fff)}.ds-min-pl::after{content:\"\";position:absolute;inset:9px;border-radius:50%;background:var(--c)}.ds-it b{display:block;font-weight:700;font-size:14px;line-height:1.25}.ds-it small{font-size:12.5px;color:var(--tinta-2,#4b5b78);font-variant-numeric:tabular-nums}.ds-step{display:flex;align-items:center;gap:4px}.ds-step button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:var(--esmalte-2,#e8edf6);color:var(--tinta,#13233f);cursor:pointer}.ds-step button.mas{background:var(--cobalto,#1c4fa3);color:var(--sobre-relleno,#fff)}.ds-step button:hover{filter:brightness(.95)}.ds-step button:focus-visible{outline:3px solid var(--cobalto,#1c4fa3);outline-offset:3px;}.ds-step em{font-family:Unbounded,'Arial Rounded MT Bold',system-ui,sans-serif;font-weight:600;font-size:17px;font-style:normal;min-width:24px;text-align:center;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Margin Row with Platito",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Signature: cost as a plate. Inner food-tint arcs = cost composition; outer cobalt arc = margin; figure and delta printed beside it.",
+      "html": "<div class=\"ds-prod\"><svg class=\"ds-platito\" viewBox=\"0 0 54 54\" role=\"img\"><title>Margen 55,3 %</title><circle cx=\"27\" cy=\"27\" r=\"24\" fill=\"none\" stroke=\"var(--cobalto-cl,#dfe8f7)\" stroke-width=\"5\"/><circle cx=\"27\" cy=\"27\" r=\"24\" fill=\"none\" stroke=\"var(--cobalto,#1c4fa3)\" stroke-width=\"5\" stroke-dasharray=\"83.39 150.80\"/><circle cx=\"27\" cy=\"27\" r=\"14\" fill=\"none\" stroke=\"var(--pan,#c98a2b)\" stroke-width=\"10\" stroke-dasharray=\"52.78 87.96\"/><circle cx=\"27\" cy=\"27\" r=\"14\" fill=\"none\" stroke=\"var(--papa,#e3c27a)\" stroke-width=\"10\" stroke-dasharray=\"7.6 87.96\" stroke-dashoffset=\"-52.78\"/><circle cx=\"27\" cy=\"27\" r=\"14\" fill=\"none\" stroke=\"var(--arroz,#fbfaf3)\" stroke-width=\"10\" stroke-dasharray=\"6.75 87.96\" stroke-dashoffset=\"-60.38\"/><circle cx=\"27\" cy=\"27\" r=\"14\" fill=\"none\" stroke=\"var(--yema,#f2a516)\" stroke-width=\"10\" stroke-dasharray=\"6.32 87.96\" stroke-dashoffset=\"-67.13\"/><circle cx=\"27\" cy=\"27\" r=\"14\" fill=\"none\" stroke=\"var(--tomate,#e2553a)\" stroke-width=\"10\" stroke-dasharray=\"5.34 87.96\" stroke-dashoffset=\"-73.45\"/></svg><div><b>Silpancho Clásico</b><small>28,00 · costo 11,40 → 12,52</small></div><span class=\"ds-mg\">55,3 %</span><span class=\"ds-dl\">−4,0</span></div>",
+      "css": ".ds-prod{width:460px;display:grid;grid-template-columns:54px 1fr auto auto;gap:12px;align-items:center;padding:6px 0;font-family:Figtree,system-ui,sans-serif;font-size:14px;color:var(--tinta,#13233f)}.ds-platito{width:54px;height:54px;transform:rotate(-90deg)}.ds-prod b{display:block;font-weight:700}.ds-prod small{color:var(--tinta-2,#4b5b78);font-weight:600;font-variant-numeric:tabular-nums}.ds-mg{font-family:Unbounded,'Arial Rounded MT Bold',system-ui,sans-serif;font-weight:700;font-size:17px;line-height:1;letter-spacing:-.02em;text-align:right;min-width:72px;font-variant-numeric:tabular-nums}.ds-dl{font-weight:800;font-size:12.5px;line-height:1;color:var(--locoto-texto,#c62d1d);background:var(--locoto-cl,#fbe3df);padding:5px 7px;border-radius:999px;min-width:46px;text-align:center;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Stock Rail",
+      "kind": "custom",
+      "refersTo": "stock-rail",
+      "description": "Stock level pill with minimum marker; locoto fill and solid chip when below minimum.",
+      "html": "<div class=\"ds-sk\"><b>Carne de res<span class=\"ds-min\">BAJO MÍNIMO</span></b><span class=\"ds-q\">440 <small>/ 1 500 g</small></span><div class=\"ds-riel\" style=\"--v:17.6%;--m:60%;--c:var(--locoto,#c62d1d)\"><i></i></div></div>",
+      "css": ".ds-sk{width:380px;display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;font-family:Figtree,system-ui,sans-serif;font-size:14px;color:var(--tinta,#13233f)}.ds-sk b{font-weight:700}.ds-min{font-family:Figtree,system-ui,sans-serif;font-weight:800;font-size:11px;line-height:1;letter-spacing:.02em;color:var(--sobre-relleno,#fff);background:var(--locoto,#c62d1d);padding:4px 7px;border-radius:999px;margin-left:8px}.ds-q{font-family:Unbounded,'Arial Rounded MT Bold',system-ui,sans-serif;font-weight:600;font-size:15px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.ds-q small{font-family:Figtree,system-ui,sans-serif;font-size:12px;color:var(--tinta-2,#4b5b78);letter-spacing:0}.ds-riel{grid-column:1 / -1;position:relative;height:12px;border-radius:999px;background:var(--esmalte-2,#e8edf6);overflow:hidden}.ds-riel i{position:absolute;inset:0 auto 0 0;width:var(--v);border-radius:999px;background:var(--c,var(--cobalto,#1c4fa3))}.ds-riel::after{content:\"\";position:absolute;top:0;bottom:0;left:var(--m);width:2px;background:var(--tinta,#13233f)}"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "input",
+      "refersTo": "segmented-track",
+      "description": "Mesa / Para llevar choice on the waiter phone.",
+      "html": "<div class=\"ds-seg\" role=\"radiogroup\"><button role=\"radio\" aria-checked=\"true\" class=\"on\">Mesa</button><button role=\"radio\" aria-checked=\"false\">Para llevar</button></div>",
+      "css": ".ds-seg{display:grid;grid-template-columns:1fr 1fr;width:300px;background:var(--esmalte-2,#e8edf6);border-radius:14px;padding:4px}.ds-seg button{min-height:44px;border:0;background:transparent;border-radius:11px;font-family:Figtree,system-ui,sans-serif;font-weight:700;font-size:13.5px;color:var(--tinta-2,#4b5b78);cursor:pointer;transition:background-color .2s}.ds-seg button:hover{color:var(--tinta,#13233f)}.ds-seg button.on{background:var(--blanco,#fff);color:var(--tinta,#13233f);box-shadow:0 1px 3px rgba(19,35,63,.14)}.ds-seg button:focus-visible{outline:3px solid var(--cobalto,#1c4fa3);outline-offset:3px;}"
+    },
+    {
+      "name": "Theme and Language Toggles",
+      "kind": "button",
+      "refersTo": "toggle",
+      "description": "Pill toggles: language shows the target code; theme cycles system, light, dark.",
+      "html": "<div class=\"ds-ctl\"><button class=\"ds-tg\" aria-label=\"Switch to English\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6\"/></svg><span>EN</span></button><button class=\"ds-tg\" aria-label=\"Tema: sistema\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M8 21h8M12 17v4\"/></svg><span>Sistema</span></button></div>",
+      "css": ".ds-ctl{display:flex;gap:6px}.ds-tg{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 13px;border-radius:999px;border:1.5px solid var(--linea,#d6deeb);background:var(--blanco,#fff);color:var(--tinta,#13233f);font-family:Figtree,system-ui,sans-serif;font-weight:700;font-size:13.5px;line-height:1;cursor:pointer;transition:background-color .2s,border-color .2s}.ds-tg svg{width:17px;height:17px}.ds-tg:hover{background:var(--cobalto-cl,#dfe8f7);border-color:var(--cobalto,#1c4fa3)}.ds-tg:focus-visible{outline:3px solid var(--cobalto,#1c4fa3);outline-offset:3px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Market Enamel Plate",
+    "overview": "Gramo looks like the enamel plates and mugs at a Cochabamba market stall. The ground is blue-white enamel. Things that hold and frame are cobalt, like the plate rim. Food colors are reserved for food: breadcrumb gold for the breaded beef, potato yellow, rice white, tomato, purple onion, egg yolk. Each one marks a product or an ingredient, never decoration. Corners are soft like pressed enamel. Titles and big figures use a wide, rounded sign-painter letter (Unbounded). Everything else is plain, readable Figtree with tabular numerals.\n\nThe signature is **the cost drawn as a plate** (the *platito*). The inner arcs, in food colors, show what a dish's cost is made of. The outer cobalt rim arc is the margin that is left. When beef goes up, the rim gets thinner. The owner sees at a glance what each plate is made of, down to the gram, and how much margin stays on the rim.\n\nDensity follows the role. The waiter phone is compact, with one tap per plate and the total always at the bottom. The kitchen and bar displays are big and calm, readable from 1-2 m with busy hands. The admin laptop is the densest screen, with panels on an enamel ground. The dark theme is navy enamelware (\"peltre azul marino\"), not a grey inversion. The ground turns deep navy, and cobalt and the food tints keep their jobs.",
+    "keyCharacteristics": [
+      "Blue-white enamel ground (`esmalte`) with raised surfaces (`blanco`) and hairline dividers (`linea`); navy enamel in dark.",
+      "Cobalt is the frame: shell, navigation, primary action, margin.",
+      "Fixed color jobs: locoto red = below minimum or loss; yolk = happening now; green = ready or approved; food tints = product identity.",
+      "Fill tokens and text-safe tokens are separate, so dark mode passes contrast.",
+      "Unbounded for titles and figures only; Figtree for everything else; all numbers tabular.",
+      "Pills for actions and chips; soft 16-22px corners for cards and panels; circles for plates.",
+      "Mostly flat: depth comes from tone and inset rings, with only two small shadows."
+    ],
+    "rules": [
+      {
+        "name": "The One Job Rule",
+        "body": "Each color has one job, the same on every screen. Cobalt frames and acts; locoto means short or losing; yolk means happening now; green means ready or approved. Never use locoto for a decorative accent or green for a brand moment.",
+        "section": "colors"
+      },
+      {
+        "name": "The Food Stays On The Plate Rule",
+        "body": "Food tints appear only inside plate shapes (mini plate, platito). They identify a product or ingredient and never color text, buttons or panels.",
+        "section": "colors"
+      },
+      {
+        "name": "The Text-Safe Split Rule",
+        "body": "Text never uses a fill token directly. Use its `-texto` partner (or `sobre-relleno` / `sobre-yema` on a fill). This split is what keeps dark mode legible.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Raw Color Rule",
+        "body": "Components reference tokens only. No hex values in component code. The single exception is the platito inner arcs, which read food tokens by ingredient.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sign Letter Rule",
+        "body": "Unbounded is for titles and figures only: screen titles, panel titles, ticket numbers, prices, margins, quantities, totals. Never for body text, buttons, chips or labels.",
+        "section": "typography"
+      },
+      {
+        "name": "The Unit Whisper Rule",
+        "body": "A figure in Unbounded carries its unit in Figtree 700 at about half the size, with a small gap (\"28,00 Bs\", \"4,22 kg\", \"440 / 1 500 g\"). The unit is never set in Unbounded.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Every number uses tabular numerals (`font-variant-numeric: tabular-nums`) so columns of prices, grams and margins line up and do not jump when they update live.",
+        "section": "typography"
+      },
+      {
+        "name": "The Enamel Is Flat Rule",
+        "body": "Surfaces are flat at rest. Use a tone step or an inset ring before you reach for a shadow. Only tickets and the segment knob cast one.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use cobalt for the shell, navigation, primary action and margin, and nothing else.",
+      "Do keep locoto for below-minimum and loss, yolk for happening now (active tab, badges, live notice), and green for ready and approved.",
+      "Do show ticket status with the three chips: Pendiente (`cobalto-cl`), En preparación (`yema-cl`), Listo (`verde-cl`). Show recommendation status with Propuesta, Aprobada, Editada and Rechazada.",
+      "Do draw cost as a platito wherever a margin is compared (admin margin rows, price options). Derive the inner arcs from the recipe's real cost lines, and print the margin figure beside it.",
+      "Do pair every fill with its text-safe token (`-texto`, `sobre-relleno`, `sobre-yema`). Check both themes.",
+      "Do set titles and figures in Unbounded and everything else in Figtree, with tabular numerals and Figtree units.",
+      "Do keep touch targets at 44px or more on the phone and the station screens, and buttons at 48-50px.",
+      "Do mark every synthetic figure with the dashed \"Ejemplo sintético\" chip.",
+      "Do put every user-facing string in the i18next files (`es` and `en`), including aria-labels, SVG titles, chips and relative times (\"hace 1 min\" / \"1 min ago\"). No string literal in a component.",
+      "Do format numbers per locale with one shared helper fed by Decimal values (HALF_UP at presentation only). Spanish: comma decimals and a space for thousands (\"1 500,50\", \"55,3 %\"). English: \"1,500.50\", \"55.3%\". Use a non-breaking space for the Spanish thousands group and before \"%\", \"Bs\", \"g\" and \"kg\". Do not rely on `Intl.NumberFormat('es-BO')` alone: it outputs \"1.500,50\". Units (g, ml, kg, u, Bs) stay the same in both languages.",
+      "Do keep menu item names untranslated in English (Silpancho Clásico, Silpancho Especial, Trancapecho, Jugo de Naranja, Soda personal). Translate ingredient names, units of meaning, chips and UI text (\"Carne de res\" → \"Beef\").",
+      "Do request the LLM explanation in the selected language, and re-request it when the language changes. The figures inside it come from deterministic code, formatted with the locale helper.",
+      "Do store the language in `localStorage['gramo-idioma']` (`es` | `en`), update `<html lang>`, and default to Spanish.",
+      "Do store the theme in `localStorage['gramo-tema']` and apply `data-theme` with an inline script before first paint. With no stored choice, follow `prefers-color-scheme`.",
+      "Do respect `prefers-reduced-motion`. App motion is limited to 0.2s color transitions."
+    ],
+    "donts": [
+      "Don't use food tints outside a plate shape, or as text, button or panel colors.",
+      "Don't write a hex value in a component, or use a fill token as a text color.",
+      "Don't use `dark:` color utilities. Tokens swap through custom properties.",
+      "Don't set body text, buttons or chips in Unbounded.",
+      "Don't add shadows beyond the ticket lift and the segment knob. Use tone steps and inset rings.",
+      "Don't use sharp corners. Everything is a pill, a circle or a 11-22px enamel radius.",
+      "Don't ship showcase material (device frames, exploded silpancho, scroll rotation) as app UI.",
+      "Don't let the platito stand alone. It always comes with its printed margin figure and localized title.",
+      "Don't let a focus ring fall under 3:1 against its surface. The build's 3px `cobalto` ring measures 2.65:1 on the dark ground. This is an open defect, not a rule. The fix must keep the ring visible in dark mode.",
+      "Don't let the LLM produce or alter any figure shown in the UI. It only explains numbers computed by code."
+    ]
+  }
+}

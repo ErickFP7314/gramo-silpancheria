@@ -27,7 +27,7 @@ Léela antes de crear o tocar cualquier pantalla (`apps/web`). El sistema comple
    - Un script en el `<head>` aplica el tema antes de pintar, para que no parpadee.
 5. **Idioma.**
    - i18next con `es` (por defecto) y `en`. Ningún texto escrito directo en JSX.
-   - Números con `Intl.NumberFormat`: `es-BO` da «1 500,50» y `en` da «1,500.50».
+   - Números con el formateador propio de `DESIGN.md`: en español «1 500,50», con espacio fino para los miles. Ojo: `Intl.NumberFormat('es-BO')` da «1.500,50». En inglés, `Intl.NumberFormat('en')` da «1,500.50».
    - Los nombres del menú no se traducen.
    - La explicación del LLM se pide en el idioma activo.
    - El idioma se guarda en `gramo-idioma`.
