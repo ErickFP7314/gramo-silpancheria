@@ -1,0 +1,28 @@
+# Caddy sirve la web compilada y reenvía /api y /health a la API (mismo origen, sin CORS).
+# Sin HTTPS automático: la demo va por HTTP en la LAN; el túnel de Cloudflare pone el TLS.
+{
+	auto_https off
+	admin off
+}
+
+:80 {
+	# SSE (/api/comandas/stream, /api/alertas/stream): flush inmediato, sin buffer.
+	@backend path /api/* /health
+	handle @backend {
+		reverse_proxy {$API_UPSTREAM:api:8000} {
+			flush_interval -1
+			transport http {
+				read_timeout 0
+			}
+		}
+	}
+
+	handle {
+		root * /srv
+		encode zstd gzip
+		header /assets/* Cache-Control "public, max-age=31536000, immutable"
+		header /sw.js Cache-Control "no-cache"
+		try_files {path} /index.html
+		file_server
+	}
+}
