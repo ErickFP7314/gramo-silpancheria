@@ -1,0 +1,89 @@
+/* Tokens de DESIGN.md (diseño B «Peltre»). Claro en :root; oscuro con data-theme="dark"
+   o, sin atributo (sistema), con prefers-color-scheme. */
+:root {
+  color-scheme: light;
+  --esmalte: #f6f8fc;
+  --esmalte-2: #e8edf6;
+  --blanco: #ffffff;
+  --linea: #d6deeb;
+  --tinta: #13233f;
+  --tinta-2: #4b5b78;
+  --cobalto: #1c4fa3;
+  --cobalto-osc: #123a7c;
+  --cobalto-cl: #dfe8f7;
+  --cobalto-hover: #cad9f2;
+  --cobalto-texto: #123a7c;
+  --acento-texto: #1c4fa3;
+  --sobre-relleno: #ffffff;
+  --sobre-cobalto-2: #cfdcf4;
+  --yema: #f2a516;
+  --yema-cl: #fdeccb;
+  --yema-texto: #7a4b00;
+  --sobre-yema: #13233f;
+  --locoto: #c62d1d;
+  --locoto-cl: #fbe3df;
+  --locoto-texto: #c62d1d;
+  --locoto-borde: #f2c2bb;
+  --verde: #237a39;
+  --verde-cl: #ddf0e1;
+  --verde-texto: #237a39;
+  --pan: #c98a2b;
+  --papa: #e3c27a;
+  --arroz: #fbfaf3;
+  --tomate: #e2553a;
+  --cebolla: #7d2e68;
+  --trazo-sintetico: #9fb3d6;
+  --sombra-ticket: 0 1px 2px rgba(19, 35, 63, 0.08), 0 12px 24px -18px rgba(19, 35, 63, 0.35);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --esmalte: #0d1628;
+  --esmalte-2: #1b2a47;
+  --blanco: #14213b;
+  --linea: #2a3c62;
+  --tinta: #eef3ff;
+  --tinta-2: #a9b7d3;
+  --cobalto: #2857b0;
+  --cobalto-osc: #1f4790;
+  --cobalto-cl: #1d3563;
+  --cobalto-hover: #26437a;
+  --cobalto-texto: #a9c4f5;
+  --acento-texto: #86abf0;
+  --yema-cl: #3a2a08;
+  --yema-texto: #f7c766;
+  --locoto-cl: #3d1612;
+  --locoto-texto: #ff8a7a;
+  --locoto-borde: #6a2a22;
+  --verde-cl: #15361f;
+  --verde-texto: #6fd38a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --esmalte: #0d1628;
+    --esmalte-2: #1b2a47;
+    --blanco: #14213b;
+    --linea: #2a3c62;
+    --tinta: #eef3ff;
+    --tinta-2: #a9b7d3;
+    --cobalto: #2857b0;
+    --cobalto-osc: #1f4790;
+    --cobalto-cl: #1d3563;
+    --cobalto-hover: #26437a;
+    --cobalto-texto: #a9c4f5;
+    --acento-texto: #86abf0;
+    --yema-cl: #3a2a08;
+    --yema-texto: #f7c766;
+    --locoto-cl: #3d1612;
+    --locoto-texto: #ff8a7a;
+    --locoto-borde: #6a2a22;
+    --verde-cl: #15361f;
+    --verde-texto: #6fd38a;
+  }
+}
