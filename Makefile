@@ -1,7 +1,7 @@
 # Contrato de comandos. Los objetivos marcados (F00) se completan en la inicialización.
 API_PORT ?= 8000
 COMPOSE = docker compose -f infra/docker-compose.yml
-.PHONY: migrate up down dev seed check test arch sintetico eval demo-reset demo-run
+.PHONY: migrate up down dev seed check test arch sintetico eval demo-reset demo-run deploy-up deploy-down deploy-logs deploy-seed demo-check
 
 up:            ## Postgres + Mosquitto
 	$(COMPOSE) up -d db mqtt
@@ -29,3 +29,18 @@ demo-run:      ## (F11) precio + 3 pedidos simultáneos contra la API
 	cd apps/api && uv run python -m cba.cli demo-run
 
 evaluar: eval    ## alias de eval (algunos entornos de agentes bloquean la palabra "eval")
+
+# --- Despliegue en la laptop de la demo (F12). Detalle: docs/despliegue.md ---
+DEPLOY = docker compose -f infra/docker-compose.yml $(if $(wildcard .env),--env-file .env) --profile app
+WEB_PORT ?= 80
+deploy-up:     ## (F12) build + Postgres + API + web (Caddy)
+	WEB_PORT=$(WEB_PORT) $(DEPLOY) up -d --build
+deploy-down:   ## (F12) apaga el perfil app (conserva datos)
+	$(DEPLOY) down
+deploy-logs:   ## (F12)
+	$(DEPLOY) logs -f --tail=100
+deploy-seed:   ## (F12) carga data/oficial dentro del contenedor api
+	$(DEPLOY) exec api python -m cba.cli seed
+demo-check:    ## (F12) /health y /api/menu a través de Caddy
+	curl -fsS http://localhost:$(WEB_PORT)/health && echo
+	curl -fsS http://localhost:$(WEB_PORT)/api/menu | head -c 300 && echo

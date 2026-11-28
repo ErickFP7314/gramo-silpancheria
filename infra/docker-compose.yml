@@ -1,5 +1,6 @@
 # Servicios de soporte. La API y la web corren con `make dev` en desarrollo
-# y con el perfil "app" en el servidor de demo (los Dockerfile se crean en F00/F12).
+# y con el perfil "app" en el servidor de demo (`make deploy-up`). Perfil "tunnel": Cloudflare.
+# Variables: ver docs/despliegue.md (el .env de la raíz las aporta; nunca se sube al repo).
 name: silpancheria
 
 services:
@@ -7,19 +8,20 @@ services:
     image: postgres:17-alpine
     environment:
       POSTGRES_USER: cba
-      POSTGRES_PASSWORD: cba_local
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cba_local}
       POSTGRES_DB: cba
     ports:
       - "127.0.0.1:${CBA_DB_PORT:-5432}:5432"
     volumes:
       - cba-pgdata:/var/lib/postgresql/data
-    command: ["postgres", "-c", "shared_buffers=256MB", "-c", "max_connections=50"]
+    command: ["postgres", "-c", "shared_buffers=128MB", "-c", "max_connections=50"]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U cba -d cba"]
       interval: 5s
       timeout: 3s
       retries: 20
-    mem_limit: 1g
+    mem_limit: 512m
+    restart: unless-stopped
 
   mqtt:
     image: eclipse-mosquitto:2
@@ -44,6 +46,58 @@ services:
     volumes:
       - cba-ollama:/root/.ollama
     mem_limit: 5g
+
+  # --- Perfil "app": API + web (Caddy) para la laptop de la demo ---
+  api:
+    profiles: ["app"]
+    build:
+      context: ..
+      dockerfile: apps/api/Dockerfile
+    image: gramo-api:local
+    env_file:
+      - path: ../.env
+        required: false
+    environment:
+      # Dentro de la red de compose; el .env de desarrollo (127.0.0.1) no aplica aquí.
+      DATABASE_URL: ${API_DATABASE_URL:-postgresql+psycopg://cba:${POSTGRES_PASSWORD:-cba_local}@db:5432/cba}
+      OLLAMA_URL: ${API_OLLAMA_URL:-http://host.docker.internal:11434}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      db:
+        condition: service_healthy
+    expose:
+      - "8000"
+    mem_limit: 768m
+    restart: unless-stopped
+
+  web:
+    profiles: ["app"]
+    build:
+      context: ..
+      dockerfile: apps/web/Dockerfile
+      args:
+        VITE_API_URL: ""
+    image: gramo-web:local
+    ports:
+      - "${WEB_BIND:-0.0.0.0}:${WEB_PORT:-80}:80"
+    depends_on:
+      - api
+    mem_limit: 128m
+    restart: unless-stopped
+
+  # Túnel opcional. Con CF_TUNNEL_TOKEN (túnel con nombre, soporta SSE) apunta a http://web:80.
+  # Túnel rápido sin cuenta: ver docs/despliegue.md (no soporta SSE; la web cae a polling).
+  tunnel:
+    profiles: ["tunnel"]
+    image: cloudflare/cloudflared:latest
+    command: ["tunnel", "--no-autoupdate", "run"]
+    environment:
+      TUNNEL_TOKEN: ${CF_TUNNEL_TOKEN:-}
+    depends_on:
+      - web
+    mem_limit: 128m
+    restart: unless-stopped
 
 volumes:
   cba-pgdata:
