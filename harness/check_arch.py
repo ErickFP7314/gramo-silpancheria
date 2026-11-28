@@ -92,7 +92,12 @@ CODE_EXT = {".py", ".ts", ".tsx", ".js", ".mjs"}
 
 
 def skip(p):
-    return bool(set(p.parts) & SKIP_DIRS)
+    # Partes relativas a ROOT: así una copia de trabajo de agente (ruta con "worktrees") sí se revisa a sí misma.
+    try:
+        partes = p.relative_to(ROOT).parts
+    except ValueError:
+        partes = p.parts
+    return bool(set(partes) & SKIP_DIRS)
 
 
 def files_for(glob):
