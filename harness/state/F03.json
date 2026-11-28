@@ -1,0 +1,33 @@
+{
+  "id": "F03",
+  "state": "passing",
+  "last_failure": {
+    "exit_code": 1,
+    "output_tail": [
+      "[WebServer] Error: Found another Vite preview process for this project at http://localhost:4199/ (PID 1878443).",
+      "[WebServer] Pass --bypass-lock to bypass this check.",
+      "[WebServer]     at scanCommandLocks (file:///home/university/Documents/Personal/Progamming/Hackatons/Proyecto%20CBA/apps/web/node_modules/vite/dist/node/cli.js:741:9)",
+      "[WebServer]     at async Object.publish (file:///home/university/Documents/Personal/Progamming/Hackatons/Proyecto%20CBA/apps/web/node_modules/vite/dist/node/cli.js:808:4)",
+      "[WebServer]     at async BasicMinimalPluginContext.configureServer (file:///home/university/Documents/Personal/Progamming/Hackatons/Proyecto%20CBA/apps/web/node_modules/vite/dist/node/cli.js:852:3)",
+      "[WebServer]     at async preview (file:///home/university/Documents/Personal/Progamming/Hackatons/Proyecto%20CBA/apps/web/node_modules/vite/dist/node/chunks/node.js:36407:91)",
+      "[WebServer]     at async CAC.<anonymous> (file:///home/university/Documents/Personal/Progamming/Hackatons/Proyecto%20CBA/apps/web/node_modules/vite/dist/node/cli.js:1063:18) {",
+      "[WebServer]   plugin: 'vite:command-lock',",
+      "[WebServer]   hook: 'configurePreviewServer'",
+      "[WebServer] }"
+    ]
+  },
+  "updated_at": "2026-11-28T08:21:25-0400",
+  "evidence": {
+    "command": "cd apps/web && npx playwright test e2e/f03-pedidos.spec.ts --project=mobile",
+    "exit_code": 0,
+    "seconds": 8.9,
+    "git": "28c915d",
+    "output_tail": [
+      "  ✓  4 [mobile] › e2e/f03-pedidos.spec.ts:25:1 › F03: para llevar #102 suma 216,00 y muestra 8 envases (solo platos) (1.3s)",
+      "  ✓  1 [mobile] › e2e/f03-pedidos.spec.ts:4:1 › F03: pedido #101 (Mesa 3) suma 208,00 y se envía con su número y estado (1.5s)",
+      "  ✓  5 [mobile] › e2e/f03-pedidos.spec.ts:46:1 › F03: si falla el envío muestra el error y reintentar no duplica el pedido (1.7s)",
+      "",
+      "  5 passed (8.3s)"
+    ]
+  }
+}

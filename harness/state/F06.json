@@ -1,0 +1,33 @@
+{
+  "id": "F06",
+  "state": "passing",
+  "last_failure": {
+    "exit_code": 1,
+    "output_tail": [
+      "[WebServer] Error: Found another Vite preview process for this project at http://localhost:4199/ (PID 1878443).",
+      "[WebServer] Pass --bypass-lock to bypass this check.",
+      "[WebServer]     at scanCommandLocks (file:///home/university/Documents/Personal/Progamming/Hackatons/Proyecto%20CBA/apps/web/node_modules/vite/dist/node/cli.js:741:9)",
+      "[WebServer]     at async Object.publish (file:///home/university/Documents/Personal/Progamming/Hackatons/Proyecto%20CBA/apps/web/node_modules/vite/dist/node/cli.js:808:4)",
+      "[WebServer]     at async BasicMinimalPluginContext.configureServer (file:///home/university/Documents/Personal/Progamming/Hackatons/Proyecto%20CBA/apps/web/node_modules/vite/dist/node/cli.js:852:3)",
+      "[WebServer]     at async preview (file:///home/university/Documents/Personal/Progamming/Hackatons/Proyecto%20CBA/apps/web/node_modules/vite/dist/node/chunks/node.js:36407:91)",
+      "[WebServer]     at async CAC.<anonymous> (file:///home/university/Documents/Personal/Progamming/Hackatons/Proyecto%20CBA/apps/web/node_modules/vite/dist/node/cli.js:1063:18) {",
+      "[WebServer]   plugin: 'vite:command-lock',",
+      "[WebServer]   hook: 'configurePreviewServer'",
+      "[WebServer] }"
+    ]
+  },
+  "updated_at": "2026-11-28T08:22:01-0400",
+  "evidence": {
+    "command": "cd apps/web && npx playwright test e2e/f06-admin.spec.ts",
+    "exit_code": 0,
+    "seconds": 17.8,
+    "git": "28c915d",
+    "output_tail": [
+      "  ✓  11 [desktop] › e2e/f06-admin.spec.ts:69:1 › F06: el inventario muestra el saldo final del escenario y el kardex de la carne (3.4s)",
+      "  ✓  12 [desktop] › e2e/f06-admin.spec.ts:81:1 › F06: si el SSE de alertas falla, pasa a consultar cada 3 s y las alertas aparecen igual (4.3s)",
+      "  ✓  10 [desktop] › e2e/f06-admin.spec.ts:40:1 › F06: los tres pedidos del escenario descuentan stock y levantan solo las alertas de carne y naranja (5.9s)",
+      "",
+      "  14 passed (17.2s)"
+    ]
+  }
+}

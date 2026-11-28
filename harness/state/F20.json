@@ -1,0 +1,33 @@
+{
+  "id": "F20",
+  "state": "passing",
+  "last_failure": {
+    "exit_code": 1,
+    "output_tail": [
+      "[WebServer] Error: Found another Vite preview process for this project at http://localhost:4199/ (PID 1878443).",
+      "[WebServer] Pass --bypass-lock to bypass this check.",
+      "[WebServer]     at scanCommandLocks (file:///home/university/Documents/Personal/Progamming/Hackatons/Proyecto%20CBA/apps/web/node_modules/vite/dist/node/cli.js:741:9)",
+      "[WebServer]     at async Object.publish (file:///home/university/Documents/Personal/Progamming/Hackatons/Proyecto%20CBA/apps/web/node_modules/vite/dist/node/cli.js:808:4)",
+      "[WebServer]     at async BasicMinimalPluginContext.configureServer (file:///home/university/Documents/Personal/Progamming/Hackatons/Proyecto%20CBA/apps/web/node_modules/vite/dist/node/cli.js:852:3)",
+      "[WebServer]     at async preview (file:///home/university/Documents/Personal/Progamming/Hackatons/Proyecto%20CBA/apps/web/node_modules/vite/dist/node/chunks/node.js:36407:91)",
+      "[WebServer]     at async CAC.<anonymous> (file:///home/university/Documents/Personal/Progamming/Hackatons/Proyecto%20CBA/apps/web/node_modules/vite/dist/node/cli.js:1063:18) {",
+      "[WebServer]   plugin: 'vite:command-lock',",
+      "[WebServer]   hook: 'configurePreviewServer'",
+      "[WebServer] }"
+    ]
+  },
+  "updated_at": "2026-11-28T08:22:22-0400",
+  "evidence": {
+    "command": "cd apps/web && npx playwright test e2e/f20-tema-oscuro.spec.ts",
+    "exit_code": 0,
+    "seconds": 8.3,
+    "git": "28c915d",
+    "output_tail": [
+      "  ✓  2 [desktop] › e2e/f20-tema-oscuro.spec.ts:6:1 › F20: el selector pasa sistema -> claro -> oscuro y cambia el fondo (1.3s)",
+      "  ✓  6 [desktop] › e2e/f20-tema-oscuro.spec.ts:31:1 › F20: sin elección sigue al sistema (512ms)",
+      "  ✓  5 [desktop] › e2e/f20-tema-oscuro.spec.ts:21:1 › F20: la elección se recuerda al recargar, sin parpadeo (670ms)",
+      "",
+      "  6 passed (7.7s)"
+    ]
+  }
+}
