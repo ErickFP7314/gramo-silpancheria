@@ -15,7 +15,8 @@ from cba.costeo.application.servicio import (
 from cba.shared.db import get_session
 from cba.shared.dinero import q1, q2
 
-SesionDep = Annotated[Session, Depends(get_session)]
+# scope="function": la transacción se confirma ANTES de enviar la respuesta (sin carrera con la lectura siguiente).
+SesionDep = Annotated[Session, Depends(get_session, scope="function")]
 
 router = APIRouter(tags=["costeo"])
 

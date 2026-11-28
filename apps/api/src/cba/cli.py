@@ -15,10 +15,7 @@ from cba.importacion import (
 )
 from cba.shared.db import get_engine
 
-COMANDOS = {
-    "demo-reset": "F11",
-    "demo-run": "F11",
-}
+COMANDOS: dict[str, str] = {}
 
 
 def _seed(carpeta: Path, solo_validar: bool) -> int:
@@ -71,6 +68,9 @@ def main(argv: list[str] | None = None) -> int:
     sint = sub.add_parser("sintetico", help="genera data/sintetico (semilla fija, etiquetada)")
     sint.add_argument("--semilla", type=int, default=20261128)
     sub.add_parser("eval", help="backtest IA vs método tradicional -> evals/resultados.md")
+    sub.add_parser("demo-reset", help="vacía la base y reimporta el estado oficial de apertura (F11)")
+    dr = sub.add_parser("demo-run", help="ejecuta el escenario oficial por la API (F11)")
+    dr.add_argument("--url", default=None, help="URL de la API en marcha (sin esto usa la app en proceso)")
     for nombre in COMANDOS:
         sub.add_parser(nombre)
     args = parser.parse_args(argv)
@@ -80,6 +80,17 @@ def main(argv: list[str] | None = None) -> int:
         return _sintetico(args.semilla)
     if args.comando == "eval":
         return _eval()
+    if args.comando == "demo-reset":
+        from cba.demo import reiniciar
+
+        sys.stdout.write(reiniciar() + "\n")
+        return 0
+    if args.comando == "demo-run":
+        from cba.demo import correr_escenario
+
+        informe = correr_escenario(args.url)
+        sys.stdout.write(informe.texto() + "\n")
+        return 0 if informe.ok else 1
     sys.stdout.write(f"{args.comando}: pendiente {COMANDOS[args.comando]}\n")
     return 0
 

@@ -21,7 +21,8 @@ from cba.shared.db import get_session
 from cba.shared.dinero import q2
 from cba.shared.tiempo import iso_bolivia
 
-SesionDep = Annotated[Session, Depends(get_session)]
+# scope="function": la transacción se confirma ANTES de enviar la respuesta (sin carrera con la lectura siguiente).
+SesionDep = Annotated[Session, Depends(get_session, scope="function")]
 
 router = APIRouter(tags=["pedidos"])
 

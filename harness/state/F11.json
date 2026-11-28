@@ -1,0 +1,18 @@
+{
+  "id": "F11",
+  "state": "passing",
+  "evidence": {
+    "command": "make demo-reset && make demo-run && cd apps/api && uv run pytest tests/test_escenario_oficial.py -q",
+    "exit_code": 0,
+    "seconds": 9.5,
+    "git": "34cef7e",
+    "output_tail": [
+      "  from starlette.testclient import TestClient as TestClient  # noqa",
+      "/home/university/Documents/Personal/Progamming/Hackatons/Proyecto CBA/apps/api/.venv/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.",
+      "The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.",
+      "",
+      "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+    ]
+  },
+  "updated_at": "2026-11-28T08:27:50-0400"
+}

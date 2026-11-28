@@ -11,7 +11,8 @@ from cba.ia.infra.llm import construir_cadena
 from cba.shared.config import get_settings
 from cba.shared.db import get_session
 
-SesionDep = Annotated[Session, Depends(get_session)]
+# scope="function": la transacción se confirma ANTES de enviar la respuesta (sin carrera con la lectura siguiente).
+SesionDep = Annotated[Session, Depends(get_session, scope="function")]
 router = APIRouter(tags=["recomendaciones"])
 
 
