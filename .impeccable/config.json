@@ -92,6 +92,78 @@
         ],
         "createdAt": "2026-11-28T05:14:40.133Z",
         "reason": "Claude: falso positivo por mezcla de tokens claro/oscuro sin el esqueleto del artifact; verificado con capturas en ambos temas"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "docs/diseno/propuestas/c-cuadricula.html"
+        ],
+        "createdAt": "2026-11-28T06:52:39.594Z",
+        "reason": "Claude: propuesta alternativa o galería no elegida; usa sus propias fuentes a propósito y no sigue el DESIGN.md de la B"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "docs/diseno/propuestas/d-monocromo.html"
+        ],
+        "createdAt": "2026-11-28T06:52:39.607Z",
+        "reason": "Claude: propuesta alternativa o galería no elegida; usa sus propias fuentes a propósito y no sigue el DESIGN.md de la B"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "docs/diseno/propuestas/index.html"
+        ],
+        "createdAt": "2026-11-28T06:52:39.620Z",
+        "reason": "Claude: propuesta alternativa o galería no elegida; usa sus propias fuentes a propósito y no sigue el DESIGN.md de la B"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "docs/diseno/propuestas/a-afiche.html"
+        ],
+        "createdAt": "2026-11-28T06:52:39.633Z",
+        "reason": "Claude: propuesta alternativa o galería no elegida; usa sus propias fuentes a propósito y no sigue el DESIGN.md de la B"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "*",
+        "files": [
+          "docs/diseno/propuestas/b-peltre.html"
+        ],
+        "createdAt": "2026-11-28T06:57:53.950Z",
+        "reason": "Claude: b-peltre.html es la vitrina de referencia; marcos de dispositivo, ilustración del plato y tipografía del hero son material de presentación documentado como tal en DESIGN.md, no componentes de la app"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "*",
+        "files": [
+          "docs/diseno/propuestas/b-peltre.html"
+        ],
+        "createdAt": "2026-11-28T06:57:53.963Z",
+        "reason": "Claude: b-peltre.html es la vitrina de referencia; marcos de dispositivo, ilustración del plato y tipografía del hero son material de presentación documentado como tal en DESIGN.md, no componentes de la app"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "*",
+        "files": [
+          "docs/diseno/propuestas/b-peltre.html"
+        ],
+        "createdAt": "2026-11-28T06:57:53.976Z",
+        "reason": "Claude: b-peltre.html es la vitrina de referencia; marcos de dispositivo, ilustración del plato y tipografía del hero son material de presentación documentado como tal en DESIGN.md, no componentes de la app"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/diseno/propuestas/b-peltre.html"
+        ],
+        "createdAt": "2026-11-28T06:57:53.989Z",
+        "reason": "Claude: b-peltre.html es la vitrina de referencia; marcos de dispositivo, ilustración del plato y tipografía del hero son material de presentación documentado como tal en DESIGN.md, no componentes de la app"
       }
     ]
   }
