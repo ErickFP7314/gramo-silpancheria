@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- La API demo es HTTP plano en la LAN (IP privada que cambia de red en red): no se puede
+     listar por dominio, así que se permite texto plano de forma general. Solo para la demo. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

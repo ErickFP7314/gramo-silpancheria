@@ -2,8 +2,36 @@
 // Montos y cantidades decimales viajan como string ("12.52"), nunca como number.
 // Con VITE_API_MOCK=1 las llamadas van a un simulador del mismo contrato (src/api/mock.ts);
 // sin esa variable, la API real es el valor por defecto.
+// La URL base se lee en cada llamada (ajuste «Servidor», localStorage 'gramo-api'): dentro del APK no hay
+// backend del mismo origen y la IP de la laptop cambia en cada sitio, así que se escribe en el ajuste.
+// Por defecto: VITE_API_URL; si no, vacío = mismo origen (`/api/...`).
+export const CLAVE_API = 'gramo-api'
+export const API_POR_DEFECTO: string = import.meta.env.VITE_API_URL ?? ''
 
-export const API_URL: string = import.meta.env.VITE_API_URL ?? 'http://localhost:8000'
+export function normalizarUrlApi(v: string): string {
+  return v.trim().replace(/\/+$/, '')
+}
+
+export function apiUrl(): string {
+  try {
+    const v = localStorage.getItem(CLAVE_API)
+    if (v && v.trim()) return normalizarUrlApi(v)
+  } catch {
+    /* sin almacenamiento */
+  }
+  return API_POR_DEFECTO
+}
+
+export function guardarApiUrl(v: string): void {
+  try {
+    const limpio = normalizarUrlApi(v)
+    if (limpio && limpio !== API_POR_DEFECTO) localStorage.setItem(CLAVE_API, limpio)
+    else localStorage.removeItem(CLAVE_API)
+  } catch {
+    /* sin persistencia */
+  }
+}
+
 export const MODO_MOCK: boolean = import.meta.env.VITE_API_MOCK === '1' || import.meta.env.VITE_API_MOCK === 'true'
 
 export type Decimal = string
@@ -190,7 +218,7 @@ async function enviar(metodo: string, ruta: string, cuerpo: unknown, cabeceras: 
     const { solicitudMock } = await import('./mock')
     return solicitudMock(metodo, ruta, cuerpo, cabeceras)
   }
-  const res = await fetch(`${API_URL}/api${ruta}`, {
+  const res = await fetch(`${apiUrl()}/api${ruta}`, {
     method: metodo,
     credentials: 'include',
     headers: { 'Content-Type': 'application/json', ...cabeceras },
@@ -227,7 +255,7 @@ export function abrirFlujoComandas(area: Area, h: ManejadoresFlujo): () => void 
       cerrar()
     }
   }
-  const es = new EventSource(`${API_URL}/api/comandas/stream?area=${area}`, { withCredentials: true })
+  const es = new EventSource(`${apiUrl()}/api/comandas/stream?area=${area}`, { withCredentials: true })
   es.onopen = () => h.alAbrir()
   es.onerror = () => h.alFallar(es.readyState === EventSource.CLOSED)
   const alMensaje = (e: Event) => {
@@ -255,7 +283,7 @@ export function abrirFlujoAlertas(h: { alAbrir: () => void; alFallar: (cerrado: 
       cerrar()
     }
   }
-  const es = new EventSource(`${API_URL}/api/alertas/stream`, { withCredentials: true })
+  const es = new EventSource(`${apiUrl()}/api/alertas/stream`, { withCredentials: true })
   es.onopen = () => h.alAbrir()
   es.onerror = () => h.alFallar(es.readyState === EventSource.CLOSED)
   es.addEventListener('alerta.creada', (e) => {
@@ -266,6 +294,13 @@ export function abrirFlujoAlertas(h: { alAbrir: () => void; alFallar: (cerrado: 
     }
   })
   return () => es.close()
+}
+
+/** Prueba GET /health contra `base` (la URL escrita, aún sin guardar). Lanza si no responde 2xx en 5 s. */
+export async function probarConexion(base: string): Promise<Salud> {
+  const res = await fetch(`${normalizarUrlApi(base)}/api/health`, { signal: AbortSignal.timeout(5000) })
+  if (!res.ok) throw new ApiError(res.status, null)
+  return (await res.json()) as Salud
 }
 
 export const api = {

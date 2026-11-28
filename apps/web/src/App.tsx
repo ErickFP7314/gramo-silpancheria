@@ -1,4 +1,5 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, HashRouter, Route, Routes } from 'react-router-dom'
+import { Capacitor } from '@capacitor/core'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { AdminShell, HomeShell } from './components/Shells'
 import Home from './routes/Home'
@@ -9,11 +10,13 @@ import NoEncontrada from './routes/NoEncontrada'
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: false } } })
 
-// BrowserRouter: rutas limpias /mesero etc. (Capacitor sirve index.html como respaldo de rutas).
+// Web: BrowserRouter (rutas limpias /mesero). APK: HashRouter (#/mesero), que no depende de que el WebView
+// sirva index.html como respaldo al recargar una ruta profunda.
+const Router = Capacitor.isNativePlatform() ? HashRouter : BrowserRouter
 export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
+      <Router>
         <Routes>
           <Route element={<HomeShell />}>
             <Route index element={<Home />} />
@@ -26,7 +29,7 @@ export default function App() {
             <Route path="/admin" element={<Admin />} />
           </Route>
         </Routes>
-      </BrowserRouter>
+      </Router>
     </QueryClientProvider>
   )
 }
