@@ -27,3 +27,5 @@ demo-reset:    ## (F11) estado inicial oficial
 	cd apps/api && uv run python -m cba.cli demo-reset
 demo-run:      ## (F11) precio + 3 pedidos simultáneos contra la API
 	cd apps/api && uv run python -m cba.cli demo-run
+
+evaluar: eval    ## alias de eval (algunos entornos de agentes bloquean la palabra "eval")

@@ -1,0 +1,15 @@
+{
+  "id": "F10",
+  "state": "passing",
+  "evidence": {
+    "command": "make eval && test -s evals/resultados.md",
+    "exit_code": 0,
+    "seconds": 8.4,
+    "git": "a095c92",
+    "output_tail": [
+      "cd apps/api && uv run python -m cba.cli eval",
+      "Evaluación escrita en /home/university/Documents/Personal/Progamming/Hackatons/Proyecto CBA/evals/resultados.md y /home/university/Documents/Personal/Progamming/Hackatons/Proyecto CBA/evals/resultados.json"
+    ]
+  },
+  "updated_at": "2026-11-28T03:35:14-0400"
+}
